@@ -864,6 +864,13 @@ li::marker { color: var(--faint); }
 .page.is-active .hero-copy > :nth-child(3){animation-delay:110ms}
 .page.is-active .hero-copy > :nth-child(4){animation-delay:165ms}
 .page.is-active .hero-copy > :nth-child(5){animation-delay:220ms}
+/* 翻页阅读不该等半秒：后续换页收紧到 180ms / 35ms 一档，首次加载保留完整编排 */
+[data-route-fast] .page.is-active .hero-copy > *{animation-duration:180ms}
+[data-route-fast] .page.is-active .hero-copy > :nth-child(1){animation-delay:0ms}
+[data-route-fast] .page.is-active .hero-copy > :nth-child(2){animation-delay:35ms}
+[data-route-fast] .page.is-active .hero-copy > :nth-child(3){animation-delay:70ms}
+[data-route-fast] .page.is-active .hero-copy > :nth-child(4){animation-delay:105ms}
+[data-route-fast] .page.is-active .hero-copy > :nth-child(5){animation-delay:140ms}
 
 /* 滚动进场：只在脚本成功注册观察器后生效，失败/关闭 JS 时内容照常可见 */
 .js-reveal [data-reveal]{opacity:0;transform:translateY(10px);
@@ -909,6 +916,10 @@ li::marker { color: var(--faint); }
 /* 画布拖拽光标：抓起态由脚本切换 */
 .viz-plate canvas{cursor:grab}
 .viz-plate canvas.is-dragging{cursor:grabbing}
+/* 翻页条换字：极短的墨色沉降，不用竖条、不做整条闪动 */
+@keyframes pager-swap{from{opacity:.55;transform:translateY(2px)}to{opacity:1;transform:none}}
+.pager.is-swapping a{animation:pager-swap 160ms var(--ease) both}
+@media (prefers-reduced-motion:reduce){.pager.is-swapping a{animation:none}}
 /* 回顶淡入同时轻微上浮 */
 .to-top{transform:translateY(6px);
   transition:opacity 180ms var(--ease),transform 180ms var(--ease),visibility 180ms var(--ease)}
@@ -1092,6 +1103,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
   .palette,.to-top,.toast,.scheme-toggle,.viz-wrap,.pager,.viz-foot,.viz-cap,.viz-exit,.ds-sheet{display:none!important}
   .page-head{margin-top:var(--sp-6)}
   .page.is-active .hero-copy > *{animation:none!important}
+  .pager.is-swapping a{animation:none!important}
   [data-reveal]{opacity:1!important;transform:none!important;transition:none!important;}
   .to-top{transform:none;visibility:hidden;}
 }
@@ -2127,6 +2139,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
   }
   window.addEventListener('scroll', syncOpenSheets, { passive: true });
   window.addEventListener('resize', syncOpenSheets);
+  var swapTimer = 0;
   /* ---------- 1 · 路由 ---------- */
   function parse() {
     var m = /^#\/([a-z0-9_-]+)$/.exec(location.hash);
@@ -2178,6 +2191,17 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
       var st = document.getElementById('routeStatus');
       if (st) st.textContent = m.num + ' / ' + String(ids.length).padStart(2, '0') + ' · ' + m.title;
     }
+    /* 翻页条三处文字同批沉降；快速连续换页时重启而非叠加 */
+    if (fromHash && !reduced.matches) {
+      var pgBar = document.querySelector('.pager');
+      if (pgBar) {
+        pgBar.classList.remove('is-swapping');
+        void pgBar.offsetWidth;
+        pgBar.classList.add('is-swapping');
+        clearTimeout(swapTimer);
+        swapTimer = setTimeout(function () { pgBar.classList.remove('is-swapping'); }, 200);
+      }
+    }
     initReveal(id);
     /* 3D：显式切换当前页的激活视窗组，离屏者立即停绘；页内滚动由观察器细化 */
     if (window.GL && window.GL.activatePage) {
@@ -2188,7 +2212,10 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
   }
   /* 只有路由型 hash 才切页；页内锚点（如跳到正文）不得把读者送回首页 */
   function route() {
-    if (/^#\/[a-z0-9_-]+$/.test(location.hash)) setCurrent(parse(), true);
+    if (/^#\/[a-z0-9_-]+$/.test(location.hash)) {
+      root.setAttribute('data-route-fast', '');
+      setCurrent(parse(), true);
+    }
   }
   window.addEventListener('hashchange', route);
   var skip = document.querySelector('[data-action="skip"]');
@@ -2199,6 +2226,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
   });
   if (!/^#\/[a-z0-9_-]+$/.test(location.hash)) history.replaceState(null, '', '#/' + DEFAULT);
   setCurrent(parse(), false);
+  /* 首屏用完整编排；第一次真正的 hash 换页起才切到紧凑档 */
 
   /* ---------- 2 · 明暗 ---------- */
   var KEY = 'simplcore-scheme';
@@ -2392,17 +2420,17 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
     var blocks = Array.prototype.slice.call(pg.querySelectorAll('.pg-body > *'))
       .filter(function (e) { return !e.classList.contains('viz-wrap'); });
     if (!blocks.length) return;
-    blocks.forEach(function (e, i) {
-      e.setAttribute('data-reveal', '');
-      e.style.setProperty('--d', Math.min(i % 4, 3) * 45 + 'ms');
-    });
+    blocks.forEach(function (e) { e.setAttribute('data-reveal', ''); });
     root.classList.add('js-reveal');
     var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        en.target.classList.add('is-in');
-        obs.unobserve(en.target);
-      });
+      /* 按同一批进入视口的可见顺序错峰，四块封顶；不按页内序号做机械循环 */
+      entries.filter(function (en) { return en.isIntersecting; })
+        .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; })
+        .forEach(function (en, k) {
+          en.target.style.setProperty('--d', Math.min(k, 3) * 45 + 'ms');
+          en.target.classList.add('is-in');
+          obs.unobserve(en.target);
+        });
       settleAbove();
     }, { rootMargin: '0px 0px -8% 0px', threshold: .06 });
     revealObs = obs;
