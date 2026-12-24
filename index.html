@@ -19,6 +19,11 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="SimplCore · 纯谱卷积序列架构">
 <meta name="twitter:description" content="不含注意力算子的序列架构：训练走 FFT，推理退化为 O(1) 二阶递推；32 个页面介绍主干、记忆、理论、实证、工程与边界。">
+<meta property="og:image" content="https://kino-koki.github.io/simplcore-official-site/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SimplCore · 纯谱卷积（SGC）序列架构研究实现">
+<meta name="twitter:image" content="https://kino-koki.github.io/simplcore-official-site/og.png">
 <meta property="og:site_name" content="SimplCore">
 <meta property="og:locale" content="zh_CN">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"SimplCore","description":"纯谱卷积（SGC）序列架构研究实现：无注意力算子，训练走 FFT、推理走 O(1) IIR 流式。","programmingLanguage":["Python","C99"],"license":"Apache-2.0","copyrightHolder":{"@type":"Organization","name":"kino-koki"}}</script>
@@ -2065,8 +2070,25 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
   }
   function placeSheet(sh, tr) {
     var r = tr.getBoundingClientRect(), below = window.innerHeight - r.bottom, above = r.top;
-    sh.classList.toggle('ds-sheet--up', below < Math.min(sh.scrollHeight, 560) + 16 && above > below);
+    var need = Math.min(sh.scrollHeight, 560) + 16;
+    var up = below < need && above > below;
+    sh.classList.toggle('ds-sheet--up', up);
+    /* 两侧都不够时把浮层压进可用空间，避免顶部被裁 */
+    var avail = Math.max(120, (up ? above : below) - 16);
+    sh.style.maxHeight = Math.min(476, avail) + 'px';
   }
+  /* 触发控件滚出视口就收起纸片，否则重新贴合定位，避免浮层脱锚 */
+  function syncOpenSheets() {
+    vizDs.forEach(function (d) {
+      if (!d.classList.contains('is-open')) return;
+      var tr = d.querySelector('.ds-trigger'), sh = d.querySelector('.ds-sheet');
+      if (!tr || !sh) return;
+      var r = tr.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) { sh.__closeFn && sh.__closeFn(false); }
+      else placeSheet(sh, tr);
+    });
+  }
+  window.addEventListener('scroll', syncOpenSheets, { passive: true });
   /* ---------- 1 · 路由 ---------- */
   function parse() {
     var m = /^#\/([a-z0-9_-]+)$/.exec(location.hash);
@@ -2369,6 +2391,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
     }
     function open(x) {
       if (x) { closeAllDs(d); setPalette(false); }
+      if (sh) sh.__closeFn = open;
       d.classList.toggle('is-open', x);
       tr.setAttribute('aria-expanded', String(x));
       sh.setAttribute('aria-hidden', String(!x));
