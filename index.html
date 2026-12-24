@@ -17,6 +17,8 @@
 <meta property="og:title" content="SimplCore · 纯谱卷积序列架构">
 <meta property="og:description" content="不含注意力算子的序列架构：训练走 FFT，推理退化为 O(1) 二阶递推；32 个页面介绍主干、记忆、理论、实证、工程与边界。">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SimplCore · 纯谱卷积序列架构">
+<meta name="twitter:description" content="不含注意力算子的序列架构：训练走 FFT，推理退化为 O(1) 二阶递推；32 个页面介绍主干、记忆、理论、实证、工程与边界。">
 <meta property="og:site_name" content="SimplCore">
 <meta property="og:locale" content="zh_CN">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"SimplCore","description":"纯谱卷积（SGC）序列架构研究实现：无注意力算子，训练走 FFT、推理走 O(1) IIR 流式。","programmingLanguage":["Python","C99"],"license":"Apache-2.0","copyrightHolder":{"@type":"Organization","name":"kino-koki"}}</script>
@@ -905,7 +907,7 @@ li::marker { color: var(--faint); }
 .viz-plate canvas.is-dragging{cursor:grabbing}
 /* 回顶淡入同时轻微上浮 */
 .to-top{transform:translateY(6px);
-  transition:opacity 180ms var(--ease),transform 180ms var(--ease)}
+  transition:opacity 180ms var(--ease),transform 180ms var(--ease),visibility 180ms var(--ease)}
 .to-top.is-on{transform:none}
 
 /* 页容器：一次只显示一页 */
@@ -1014,7 +1016,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
 .foot a{border-bottom:1px solid var(--line-2)}
 
 /* 页面导航面板：同一张展开纸片，只改定位 */
-.palette{position:fixed;z-index:35;top:auto;left:auto;right:var(--sp-6);
+.palette{position:fixed;z-index:70;top:auto;left:auto;right:var(--sp-6);
   bottom:calc(var(--sp-9) + 46px);width:252px;max-height:min(70vh,640px)}
 .palette.open{display:block}
 .toast{position:fixed;z-index:40;left:50%;bottom:var(--sp-7);transform:translateX(-50%);
@@ -1027,9 +1029,9 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
   width:34px;height:34px;display:grid;place-items:center;
   color:var(--olive);text-decoration:none;opacity:0;pointer-events:none;
   border:1px solid var(--line-2);border-radius:var(--radius);
-  background:var(--surface);box-shadow:var(--neu-up-sm);
-  transition:opacity 120ms var(--ease)}
-.to-top.is-on{opacity:1;pointer-events:auto;transition-duration:180ms}
+  background:var(--surface);box-shadow:var(--neu-up-sm);visibility:hidden;
+  transition:opacity 120ms var(--ease),visibility 120ms var(--ease)}
+.to-top.is-on{opacity:1;pointer-events:auto;visibility:visible;transition-duration:180ms}
 
 /* 微交互门控：hover 只在精细指针下，键盘由 :focus-visible 承担 */
 @media (hover:hover) and (pointer:fine){
@@ -1077,7 +1079,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
   .page-head{margin-top:var(--sp-6)}
   .page.is-active .hero-copy > *{animation:none!important}
   [data-reveal]{opacity:1!important;transform:none!important;transition:none!important;}
-  .to-top{transform:none;}
+  .to-top{transform:none;visibility:hidden;}
 }
 </style>
 </head>
@@ -2071,6 +2073,8 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
     return m && ids.indexOf(m[1]) >= 0 ? m[1] : DEFAULT;
   }
   function setCurrent(id, fromHash) {
+    /* 沉浸是全屏态：换页必须先退出，否则锁、全屏类与退出按钮会残留到新页 */
+    if (body.classList.contains('immersive-lock') && window.GL && window.GL.exitAll) window.GL.exitAll();
     pages.forEach(function (p) { p.classList.toggle('is-active', p.dataset.page === id); });
     var m = meta[id];
     document.title = m.title + ' · SimplCore';
@@ -2789,12 +2793,22 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&document.body.classList.contains('immersive-lock'))imm(null,false);
 });
 /* 沉浸互斥：任一时刻只有一个画布独占视口 */
+let lastImmKey=null;
 function imm(key,x){
+  const was=lastImmKey;
   exitAll();
   if(x&&key&&ENGINES[key]){
+    lastImmKey=key;
     ENGINES[key].stage.classList.add('immersive');
     document.body.classList.add('immersive-lock');
+    /* 全屏画布层级高于浮层：进入时收起所有展开纸片与页面面板 */
+    document.dispatchEvent(new CustomEvent('sc:immersive'));
     setTimeout(()=>Object.values(ENGINES).forEach(e=>e.resize()),60);
+  }else if(was){
+    /* 退出时把焦点还给原来的画布，避免落在隐藏的退出控件上 */
+    const e=ENGINES[was],c=e&&document.getElementById(e.stage.id.replace(/^stage_/,'cv_'));
+    if(c&&!c.closest('.page:not(.is-active)'))c.focus({preventScroll:true});
+    lastImmKey=null;
   }
 }
 function exitAll(){
