@@ -1650,8 +1650,8 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
       <p class="blk-p">CPU 纯 numpy 逐步循环下每 token 微秒常数大于 mamba（120.9 对 25.4），但每 token 微秒与状态随长度恒定（108.7@128 → 109.9@2048、15,968 B 五档恒定），attention 从 2.4@128 涨到 21.4@2048、8192 档 85.3。渐近性质不变，常数上涨来自小数组开销而非复杂度。</p>
       <h3 class="blk-h">许可与出处</h3>
       <p class="blk-p">项目按 Apache-2.0 许可发布，版权归 kino-koki，许可全文见权威仓库内 LICENSE 文件，仓库侧栏标注与许可文件一致。本站页面文件另按本站仓库的许可发布，两者不是同一套，不要混用。</p>
-      <p class="blk-p">这一站只做介绍。实现、预注册台账、闸门报告、复现步骤与全部说明文档都在唯一权威仓库 github.com/kino-koki/SimplCore。站内不展示源码、文档与文件索引，也不提供工作台式的操作入口。</p>
-      <p class="blk-note">项目许可全文见权威仓库内 LICENSE；页面不写死会过期的提交号，导航里的短标记 SGC 是架构名而非版本号。</p>
+      <p class="blk-p">这一站只做介绍。实现、预注册台账、闸门报告、复现步骤与全部说明文档都在唯一权威仓库 github.com/kino-koki/SimplCore，核对细节请直接到那里。</p>
+      <p class="blk-note">项目许可全文见权威仓库内 LICENSE；页面不绑定具体提交号，以免上游更新后立刻过期。</p>
     </div>
   </article>
   <article class="page" id="pg-tokenizer" data-page="tokenizer"
@@ -1787,7 +1787,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
       <table class="tbl"><thead><tr><th>分区</th><th>职责</th></tr></thead><tbody><tr><td data-l="分区">核心架构</td><td data-l="职责">谱卷积与哈希混合器、纯度守卫；归档混合器单独存放</td></tr><tr><td data-l="分区">模型与配置</td><td data-l="职责">模型定义、配置加载、流式状态与导出</td></tr><tr><td data-l="分区">训练</td><td data-l="职责">训练循环、数据管线、优化器与课程</td></tr><tr><td data-l="分区">评估</td><td data-l="职责">等预算对照、长上下文、吞吐与数学证明脚本</td></tr><tr><td data-l="分区">部署与后端</td><td data-l="职责">显存吞吐账本、后端契约与一致性检查</td></tr><tr><td data-l="分区">全模态</td><td data-l="职责">原生多模态、专家黏合与身份微调，均基于 SGC</td></tr><tr><td data-l="分区">生产化层</td><td data-l="职责">配置、版本化检查点、INT8 量化、流式引擎、安全、监控、调度与 HTTP 接口，纯 numpy</td></tr><tr><td data-l="分区">容器与 CI</td><td data-l="职责">k8s 清单（部署、服务、自动扩缩、中断预算、指标采集）与持续集成</td></tr><tr><td data-l="分区">运维与实验</td><td data-l="职责">运维、实验场与安全护栏，历史注记按当时状态读</td></tr><tr><td data-l="分区">机制说明</td><td data-l="职责">机制说明与可证伪边界</td></tr><tr><td data-l="分区">自检工具</td><td data-l="职责">自检、语料打包、架构探针</td></tr></tbody></table>      <p class="cap">表 12 · 分区职责一览。规模口径：1,734 个文件、803 个实现单元、233,016 行、456 份说明文档。</p>
       <h3 class="blk-h">两条值得单独说的分区</h3>
       <div class="cards">        <div class="card"><h3>生产化层</h3><p>与架构层同算子的纯 numpy 部署实现，随发布包交付；版本化检查点带哈希清单、原子写与篡改检测，缺权重时拒绝以随机权重启动，量化误差超档位阈值自动回退并如实标注。</p></div>        <div class="card"><h3>归档区</h3><p>五版架构 PDF、生成源码、重构稿、本地全部源码与结论，以及完整架构口径说明，按增量方式追加并配哈希清单；恢复报告说明 313 个曾带引用或承载证据链的文件如何按原路径归位。</p></div></div>
-      <p class="blk-note">站内只做分区级介绍。文件清单、实现细节、复现步骤与全部说明文档都在唯一权威仓库，页脚有入口。</p>
+      <p class="blk-note">文件清单、实现细节、复现步骤与全部说明文档都在唯一权威仓库，页脚有入口。</p>
       <h3 class="blk-h">规模怎么摊在各区</h3>
       <div class="strip">        <div class="strip-cell"><div class="strip-v">1,734</div><span class="strip-l">云端检出的文件总数</span></div>        <div class="strip-cell"><div class="strip-v">803</div><span class="strip-l">可解析的实现单元</span></div>        <div class="strip-cell"><div class="strip-v">233,016</div><span class="strip-l">实现单元合计行数</span></div>        <div class="strip-cell"><div class="strip-v">456</div><span class="strip-l">说明文档份数</span></div></div>
       <p class="blk-p">目录里另有容器与 CI 清单、运维与安全护栏、机制说明、自检工具等区。容器清单把部署、服务、自动扩缩、中断预算与指标采集固定下来；历史注记按当时状态读，不与当前产品线混算。归档区记录过一次误删资产恢复：313 个仍被引用或承载证据链的文件按原路径归位，主架构与纯度守卫未改。</p>
@@ -1954,13 +1954,13 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
     </header>
     <div class="pg-body">
       <h3 class="blk-h">引用这个项目</h3>
-      <table class="tbl"><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td data-l="项">项目</td><td data-l="值">SimplCore · 纯谱卷积（SGC）序列架构研究实现</td></tr><tr><td data-l="项">版权</td><td data-l="值">© 2026 kino-koki</td></tr><tr><td data-l="项">许可</td><td data-l="值">Apache-2.0（项目本体），许可全文见权威仓库</td></tr><tr><td data-l="项">许可全文</td><td data-l="值">见权威仓库内 LICENSE 文件；本站页面文件另按本站许可发布</td></tr><tr><td data-l="项">权威入口</td><td data-l="值">github.com/kino-koki/SimplCore</td></tr></tbody></table>      <p class="cap">表 19 · 引用与许可信息。项目许可按权威仓库内 LICENSE 文件判定；页面不写死会过期的提交号，导航里的短标记 SGC 是架构名，不是版本号。</p>
+      <table class="tbl"><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td data-l="项">项目</td><td data-l="值">SimplCore · 纯谱卷积（SGC）序列架构研究实现</td></tr><tr><td data-l="项">版权</td><td data-l="值">© 2026 kino-koki</td></tr><tr><td data-l="项">许可</td><td data-l="值">Apache-2.0（项目本体），许可全文见权威仓库</td></tr><tr><td data-l="项">许可全文</td><td data-l="值">见权威仓库内 LICENSE 文件；本站页面文件另按本站许可发布</td></tr><tr><td data-l="项">权威入口</td><td data-l="值">github.com/kino-koki/SimplCore</td></tr></tbody></table>      <p class="cap">表 19 · 引用与许可信息。项目许可按权威仓库内 LICENSE 文件判定；页面不绑定具体提交号。</p>
       <h3 class="blk-h">到哪里核对什么</h3>
       <div class="lines">        <div class="line-item"><h4>核对公式与实现</h4><p>核的阻尼振荡基参数化、核构造、二阶递推与纯度守卫，权威仓库里有公式与代码逐条对应的机制说明。</p></div>        <div class="line-item"><h4>核对读数与判据</h4><p>两条实证线、首张过全部闸门表、稳健性扫描、公平仲裁、生成质量判据与全部失败配置，各自有独立的报告与预注册台账。</p></div>        <div class="line-item"><h4>核对复现步骤</h4><p>安装与自检、语料打包、训练、等预算对照、生产门禁与设备后端的命令与验收清单，都在权威仓库的说明里。</p></div>        <div class="line-item"><h4>核对主张状态</h4><p>哪些结论能讲、哪些还不能讲，以权威仓库的主张状态与诚实边界为准；页面上的数字均带口径与失效条件。</p></div></div>
       <h3 class="blk-h">读这个站点的三条提醒</h3>
       <p class="blk-p">数字带口径：bpc、每字节比特数、状态字节比、困惑度比、胜窗数与置信区间分别属于不同对照台，不互相换算，也不挑一张报。</p>
       <p class="blk-p">结论带失效条件：机制对照不是端到端梯度真训，tiny 规模不是规模化质量，联想召回不是语言建模质量，工程门禁不是整体生产可用度。</p>
-      <p class="blk-p">设计令牌取自 Tuan-CLI 的官方 Web Workbench 设计语言（橄榄主色、和纸、3px 圆角、4px 间距刻度、液态玻璃与按钮语言），排版按衬线与大留白节奏组织；本站采用顶栏与独立页面，不复刻工作台侧栏。界面图标为线性图标语言，不依赖外部资源。</p>
+      <p class="blk-p">视觉令牌取自 Tuan-CLI 的官方 Web Workbench 设计语言（橄榄主色、和纸、3px 圆角、4px 间距刻度、液态玻璃与按钮语言），排版按衬线与大留白节奏组织。图标沿用线性图标语言。</p>
       <p class="blk-note">想参与、复现或核对，请直接去权威仓库；这一站只负责把整套 SimplCore 讲清楚。</p>
     </div>
   </article>
@@ -2073,6 +2073,10 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
     return m && ids.indexOf(m[1]) >= 0 ? m[1] : DEFAULT;
   }
   function setCurrent(id, fromHash) {
+    /* 非法路由回落到首页时同步地址栏，避免分享/刷新带着错地址 */
+    if (/^#\//.test(location.hash) && location.hash !== '#/' + id) {
+      try { history.replaceState(null, '', '#/' + id); } catch (e) {}
+    }
     /* 沉浸是全屏态：换页必须先退出，否则锁、全屏类与退出按钮会残留到新页 */
     if (body.classList.contains('immersive-lock') && window.GL && window.GL.exitAll) window.GL.exitAll();
     pages.forEach(function (p) { p.classList.toggle('is-active', p.dataset.page === id); });
