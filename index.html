@@ -1033,12 +1033,15 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
 /* 页面导航面板：同一张展开纸片，只改定位 */
 .palette{position:fixed;z-index:70;top:auto;left:auto;right:var(--sp-6);
   bottom:calc(var(--sp-9) + 46px);width:252px;max-height:min(70vh,640px)}
-.palette.open{display:block}
+/* 页面面板与形态纸片共用同一张开合动画：同方向、同纸感缩放 */
+.palette.open{display:block;animation:ds-open 180ms var(--ease) both}
+@keyframes toast-in{from{opacity:0;transform:translateX(-50%) translateY(6px)}
+  to{opacity:1;transform:translateX(-50%) translateY(0)}}
 .toast{position:fixed;z-index:40;left:50%;bottom:var(--sp-7);transform:translateX(-50%);
-  padding:var(--sp-2) var(--sp-4);font:10.5px var(--font-mono);letter-spacing:.04em;
+  padding:var(--sp-2) var(--sp-4);font:10.5px var(--font-ui);letter-spacing:.04em;
   color:var(--ink-2);display:none;border:1px solid var(--line-2);
   border-radius:var(--radius);background:var(--surface);box-shadow:var(--neu-up-sm)}
-.toast.open{display:block}
+.toast.open{display:block;animation:toast-in 180ms var(--ease) both}
 .toast.is-error{color:var(--danger)}
 .to-top{position:fixed;z-index:30;right:var(--sp-6);bottom:var(--sp-9);
   width:34px;height:34px;display:grid;place-items:center;
@@ -2355,9 +2358,9 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
   function doCopy(c) {
     var text = c.getAttribute('data-copy') || c.textContent;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { flash('copied', false); },
-        function () { var ok = legacyCopy(text); flash(ok ? 'copied' : 'copy blocked', !ok); });
-    } else { var ok = legacyCopy(text); flash(ok ? 'copied' : 'copy blocked', !ok); }
+      navigator.clipboard.writeText(text).then(function () { flash('地址已复制', false); },
+        function () { var ok = legacyCopy(text); flash(ok ? '地址已复制' : '复制被浏览器阻止', !ok); });
+    } else { var ok = legacyCopy(text); flash(ok ? '地址已复制' : '复制被浏览器阻止', !ok); }
   }
   document.addEventListener('click', function (ev) {
     var c = ev.target.closest && ev.target.closest('[data-copy]');
@@ -2556,11 +2559,14 @@ function createViz(cfg){
     d.textContent='当前环境未启用 WebGL，此图版留空；页面文字与表格不受影响。';stage.appendChild(d);return null}
   const VS=`attribute vec3 aPos;attribute vec3 aCol;uniform mat4 uM;uniform float uPt;
     varying vec3 vC;void main(){gl_Position=uM*vec4(aPos,1.0);gl_PointSize=uPt;vC=aCol;}`;
-  const FS=`precision mediump float;varying vec3 vC;void main(){gl_FragColor=vec4(vC,.96);}`;
+  /* 几何换形态时线色在 180ms 内由纸色浮出，画布底始终是实纸，不做整幅淡入 */
+  const FS=`precision mediump float;varying vec3 vC;uniform float uFade;uniform vec3 uPaper;
+    void main(){gl_FragColor=vec4(mix(uPaper,vC,uFade),.96);}`;
   function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
   const aP=gl.getAttribLocation(pr,'aPos'),aC=gl.getAttribLocation(pr,'aCol'),
-        uM=gl.getUniformLocation(pr,'uM'),uPt=gl.getUniformLocation(pr,'uPt');
+        uM=gl.getUniformLocation(pr,'uM'),uPt=gl.getUniformLocation(pr,'uPt'),
+        uFade=gl.getUniformLocation(pr,'uFade'),uPaper=gl.getUniformLocation(pr,'uPaper');
   const buf=gl.createBuffer(),pbuf=gl.createBuffer();
   gl.clearColor(PAPER[0],PAPER[1],PAPER[2],1);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
 
@@ -2715,6 +2721,11 @@ function createViz(cfg){
   }
   const ROT0=cfg.rot0||[-.32,.12];
   let R=build(cfg.kind),rotYv=ROT0[0],rotXv=ROT0[1],zoomV=1,paused=false,userMoved=false,t=0,kind=cfg.kind,fitDist=6,fitGoal=6,fitDirty=true,visible=true,spinTick=0,needDraw=true,drawCount=0;
+  let inkFade=1,fadeStart=0;
+  function markInk(){
+    if(document.documentElement.hasAttribute('data-reduced')){inkFade=1;needDraw=true;return}
+    inkFade=0;fadeStart=performance.now();needDraw=true;
+  }
   function bind(b){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(aP);
     gl.vertexAttribPointer(aP,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(aC);
     gl.vertexAttribPointer(aC,3,gl.FLOAT,false,24,12)}
@@ -2774,7 +2785,9 @@ function createViz(cfg){
       if((spinTick++&7)===0){markFit();protect()}
     }
     camera();
+    if(inkFade<1){inkFade=Math.min(1,(ts-fadeStart)/180);needDraw=true}
     gl.viewport(0,0,c.width,c.height);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(uFade,inkFade);gl.uniform3fv(uPaper,PAPER);
     gl.uniform1f(uPt,1.25);bind(buf);gl.drawArrays(gl.LINES,0,V.length/6);
     const breathe=(paused||reduced)?0:Math.sin(ts*.0012)*.45;
     gl.uniform1f(uPt,3.8+breathe);bind(pbuf);
@@ -2817,16 +2830,17 @@ function createViz(cfg){
   if(cfg.sel&&document.getElementById(cfg.sel))document.getElementById(cfg.sel).onchange=e=>{
     kind=e.target.value;R=build(kind);
     const lab=document.getElementById(cfg.label);if(lab)lab.textContent=e.target.selectedOptions[0].textContent;
-    zoomV=1;userMoved=false;protect(true)};
+    zoomV=1;userMoved=false;protect(true);markInk()};
   addEventListener('resize',resize);
   const eng={key:cfg.key,resize,engine:1,get kind(){return kind},get paused(){return paused},
     get R(){return R},get fitDist(){return fitDist},get V(){return V},get rot(){return [rotYv,rotXv]},
     set rot(a){rotYv=a[0];rotXv=a[1];userMoved=true;markFit();protect()},get userMoved(){return userMoved},
     set userMoved(v){userMoved=v},get visible(){return visible},
     set visible(v){if(visible!==v){visible=v;needDraw=true}},
-    setKind(k){kind=k;R=build(k);zoomV=1;userMoved=false;markFit();protect(true)},
+    setKind(k){kind=k;R=build(k);zoomV=1;userMoved=false;markFit();protect(true);markInk()},
     rebuild(){R=build(kind);zoomV=1;userMoved=false;markFit();protect(true)},
     setPause,refresh:camera,applyTheme,render,stage,
+    get inkFade(){return inkFade},
     get needDraw(){return needDraw},get rendered(){return drawCount},
     activate(){visible=true;needDraw=true;resize();camera()}};
   resize();
