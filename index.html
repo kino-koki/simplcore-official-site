@@ -1120,6 +1120,51 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
   .pager .crumb{margin-left:0;width:100%}
   .tbl{font-size:11px}
 }
+/* ── 微交互收口：层叠最后一段，保证与前面的组件定义不打架 ─────────
+   回顶淡入与轻微上浮共用 180ms，纸片条目按可见顺序错峰浮现，
+   选中态、整站滚动条、焦点环、复制反馈全部沿用同一套纸/橄榄令牌。 */
+.to-top{transition:opacity 180ms var(--ease),transform 180ms var(--ease),visibility 180ms var(--ease)}
+.to-top.is-on{transition-duration:180ms}
+::selection{background:var(--accent-soft);color:var(--ink)}
+html{scrollbar-width:thin;scrollbar-color:var(--line-2) var(--canvas)}
+html::-webkit-scrollbar{width:8px;height:8px}
+html::-webkit-scrollbar-track{background:var(--canvas)}
+html::-webkit-scrollbar-thumb{background:var(--line-2);
+  box-shadow:inset 0 0 0 2px var(--canvas);border-radius:var(--radius);}
+@media (hover:hover) and (pointer:fine){
+  html::-webkit-scrollbar-thumb:hover{background:var(--olive)}
+}
+/* 键盘焦点环统一 2px，画布因内描边保留 -3px 偏移 */
+.ds-trigger:focus-visible,.ds-item:focus-visible,.pager .crumb:focus-visible,
+.pg-body .blk-p a:focus-visible,.pg-body .blk-note a:focus-visible{
+  outline:2px solid var(--olive);outline-offset:2px}
+/* 复制成功：地址本身给一次 160ms 墨色提亮，配合纸片提示，不新增弹窗 */
+.term-cmd[data-copy]{transition:color 160ms var(--ease),text-decoration-color 160ms var(--ease)}
+.term-cmd.is-copied{color:var(--olive);text-decoration-color:var(--olive)}
+/* 纸片条目浮现：与纸片滑入同源，逐项延迟封顶 120ms、单条 160ms */
+@keyframes ds-item-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.ds-sheet.is-in-items .ds-item{animation:ds-item-in 160ms var(--ease) both;
+  animation-delay:var(--d,0ms)}
+/* 当前页／当前形态项承载焦点，立即完整可见，不让焦点环等浮现动画 */
+.ds-sheet.is-in-items .ds-item.active,
+.ds-sheet.is-in-items .ds-item[aria-selected="true"]{animation:none}
+@media (hover:hover) and (pointer:fine){
+  .cards .card:active,.line-item:active,.strip-cell:active{border-top-color:var(--olive)}
+  .ds-trigger:active,.ds-item:active{background:var(--accent-soft)}
+}
+
+/* 系统级偏好：高对比与强制颜色模式下守住细线、焦点与选中态的可辨识度 */
+@media (prefers-contrast: more){
+  :root{--line-2:#9A8F70;--faint:#5A5542}
+  html[data-scheme="dark"]{--line-2:rgba(238,234,214,.34)}
+}
+@media (forced-colors: active){
+  :focus-visible,.ds-trigger:focus-visible,.ds-item:focus-visible,
+  .pager .crumb:focus-visible{outline-color:Highlight}
+  .viz-plate,.ds-sheet,.tbl th,.tbl td,.cards .card,.line-item,.pager{border-color:CanvasText}
+  ::selection{background:Highlight;color:HighlightText}
+}
+
 @media print{
   .page{display:block!important;page-break-after:always}
   .palette,.to-top,.toast,.scheme-toggle,.viz-wrap,.pager,.viz-foot,.viz-cap,.viz-exit,.ds-sheet{display:none!important}
@@ -2131,13 +2176,24 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
   var body = document.body;
   /* 统一互斥：任一时刻只有一张展开纸片 */
   var vizDs = [].slice.call(document.querySelectorAll('.ds[data-ds="viz"]'));
+  /* 纸片条目按可见顺序错峰浮现；减弱动效与关闭时立即清掉，
+     动画只作氛围，不延迟焦点、不改变 aria 状态 */
+  function stagger(sh) {
+    if (reduced.matches || !sh) return;
+    var its = sh.querySelectorAll('.ds-item');
+    for (var i = 0; i < its.length; i++) {
+      its[i].style.setProperty('--d', Math.min(i * 16, 120) + 'ms');
+    }
+    sh.classList.add('is-in-items');
+  }
+  function unstagger(sh) { if (sh) sh.classList.remove('is-in-items'); }
   function closeAllDs(except) {
     vizDs.forEach(function (d) {
       if (d === except) return;
       d.classList.remove('is-open');
       var t = d.querySelector('.ds-trigger'), sh = d.querySelector('.ds-sheet');
       if (t) t.setAttribute('aria-expanded', 'false');
-      if (sh) sh.setAttribute('aria-hidden', 'true');
+      if (sh) { sh.setAttribute('aria-hidden', 'true'); unstagger(sh); }
     });
   }
   function placeSheet(sh, tr) {
@@ -2327,6 +2383,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
     palette.classList.toggle('open', open);
     palette.setAttribute('aria-hidden', String(!open));
     if (menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
+    if (open) stagger(palette); else unstagger(palette);
     if (open) {
       closeAllDs();
       var f = palette.querySelector('a.active') || palette.querySelector('a');
@@ -2406,11 +2463,17 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
 
   /* ---------- 4 · 复制 ---------- */
   var toast = document.querySelector('.toast'), toastTimer = 0;
+  var copyEl = document.querySelector('.term-cmd[data-copy]'), copyTimer = 0;
   function flash(msg, bad) {
     if (!toast) return;
     toast.textContent = msg; toast.classList.toggle('is-error', !!bad);
     toast.classList.add('open'); clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove('open'); }, 1800);
+    if (copyEl) {
+      clearTimeout(copyTimer);
+      copyEl.classList.toggle('is-copied', !bad);
+      if (!bad) copyTimer = setTimeout(function () { copyEl.classList.remove('is-copied'); }, 900);
+    }
   }
   function legacyCopy(text) {
     var ta = document.createElement('textarea');
@@ -2535,6 +2598,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
       d.classList.toggle('is-open', x);
       tr.setAttribute('aria-expanded', String(x));
       sh.setAttribute('aria-hidden', String(!x));
+      if (x) stagger(sh); else unstagger(sh);
       if (x) {
         placeSheet(sh, tr);
         var cur = items.find(function (a) { return a.getAttribute('aria-selected') === 'true'; });
