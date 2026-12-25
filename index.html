@@ -1397,7 +1397,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
     <div class="pg-body">
       <div class="strip">        <div class="strip-cell"><div class="strip-v">648/648</div><span class="strip-l">对 attention 与 mamba 各 648 窗全赢</span></div>        <div class="strip-cell"><div class="strip-v">72/72</div><span class="strip-l">训练长度 256 外推到 4096、8192 仍全赢</span></div>        <div class="strip-cell"><div class="strip-v">24/24</div><span class="strip-l">联想召回台对 sgc 与 mamba 各 24 档全赢</span></div>        <div class="strip-cell"><div class="strip-v">131×</div><span class="strip-l">8192 档状态字节比</span></div></div>
       <h3 class="blk-h">建模台：真实语料与长度外推</h3>
-      <p class="blk-p">平均 held-out bpc 6.4164，对 attention 逐窗配对差 −0.1061、CI95 [−0.1070, −0.1052]、648/648 窗赢；对 mamba −0.0336、CI95 [−0.0343, −0.0329]、648/648 窗赢。训练长度 256 外推到 4096 对 mamba 仍 −0.0366、72/72 窗赢；独立补测 8192 档 6.4129、−0.0364、72/72 赢。状态在 4096 档省 65.7×，8192 档 131×。</p>
+      <p class="blk-p">平均 held-out bpc 6.4164，对 attention 逐窗配对差 −0.1061、CI95 [−0.1070, −0.1052]、648/648 窗赢；对 mamba −0.0336、CI95 [−0.0343, −0.0329]、648/648 窗赢。训练长度 256 外推到 4096 对 mamba 仍 −0.0366、72/72 窗赢；独立补测 8192 档 6.4129、−0.0364、72/72 赢。状态在 4096 档省 65.7×，8192 档 131×。 对 mamba 的这一项此前一度是 +0.0314、零个窗赢；长上下文机制原地融入主干、重新按同预算配对后才翻到现在的读数。改的是同一份实现与配对口径，读数更新过程照实留着，不把旧数当新结论。</p>
       <p class="blk-p">首张过全部闸门的真实语料等预算表：6 语种 UD 树库 char 词表、三个种子、64k tokens、等预算配对、参数对齐 ±5%；均值差 −0.0488、CI [−0.0874, −0.0163]，逐窗 32:0 / 30:2 / 22:10。优势稳健于五个种子、序列长度 256、32k / 64k 预算与多语种档。</p>
       <h3 class="blk-h">召回台：合成 O(1) 状态联想召回</h3>
       <p class="blk-p">平均 EM 0.620 对历史别名 0.593，配对差 +0.0272、CI95 [+0.0081, +0.0486]，对 sgc 与 mamba 各 24/24 档赢。这一侧靠稀疏精确保留的绑定取胜，与建模台需要字符级局部统计的需求正好相反。</p>
@@ -2280,6 +2280,23 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
     });
     syncToggle();
   }
+
+  /* ---------- 2b · 操作提示按指针类型换说法 ----------
+     触屏没有滚轮、方向键、R 与 ESC，桌面说明书在手机上会误导；
+     HTML 里保留桌面文案作为无 JS 的兜底，运行时按粗指针覆盖。 */
+  var coarsePtr = window.matchMedia('(pointer: coarse)');
+  var hints = [].slice.call(document.querySelectorAll('.viz-hint'));
+  hints.forEach(function (h) { h.setAttribute('data-hint-fine', h.textContent.trim()); });
+  function syncHints() {
+    hints.forEach(function (h) {
+      h.textContent = coarsePtr.matches
+        ? '拖动旋转 · 双指缩放 · 连点两下沉浸 · 右上角收起退出'
+        : h.getAttribute('data-hint-fine');
+    });
+  }
+  syncHints();
+  if (coarsePtr.addEventListener) coarsePtr.addEventListener('change', syncHints);
+  else if (coarsePtr.addListener) coarsePtr.addListener(syncHints);
 
   /* ---------- 3 · 页面面板 ---------- */
   var palette = document.getElementById('pageMenu');
