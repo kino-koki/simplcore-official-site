@@ -2,6 +2,18 @@
 <html lang="zh-CN" data-washi="site">
 <head>
 <meta charset="utf-8">
+<script>
+/* 白屏兜底：任何脚本异常都退回「无脚本顺序长页」，绝不让 html.js 把 33 页全藏起来 */
+(function(){var r=document.documentElement;
+  function rescue(){r.classList.remove('js');
+    var p=document.querySelector('.page'); if(p)p.classList.add('is-active');}
+  function guard(){if(r.classList.contains('js')&&(!document.querySelector('.page.is-active')
+    ||!window.__siteReady))rescue();}
+  addEventListener('error',function(e){if(e&&(e.error||e.filename))guard();});
+  addEventListener('unhandledrejection',guard);
+  addEventListener('load',function(){setTimeout(guard,0);});
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F4F0E4">
@@ -769,9 +781,14 @@ li::marker { color: var(--faint); }
   table, pre, .callout { break-inside: avoid; }
 }
 
+/* 中文清晰度：正文基准 15px、中文优先落到系统高质量字形、开启字偶距与灰度平滑 */
+body{font-size:15px;text-rendering:optimizeLegibility;
+  -moz-osx-font-smoothing:grayscale;font-kerning:normal}
+:root{--font-mono:ui-monospace,SFMono-Regular,"JetBrains Mono","Cascadia Code",Consolas,
+  "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",monospace}
 
 /* ── 多页层：单文件 hash 路由，每页独立成章 ─────────────── */
-.skip{position:absolute;left:var(--sp-4);top:-60px;z-index:80;font:600 10.5px/1.6 var(--font-mono);
+.skip{position:absolute;left:var(--sp-4);top:-60px;z-index:80;font:600 11.5px/1.6 var(--font-mono);
   letter-spacing:.06em;color:var(--ink);padding:var(--sp-2) var(--sp-3);
   border:1px solid var(--line-2);border-radius:var(--radius);background:var(--surface)}
 .skip:focus{top:var(--sp-4)}
@@ -785,17 +802,17 @@ html:not(.js) .viz-plate,html:not(.js) .viz-foot,html:not(.js) .viz-cap,
 html:not(.js) .hero-cta,html:not(.js) .btn-viz{display:none!important}
 html:not(.js) .viz-wrap::before{
   content:"当前环境未启用脚本，此图版留空；页面文字与表格不受影响。";
-  display:block;padding:var(--sp-6);font:11.5px/1.75 var(--font-ui);color:var(--muted);
+  display:block;padding:var(--sp-6);font:12.5px/1.75 var(--font-ui);color:var(--muted);
   background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius);}
 /* WebGL 不可用时的纸面说明与整站字体、留白、圆角同源 */
-.gl-fallback{font:11.5px/1.75 var(--font-ui);color:var(--muted);padding:var(--sp-6)}
+.gl-fallback{font:12.5px/1.75 var(--font-ui);color:var(--muted);padding:var(--sp-6)}
 
 /* ── 统一展开控件：触发、浮层、条目、折角共用一套令牌 ───── */
 .ds{position:relative;display:inline-flex;vertical-align:middle}
 .ds-trigger{
   display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
   min-height:34px;padding:0 var(--sp-3);
-  font:600 10.5px var(--font-mono);letter-spacing:.06em;color:var(--ink-2);
+  font:600 11.5px var(--font-mono);letter-spacing:.06em;color:var(--ink-2);
   text-decoration:none;white-space:nowrap;cursor:pointer;list-style:none;
   background:var(--surface);border:1px solid var(--line-2);
   border-radius:var(--radius);box-shadow:var(--neu-up-sm);
@@ -827,7 +844,7 @@ html:not(.js) .viz-wrap::before{
   margin:var(--sp-3) 0 var(--sp-1);padding-top:var(--sp-2);border-top:1px solid var(--line)}
 .ds-sheet>.ds-label:first-child{border-top:0;margin-top:0;padding-top:0}
 .ds-item{display:flex;align-items:center;gap:var(--sp-2);min-height:30px;
-  padding:6px var(--sp-2);font:10.5px/1.6 var(--font-mono);
+  padding:6px var(--sp-2);font:11.5px/1.6 var(--font-mono);
   color:var(--ink-2);text-decoration:none;white-space:nowrap;
   border-radius:var(--radius);}
 .ds-item .n{color:var(--faint);flex:none;min-width:2.4em}
@@ -858,7 +875,7 @@ html:not(.js) .viz-wrap::before{
 /* 明暗切换并入页脚，作细线文字链，不再是顶栏控件 */
 .scheme-toggle{display:inline-flex;align-items:center;justify-content:center;
   gap:var(--sp-2);width:34px;min-height:34px;padding:0;
-  font:10.5px var(--font-mono);letter-spacing:.04em;text-decoration:none;
+  font:11.5px var(--font-mono);letter-spacing:.04em;text-decoration:none;
   border-bottom:1px solid var(--line-2);cursor:pointer}
 /* 页脚链接有自己的墨色，明暗切换按 --ink 走，保证图标随主题换墨 */
 .foot-inner .scheme-toggle,.foot-inner .scheme-toggle:hover{color:var(--ink)}
@@ -949,13 +966,13 @@ html.js .page{display:none}
 html.js .page.is-active{display:block}
 html:not(.js) .page{page-break-after:always}
 .page-head{border-bottom:1px solid var(--line);padding-bottom:var(--sp-6);margin-bottom:var(--sp-7)}
-.page-kicker{font:600 10.5px var(--font-mono);letter-spacing:.12em;color:var(--olive);margin:0 0 var(--sp-3)}
+.page-kicker{font:600 11.5px var(--font-mono);letter-spacing:.12em;color:var(--olive);margin:0 0 var(--sp-3)}
 .page-head h1{font:600 clamp(26px,3.2vw,40px)/1.32 var(--font-display);
   letter-spacing:.01em;color:var(--ink);margin:0 0 var(--sp-3)}
 .page-head h1 .em{color:var(--olive)}
 .page-head h1:focus{outline:none}
-.page-intro{font:13.5px/1.8 var(--font-ui);color:var(--ink-2);max-width:68ch;margin:0}
-.page-stamp{display:block;margin-top:var(--sp-4);font:10.5px var(--font-mono);
+.page-intro{font:15px/1.8 var(--font-ui);color:var(--ink-2);max-width:68ch;margin:0}
+.page-stamp{display:block;margin-top:var(--sp-4);font:11.5px var(--font-mono);
   letter-spacing:.08em;color:var(--faint)}
 .pg-body > :not(:first-child){margin-top:var(--sp-7)}
 .page-head.hero-head{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--sp-7);align-items:start}
@@ -965,40 +982,40 @@ html:not(.js) .page{page-break-after:always}
 .hero-side .viz-plate{height:clamp(260px,30vw,360px)}
 .blk-h{font:600 17px/1.5 var(--font-display);letter-spacing:.01em;color:var(--ink);
   margin:0;padding-bottom:var(--sp-2);border-bottom:1px solid var(--line)}
-.blk-p{font:13px/1.85 var(--font-ui);color:var(--ink-2);margin:0}
-.blk-p code,.cards code,.lines code{font:11.5px var(--font-mono);color:var(--olive);background:var(--sunken);padding:1px 4px}
+.blk-p{font:14px/1.85 var(--font-ui);color:var(--ink-2);margin:0}
+.blk-p code,.cards code,.lines code{font:12.5px var(--font-mono);color:var(--olive);background:var(--sunken);padding:1px 4px}
 .pg-body .blk-p a,.pg-body .blk-note a,.pg-body .cap a,.pg-body .tbl a{
   color:var(--olive);text-decoration:none;border-bottom:1px solid var(--line-2)}
 .pg-body .blk-p a:hover,.pg-body .blk-note a:hover{border-bottom-color:var(--olive)}
 .pg-body .blk-p a:focus-visible,.pg-body .blk-note a:focus-visible{
   outline:1px solid var(--olive);outline-offset:2px}
-.blk-note{font:11.5px/1.85 var(--font-ui);color:var(--muted);margin:0;
+.blk-note{font:12.5px/1.85 var(--font-ui);color:var(--muted);margin:0;
   border-top:1px solid var(--line);padding-top:var(--sp-3)}
 
 /* 细线卡：两列起，宽屏三列 */
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--sp-6)}
 .cards .card{background:none;box-shadow:none;border-top:1px solid var(--line-2);
   padding:var(--sp-4) 0}
-.cards .card h3{font:600 13.5px/1.6 var(--font-display);color:var(--ink);margin:0 0 var(--sp-2)}
-.cards .card p{font:12px/1.8 var(--font-ui);color:var(--ink-2);margin:0}
+.cards .card h3{font:600 15px/1.6 var(--font-display);color:var(--ink);margin:0 0 var(--sp-2)}
+.cards .card p{font:13px/1.8 var(--font-ui);color:var(--ink-2);margin:0}
 
 /* 细线清单：横向界行，不用竖条与徽章 */
 .lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--sp-6)}
 .line-item{border-top:1px solid var(--line-2);padding:var(--sp-3) 0}
-.line-item h4{font:600 11px/1.7 var(--font-mono);letter-spacing:.04em;color:var(--olive);margin:0 0 var(--sp-1)}
-.line-item p{font:11.5px/1.8 var(--font-ui);color:var(--ink-2);margin:0}
+.line-item h4{font:600 12px/1.7 var(--font-mono);letter-spacing:.04em;color:var(--olive);margin:0 0 var(--sp-1)}
+.line-item p{font:12.5px/1.8 var(--font-ui);color:var(--ink-2);margin:0}
 
 /* 表与图注 */
-.tbl{width:100%;border-collapse:collapse;font:11.5px/1.7 var(--font-ui);color:var(--ink-2)}
-.tbl th{font:600 10.5px/1.7 var(--font-mono);letter-spacing:.04em;color:var(--olive);
+.tbl{width:100%;border-collapse:collapse;font:12.5px/1.7 var(--font-ui);color:var(--ink-2)}
+.tbl th{font:600 11.5px/1.7 var(--font-mono);letter-spacing:.04em;color:var(--olive);
   text-align:left;padding:var(--sp-2) var(--sp-3) var(--sp-2) 0;border-bottom:1px solid var(--line-2)}
 .tbl td{padding:var(--sp-3) var(--sp-3) var(--sp-3) 0;border-bottom:1px solid var(--line);
   vertical-align:top}
 .tbl tr:last-child td{border-bottom:0}
-.cap{font:10.5px/1.8 var(--font-mono);color:var(--muted);margin:var(--sp-3) 0 0}
+.cap{font:11.5px/1.8 var(--font-mono);color:var(--muted);margin:var(--sp-3) 0 0}
 .strip{margin:0}
 .strip-v{font:600 24px/1.25 var(--font-mono)}
-.strip-l{font:10.5px/1.7 var(--font-ui)}
+.strip-l{font:11.5px/1.7 var(--font-ui)}
 
 /* 3D 视窗：画布独占纸面，控件全部在外 */
 .viz-wrap{margin-top:var(--sp-7)}
@@ -1008,7 +1025,7 @@ html:not(.js) .page{page-break-after:always}
 .viz-plate canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
 .viz-plate canvas:focus-visible{outline:2px solid var(--olive);outline-offset:-3px}
 .viz-exit{display:none;position:absolute;top:var(--sp-4);right:var(--sp-4);z-index:3;
-  font:600 10.5px var(--font-mono);letter-spacing:.06em;color:var(--ink-2);text-decoration:none;
+  font:600 11.5px var(--font-mono);letter-spacing:.06em;color:var(--ink-2);text-decoration:none;
   align-items:center;justify-content:center;min-height:34px;padding:0 var(--sp-3);
   border:1px solid var(--line-2);border-radius:var(--radius);
   background:var(--surface);box-shadow:var(--neu-up-sm)}
@@ -1025,7 +1042,7 @@ body.immersive-lock{overflow:hidden}
    让它们同时退出 Tab 顺序，不留看得见点不着的键盘焦点 */
 body.immersive-lock .pager,body.immersive-lock .foot,
 body.immersive-lock .to-top,body.immersive-lock .toast,
-body.immersive-lock .skip{visibility:hidden;transition:none}
+body.immersive-lock .skip,body.immersive-lock .topbar{visibility:hidden;transition:none}
 .viz-foot{display:flex;align-items:center;gap:var(--sp-4);flex-wrap:wrap;
   padding:var(--sp-3) 0 0}
 /* 原生 select 退为数据镜像，可见形态由统一展开控件承担 */
@@ -1033,26 +1050,26 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
   opacity:0;pointer-events:none;z-index:-1}
 .ds--viz .ds-trigger{width:220px;justify-content:space-between}
 .ds--viz .ds-sheet{left:0;right:auto;width:220px}
-.ds--viz .ds-item{font-size:10.5px}
-.viz-hint{font:10.5px/1.7 var(--font-mono);color:var(--faint)}
+.ds--viz .ds-item{font-size:11.5px}
+.viz-hint{font:11.5px/1.7 var(--font-mono);color:var(--faint)}
 /* 功能性状态给一枚 160ms 淡入的橄榄小字，不新增控件、不做弹窗 */
-.viz-state{font:10.5px/1.7 var(--font-mono);color:var(--olive);
+.viz-state{font:11.5px/1.7 var(--font-mono);color:var(--olive);
   flex-basis:100%;margin-top:-4px}
 .viz-state:empty{display:none}
 @keyframes state-in{from{opacity:0}to{opacity:1}}
 .viz-state.is-in{animation:state-in 160ms var(--ease) both}
 @media (prefers-reduced-motion:reduce){.viz-state.is-in{animation:none}}
-.viz-cap{font:11px/1.8 var(--font-mono);color:var(--muted);margin:var(--sp-3) 0 0}
+.viz-cap{font:12px/1.8 var(--font-mono);color:var(--muted);margin:var(--sp-3) 0 0}
 .viz-plate.immersive .viz-exit{display:inline-flex}
 
 /* 翻页与页脚 */
 .pager{max-width:1180px;margin:0 auto;padding:var(--sp-6) var(--sp-6) var(--sp-8);
   display:flex;align-items:center;gap:var(--sp-5);border-top:1px solid var(--line)}
 .pager [aria-disabled="true"]{color:var(--faint);border-bottom:0;cursor:default;pointer-events:none}
-.pager a{font:11px/1.7 var(--font-mono);color:var(--ink-2);text-decoration:none;
+.pager a{font:12px/1.7 var(--font-mono);color:var(--ink-2);text-decoration:none;
   border-bottom:1px solid var(--line-2);max-width:42%;overflow:hidden;
   text-overflow:ellipsis;white-space:nowrap}
-.pager .crumb{font:10.5px var(--font-mono);color:var(--faint);margin-left:auto;
+.pager .crumb{font:11.5px var(--font-mono);color:var(--faint);margin-left:auto;
   max-width:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 .pager .crumb:hover{color:var(--olive);border-bottom-color:var(--olive)}
 .pager .crumb:focus-visible{outline:1px solid var(--olive);outline-offset:2px}
@@ -1075,7 +1092,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
 @keyframes toast-in{from{opacity:0;transform:translateX(-50%) translateY(6px)}
   to{opacity:1;transform:translateX(-50%) translateY(0)}}
 .toast{position:fixed;z-index:40;left:50%;bottom:var(--sp-7);transform:translateX(-50%);
-  padding:var(--sp-2) var(--sp-4);font:10.5px var(--font-ui);letter-spacing:.04em;
+  padding:var(--sp-2) var(--sp-4);font:11.5px var(--font-ui);letter-spacing:.04em;
   color:var(--ink-2);display:none;border:1px solid var(--line-2);
   border-radius:var(--radius);background:var(--surface);box-shadow:var(--neu-up-sm)}
 .toast.open{display:block;animation:toast-in 180ms var(--ease) both}
@@ -1136,7 +1153,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
   .pager{flex-wrap:wrap;gap:var(--sp-3)}
   .pager a{max-width:100%}
   .pager .crumb{margin-left:0;width:100%}
-  .tbl{font-size:11px}
+  .tbl{font-size:12px}
 }
 /* ── 微交互收口：层叠最后一段，保证与前面的组件定义不打架 ─────────
    回顶淡入与轻微上浮共用 180ms，纸片条目按可见顺序错峰浮现，
@@ -1187,6 +1204,46 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
   ::selection{background:Highlight;color:HighlightText}
 }
 
+/* ── 极简导航：一条纸色细线，只有字标、页面入口与仓库入口 ──
+   没有侧栏、没有分组菜单、没有工作台式操作区；sticky 占位，不遮挡页头。 */
+.topbar{position:sticky;top:0;z-index:45;background:var(--surface);
+  border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1180px;margin:0 auto;min-height:48px;
+  padding:0 var(--sp-6);display:flex;align-items:center;gap:var(--sp-5)}
+.brand{font:600 14px/1.5 var(--font-display);letter-spacing:.02em;color:var(--ink);
+  text-decoration:none;white-space:nowrap}
+.topbar-note{font:11.5px/1.7 var(--font-mono);color:var(--faint);
+  flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar-menu,.topbar-repo{display:inline-flex;align-items:center;justify-content:center;
+  gap:var(--sp-2);min-height:34px;padding:0 var(--sp-3);flex:none;
+  font:600 11.5px/1.7 var(--font-mono);letter-spacing:.04em;
+  color:var(--ink-2);text-decoration:none;border:1px solid var(--line-2);
+  border-radius:var(--radius);background:var(--surface);box-shadow:var(--neu-up-sm);
+  transition:color 160ms var(--ease-io),border-color 160ms var(--ease-io),
+             box-shadow 160ms var(--ease-io)}
+.topbar-menu .ds-caret{margin-top:-3px}
+.topbar-menu[aria-expanded="true"]{color:var(--olive);border-color:var(--olive);
+  box-shadow:var(--neu-down-sm)}
+.topbar-menu[aria-expanded="true"] .ds-caret{transform:rotate(225deg);margin-top:2px}
+.topbar-repo{border-color:transparent;box-shadow:none;background:none;
+  border-bottom:1px solid var(--line-2)}
+.brand:focus-visible,.topbar-menu:focus-visible,.topbar-repo:focus-visible{
+  outline:2px solid var(--olive);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+  .topbar-menu:hover,.topbar-repo:hover,.brand:hover{color:var(--olive)}
+  .topbar-menu:hover{border-color:var(--olive)}
+  .topbar-repo:hover{border-bottom-color:var(--olive)}
+}
+@media (max-width:480px){
+  .topbar-inner{gap:var(--sp-3);padding:0 var(--sp-4)}
+  .topbar-note{display:none}
+  .brand{flex:1;font-size:13px}
+}
+@media (pointer:coarse){.topbar-menu,.topbar-repo{min-height:44px}}
+body.immersive-lock .topbar{visibility:hidden}
+@media print{.topbar{display:none!important}}
+html:not(.js) .topbar-menu{display:none}
+
 /* ── 桌面端按钮：启用设计语言里本就存在的 .btn 令牌，不再只剩细线文字 ──
    3px 圆角、拟物微凸、按下内凹；主按钮取 send 柠檬绿，次按钮与纸片同源。
    hover 只在精细指针，键盘由 :focus-visible 承担；无脚本时链接仍可跳转。 */
@@ -1195,7 +1252,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
 .hero-cta .btn{min-height:40px;padding:0 var(--sp-5)}
 .btn-arrow{width:14px;height:14px;margin-left:2px;transition:transform 160ms var(--ease)}
 .hero-links{display:flex;flex-basis:100%;flex-wrap:wrap;align-items:center;
-  gap:var(--sp-4);margin-top:var(--sp-2);font:10.5px/1.7 var(--font-mono);color:var(--faint)}
+  gap:var(--sp-4);margin-top:var(--sp-2);font:11.5px/1.7 var(--font-mono);color:var(--faint)}
 .hero-links span{letter-spacing:.08em}
 .hero-links a{color:var(--ink-2);text-decoration:none;
   border-bottom:1px solid var(--line-2);transition:color 160ms var(--ease-io),
@@ -1229,7 +1286,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
 /* 翻页条按钮：覆盖 .pager a 的细线链接规则，按钮与纸片同材质 */
 .pager .btn{border:1px solid var(--line-2);border-bottom:1px solid var(--line-2);
   background:var(--surface);background-image:none;box-shadow:var(--neu-up-sm);
-  font:600 10.5px var(--font-mono);letter-spacing:.04em;color:var(--ink-2);
+  font:600 11.5px var(--font-mono);letter-spacing:.04em;color:var(--ink-2);
   max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   min-height:38px;padding:0 var(--sp-4);border-radius:var(--radius);}
 .pager .btn[aria-disabled="true"]{color:var(--faint);border-color:var(--line);
@@ -1241,7 +1298,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
 .pager .btn-crumb:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
 .pager .btn-crumb::after{margin:-3px 0 0 8px}
 /* 图版脚注里的实验室入口：细线小按钮，不抢画布 */
-.btn-viz{min-height:32px;padding:0 var(--sp-3);font-size:10px;
+.btn-viz{min-height:32px;padding:0 var(--sp-3);font-size:11.5px;
   background:var(--surface);box-shadow:var(--neu-up-sm)}
 @media (prefers-reduced-motion:reduce){
   .hero-cta .btn,.hero-links{animation:none}
@@ -1285,6 +1342,16 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
 <div class="site" id="top">
   <a class="skip" href="#main" data-action="skip">跳到正文</a>
 
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/home">SimplCore</a>
+      <span class="topbar-note">纯谱卷积（SGC）序列架构</span>
+      <a class="topbar-menu" href="#" data-action="toggle-menu" aria-controls="pageMenu"
+         aria-expanded="false" aria-label="全部页面">全部页面<span class="ds-caret" aria-hidden="true"></span></a>
+      <a class="topbar-repo" href="https://github.com/kino-koki/SimplCore" target="_blank" rel="noopener noreferrer">仓库</a>
+    </div>
+  </header>
+
   <main id="main" tabindex="-1">
   <article class="page is-active" id="pg-home" data-page="home"
      data-num="01" data-title="一整套不含注意力算子的序列架构实现">
@@ -1306,16 +1373,17 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
       <div class="hero-side">      <div class="viz-wrap">
         <div class="viz-plate" id="stage_homeViz" data-viz="homeViz" data-kinds="sgc,attn,ssm">
           <canvas id="cv_homeViz" tabindex="0" aria-label="可旋转的序列拓扑示意"></canvas>
-          <a class="viz-exit" id="exit_homeViz" role="button" tabindex="0" aria-label="退出沉浸">收起</a>
+          <a class="viz-exit" id="exit_homeViz" href="#" role="button" tabindex="0" aria-label="退出沉浸">收起</a>
         </div>
         <div class="viz-foot">
           <div class="ds ds--viz" data-ds="viz" data-select="sel_homeViz">
-            <a class="ds-trigger" id="ds_homeViz" role="button" tabindex="0"
-               aria-haspopup="listbox" aria-expanded="false" aria-controls="dsl_homeViz">
+            <a class="ds-trigger" id="ds_homeViz" href="#" role="button" tabindex="0"
+               aria-haspopup="listbox" aria-expanded="false" aria-controls="dsl_homeViz"
+               aria-label="切换拓扑形态">
               <span class="ds-value" id="dsv_homeViz">阻尼振荡谱核场 / SGC</span>
               <span class="ds-caret" aria-hidden="true"></span></a>
             <div class="ds-sheet ds-list" id="dsl_homeViz" role="listbox"
-                 aria-label="拓扑形态" aria-hidden="true"><a class="ds-item" role="option" tabindex="0" data-value="sgc" aria-selected="true">阻尼振荡谱核场 / SGC</a><a class="ds-item" role="option" tabindex="0" data-value="attn" aria-selected="false">下三角稠密打分 / Transformer</a><a class="ds-item" role="option" tabindex="0" data-value="ssm" aria-selected="false">选择性状态链 / Mamba</a></div>
+                 aria-label="拓扑形态" aria-hidden="true"><a class="ds-item" href="#" role="option" tabindex="0" data-value="sgc" aria-selected="true">阻尼振荡谱核场 / SGC</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="attn" aria-selected="false">下三角稠密打分 / Transformer</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="ssm" aria-selected="false">选择性状态链 / Mamba</a></div>
             <select class="viz-sel" id="sel_homeViz" aria-label="拓扑形态" aria-hidden="true" tabindex="-1"><option value="sgc">阻尼振荡谱核场 / SGC</option><option value="attn">下三角稠密打分 / Transformer</option><option value="ssm">选择性状态链 / Mamba</option></select>
           </div>
           <span class="sr" id="name_homeViz" aria-live="polite">阻尼振荡谱核场 / SGC</span>
@@ -1359,16 +1427,17 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
       <div class="viz-wrap">
         <div class="viz-plate" id="stage_sgcViz" data-viz="sgcViz" data-kinds="sgc,linear,graph">
           <canvas id="cv_sgcViz" tabindex="0" aria-label="可旋转的序列拓扑示意"></canvas>
-          <a class="viz-exit" id="exit_sgcViz" role="button" tabindex="0" aria-label="退出沉浸">收起</a>
+          <a class="viz-exit" id="exit_sgcViz" href="#" role="button" tabindex="0" aria-label="退出沉浸">收起</a>
         </div>
         <div class="viz-foot">
           <div class="ds ds--viz" data-ds="viz" data-select="sel_sgcViz">
-            <a class="ds-trigger" id="ds_sgcViz" role="button" tabindex="0"
-               aria-haspopup="listbox" aria-expanded="false" aria-controls="dsl_sgcViz">
+            <a class="ds-trigger" id="ds_sgcViz" href="#" role="button" tabindex="0"
+               aria-haspopup="listbox" aria-expanded="false" aria-controls="dsl_sgcViz"
+               aria-label="切换拓扑形态">
               <span class="ds-value" id="dsv_sgcViz">阻尼振荡谱核场 / SGC</span>
               <span class="ds-caret" aria-hidden="true"></span></a>
             <div class="ds-sheet ds-list" id="dsl_sgcViz" role="listbox"
-                 aria-label="拓扑形态" aria-hidden="true"><a class="ds-item" role="option" tabindex="0" data-value="sgc" aria-selected="true">阻尼振荡谱核场 / SGC</a><a class="ds-item" role="option" tabindex="0" data-value="linear" aria-selected="false">特征累加 / 线性注意力</a><a class="ds-item" role="option" tabindex="0" data-value="graph" aria-selected="false">局部图邻域</a></div>
+                 aria-label="拓扑形态" aria-hidden="true"><a class="ds-item" href="#" role="option" tabindex="0" data-value="sgc" aria-selected="true">阻尼振荡谱核场 / SGC</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="linear" aria-selected="false">特征累加 / 线性注意力</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="graph" aria-selected="false">局部图邻域</a></div>
             <select class="viz-sel" id="sel_sgcViz" aria-label="拓扑形态" aria-hidden="true" tabindex="-1"><option value="sgc">阻尼振荡谱核场 / SGC</option><option value="linear">特征累加 / 线性注意力</option><option value="graph">局部图邻域</option></select>
           </div>
           <span class="sr" id="name_sgcViz" aria-live="polite">阻尼振荡谱核场 / SGC</span>
@@ -1405,16 +1474,17 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
       <div class="viz-wrap">
         <div class="viz-plate" id="stage_longViz" data-viz="longViz" data-kinds="lsh,sgc,ssm">
           <canvas id="cv_longViz" tabindex="0" aria-label="可旋转的序列拓扑示意"></canvas>
-          <a class="viz-exit" id="exit_longViz" role="button" tabindex="0" aria-label="退出沉浸">收起</a>
+          <a class="viz-exit" id="exit_longViz" href="#" role="button" tabindex="0" aria-label="退出沉浸">收起</a>
         </div>
         <div class="viz-foot">
           <div class="ds ds--viz" data-ds="viz" data-select="sel_longViz">
-            <a class="ds-trigger" id="ds_longViz" role="button" tabindex="0"
-               aria-haspopup="listbox" aria-expanded="false" aria-controls="dsl_longViz">
+            <a class="ds-trigger" id="ds_longViz" href="#" role="button" tabindex="0"
+               aria-haspopup="listbox" aria-expanded="false" aria-controls="dsl_longViz"
+               aria-label="切换拓扑形态">
               <span class="ds-value" id="dsv_longViz">哈希定容表 / X-mqar</span>
               <span class="ds-caret" aria-hidden="true"></span></a>
             <div class="ds-sheet ds-list" id="dsl_longViz" role="listbox"
-                 aria-label="拓扑形态" aria-hidden="true"><a class="ds-item" role="option" tabindex="0" data-value="lsh" aria-selected="true">哈希定容表 / X-mqar</a><a class="ds-item" role="option" tabindex="0" data-value="sgc" aria-selected="false">阻尼振荡谱核场 / SGC</a><a class="ds-item" role="option" tabindex="0" data-value="ssm" aria-selected="false">选择性状态链 / Mamba</a></div>
+                 aria-label="拓扑形态" aria-hidden="true"><a class="ds-item" href="#" role="option" tabindex="0" data-value="lsh" aria-selected="true">哈希定容表 / X-mqar</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="sgc" aria-selected="false">阻尼振荡谱核场 / SGC</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="ssm" aria-selected="false">选择性状态链 / Mamba</a></div>
             <select class="viz-sel" id="sel_longViz" aria-label="拓扑形态" aria-hidden="true" tabindex="-1"><option value="lsh">哈希定容表 / X-mqar</option><option value="sgc">阻尼振荡谱核场 / SGC</option><option value="ssm">选择性状态链 / Mamba</option></select>
           </div>
           <span class="sr" id="name_longViz" aria-live="polite">哈希定容表 / X-mqar</span>
@@ -1452,16 +1522,17 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
       <div class="viz-wrap">
         <div class="viz-plate" id="stage_attnViz" data-viz="attnViz" data-kinds="attn,sgc,hybrid">
           <canvas id="cv_attnViz" tabindex="0" aria-label="可旋转的序列拓扑示意"></canvas>
-          <a class="viz-exit" id="exit_attnViz" role="button" tabindex="0" aria-label="退出沉浸">收起</a>
+          <a class="viz-exit" id="exit_attnViz" href="#" role="button" tabindex="0" aria-label="退出沉浸">收起</a>
         </div>
         <div class="viz-foot">
           <div class="ds ds--viz" data-ds="viz" data-select="sel_attnViz">
-            <a class="ds-trigger" id="ds_attnViz" role="button" tabindex="0"
-               aria-haspopup="listbox" aria-expanded="false" aria-controls="dsl_attnViz">
+            <a class="ds-trigger" id="ds_attnViz" href="#" role="button" tabindex="0"
+               aria-haspopup="listbox" aria-expanded="false" aria-controls="dsl_attnViz"
+               aria-label="切换拓扑形态">
               <span class="ds-value" id="dsv_attnViz">下三角稠密打分 / Transformer</span>
               <span class="ds-caret" aria-hidden="true"></span></a>
             <div class="ds-sheet ds-list" id="dsl_attnViz" role="listbox"
-                 aria-label="拓扑形态" aria-hidden="true"><a class="ds-item" role="option" tabindex="0" data-value="attn" aria-selected="true">下三角稠密打分 / Transformer</a><a class="ds-item" role="option" tabindex="0" data-value="sgc" aria-selected="false">阻尼振荡谱核场 / SGC</a><a class="ds-item" role="option" tabindex="0" data-value="hybrid" aria-selected="false">交替堆叠 / 混合架构</a></div>
+                 aria-label="拓扑形态" aria-hidden="true"><a class="ds-item" href="#" role="option" tabindex="0" data-value="attn" aria-selected="true">下三角稠密打分 / Transformer</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="sgc" aria-selected="false">阻尼振荡谱核场 / SGC</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="hybrid" aria-selected="false">交替堆叠 / 混合架构</a></div>
             <select class="viz-sel" id="sel_attnViz" aria-label="拓扑形态" aria-hidden="true" tabindex="-1"><option value="attn">下三角稠密打分 / Transformer</option><option value="sgc">阻尼振荡谱核场 / SGC</option><option value="hybrid">交替堆叠 / 混合架构</option></select>
           </div>
           <span class="sr" id="name_attnViz" aria-live="polite">下三角稠密打分 / Transformer</span>
@@ -1497,16 +1568,17 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
       <div class="viz-wrap">
         <div class="viz-plate" id="stage_mambaViz" data-viz="mambaViz" data-kinds="ssm,sgc,linear">
           <canvas id="cv_mambaViz" tabindex="0" aria-label="可旋转的序列拓扑示意"></canvas>
-          <a class="viz-exit" id="exit_mambaViz" role="button" tabindex="0" aria-label="退出沉浸">收起</a>
+          <a class="viz-exit" id="exit_mambaViz" href="#" role="button" tabindex="0" aria-label="退出沉浸">收起</a>
         </div>
         <div class="viz-foot">
           <div class="ds ds--viz" data-ds="viz" data-select="sel_mambaViz">
-            <a class="ds-trigger" id="ds_mambaViz" role="button" tabindex="0"
-               aria-haspopup="listbox" aria-expanded="false" aria-controls="dsl_mambaViz">
+            <a class="ds-trigger" id="ds_mambaViz" href="#" role="button" tabindex="0"
+               aria-haspopup="listbox" aria-expanded="false" aria-controls="dsl_mambaViz"
+               aria-label="切换拓扑形态">
               <span class="ds-value" id="dsv_mambaViz">选择性状态链 / Mamba</span>
               <span class="ds-caret" aria-hidden="true"></span></a>
             <div class="ds-sheet ds-list" id="dsl_mambaViz" role="listbox"
-                 aria-label="拓扑形态" aria-hidden="true"><a class="ds-item" role="option" tabindex="0" data-value="ssm" aria-selected="true">选择性状态链 / Mamba</a><a class="ds-item" role="option" tabindex="0" data-value="sgc" aria-selected="false">阻尼振荡谱核场 / SGC</a><a class="ds-item" role="option" tabindex="0" data-value="linear" aria-selected="false">特征累加 / 线性注意力</a></div>
+                 aria-label="拓扑形态" aria-hidden="true"><a class="ds-item" href="#" role="option" tabindex="0" data-value="ssm" aria-selected="true">选择性状态链 / Mamba</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="sgc" aria-selected="false">阻尼振荡谱核场 / SGC</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="linear" aria-selected="false">特征累加 / 线性注意力</a></div>
             <select class="viz-sel" id="sel_mambaViz" aria-label="拓扑形态" aria-hidden="true" tabindex="-1"><option value="ssm">选择性状态链 / Mamba</option><option value="sgc">阻尼振荡谱核场 / SGC</option><option value="linear">特征累加 / 线性注意力</option></select>
           </div>
           <span class="sr" id="name_mambaViz" aria-live="polite">选择性状态链 / Mamba</span>
@@ -1541,16 +1613,17 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
       <div class="viz-wrap">
         <div class="viz-plate" id="stage_archViz" data-viz="archViz" data-kinds="sgc,attn,ssm,linear,hybrid,graph,lsh">
           <canvas id="cv_archViz" tabindex="0" aria-label="可旋转的序列拓扑示意"></canvas>
-          <a class="viz-exit" id="exit_archViz" role="button" tabindex="0" aria-label="退出沉浸">收起</a>
+          <a class="viz-exit" id="exit_archViz" href="#" role="button" tabindex="0" aria-label="退出沉浸">收起</a>
         </div>
         <div class="viz-foot">
           <div class="ds ds--viz" data-ds="viz" data-select="sel_archViz">
-            <a class="ds-trigger" id="ds_archViz" role="button" tabindex="0"
-               aria-haspopup="listbox" aria-expanded="false" aria-controls="dsl_archViz">
+            <a class="ds-trigger" id="ds_archViz" href="#" role="button" tabindex="0"
+               aria-haspopup="listbox" aria-expanded="false" aria-controls="dsl_archViz"
+               aria-label="切换拓扑形态">
               <span class="ds-value" id="dsv_archViz">阻尼振荡谱核场 / SGC</span>
               <span class="ds-caret" aria-hidden="true"></span></a>
             <div class="ds-sheet ds-list" id="dsl_archViz" role="listbox"
-                 aria-label="拓扑形态" aria-hidden="true"><a class="ds-item" role="option" tabindex="0" data-value="sgc" aria-selected="true">阻尼振荡谱核场 / SGC</a><a class="ds-item" role="option" tabindex="0" data-value="attn" aria-selected="false">下三角稠密打分 / Transformer</a><a class="ds-item" role="option" tabindex="0" data-value="ssm" aria-selected="false">选择性状态链 / Mamba</a><a class="ds-item" role="option" tabindex="0" data-value="linear" aria-selected="false">特征累加 / 线性注意力</a><a class="ds-item" role="option" tabindex="0" data-value="hybrid" aria-selected="false">交替堆叠 / 混合架构</a><a class="ds-item" role="option" tabindex="0" data-value="graph" aria-selected="false">局部图邻域</a><a class="ds-item" role="option" tabindex="0" data-value="lsh" aria-selected="false">哈希定容表 / X-mqar</a></div>
+                 aria-label="拓扑形态" aria-hidden="true"><a class="ds-item" href="#" role="option" tabindex="0" data-value="sgc" aria-selected="true">阻尼振荡谱核场 / SGC</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="attn" aria-selected="false">下三角稠密打分 / Transformer</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="ssm" aria-selected="false">选择性状态链 / Mamba</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="linear" aria-selected="false">特征累加 / 线性注意力</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="hybrid" aria-selected="false">交替堆叠 / 混合架构</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="graph" aria-selected="false">局部图邻域</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="lsh" aria-selected="false">哈希定容表 / X-mqar</a></div>
             <select class="viz-sel" id="sel_archViz" aria-label="拓扑形态" aria-hidden="true" tabindex="-1"><option value="sgc">阻尼振荡谱核场 / SGC</option><option value="attn">下三角稠密打分 / Transformer</option><option value="ssm">选择性状态链 / Mamba</option><option value="linear">特征累加 / 线性注意力</option><option value="hybrid">交替堆叠 / 混合架构</option><option value="graph">局部图邻域</option><option value="lsh">哈希定容表 / X-mqar</option></select>
           </div>
           <span class="sr" id="name_archViz" aria-live="polite">阻尼振荡谱核场 / SGC</span>
@@ -1617,16 +1690,17 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
       <div class="viz-wrap">
         <div class="viz-plate" id="stage_mqarViz" data-viz="mqarViz" data-kinds="lsh,attn,linear">
           <canvas id="cv_mqarViz" tabindex="0" aria-label="可旋转的序列拓扑示意"></canvas>
-          <a class="viz-exit" id="exit_mqarViz" role="button" tabindex="0" aria-label="退出沉浸">收起</a>
+          <a class="viz-exit" id="exit_mqarViz" href="#" role="button" tabindex="0" aria-label="退出沉浸">收起</a>
         </div>
         <div class="viz-foot">
           <div class="ds ds--viz" data-ds="viz" data-select="sel_mqarViz">
-            <a class="ds-trigger" id="ds_mqarViz" role="button" tabindex="0"
-               aria-haspopup="listbox" aria-expanded="false" aria-controls="dsl_mqarViz">
+            <a class="ds-trigger" id="ds_mqarViz" href="#" role="button" tabindex="0"
+               aria-haspopup="listbox" aria-expanded="false" aria-controls="dsl_mqarViz"
+               aria-label="切换拓扑形态">
               <span class="ds-value" id="dsv_mqarViz">哈希定容表 / X-mqar</span>
               <span class="ds-caret" aria-hidden="true"></span></a>
             <div class="ds-sheet ds-list" id="dsl_mqarViz" role="listbox"
-                 aria-label="拓扑形态" aria-hidden="true"><a class="ds-item" role="option" tabindex="0" data-value="lsh" aria-selected="true">哈希定容表 / X-mqar</a><a class="ds-item" role="option" tabindex="0" data-value="attn" aria-selected="false">下三角稠密打分 / Transformer</a><a class="ds-item" role="option" tabindex="0" data-value="linear" aria-selected="false">特征累加 / 线性注意力</a></div>
+                 aria-label="拓扑形态" aria-hidden="true"><a class="ds-item" href="#" role="option" tabindex="0" data-value="lsh" aria-selected="true">哈希定容表 / X-mqar</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="attn" aria-selected="false">下三角稠密打分 / Transformer</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="linear" aria-selected="false">特征累加 / 线性注意力</a></div>
             <select class="viz-sel" id="sel_mqarViz" aria-label="拓扑形态" aria-hidden="true" tabindex="-1"><option value="lsh">哈希定容表 / X-mqar</option><option value="attn">下三角稠密打分 / Transformer</option><option value="linear">特征累加 / 线性注意力</option></select>
           </div>
           <span class="sr" id="name_mqarViz" aria-live="polite">哈希定容表 / X-mqar</span>
@@ -1817,16 +1891,17 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
       <div class="viz-wrap">
         <div class="viz-plate" id="stage_labViz" data-viz="labViz" data-kinds="sgc,attn,ssm,linear,hybrid,graph,lsh">
           <canvas id="cv_labViz" tabindex="0" aria-label="可旋转的序列拓扑示意"></canvas>
-          <a class="viz-exit" id="exit_labViz" role="button" tabindex="0" aria-label="退出沉浸">收起</a>
+          <a class="viz-exit" id="exit_labViz" href="#" role="button" tabindex="0" aria-label="退出沉浸">收起</a>
         </div>
         <div class="viz-foot">
           <div class="ds ds--viz" data-ds="viz" data-select="sel_labViz">
-            <a class="ds-trigger" id="ds_labViz" role="button" tabindex="0"
-               aria-haspopup="listbox" aria-expanded="false" aria-controls="dsl_labViz">
+            <a class="ds-trigger" id="ds_labViz" href="#" role="button" tabindex="0"
+               aria-haspopup="listbox" aria-expanded="false" aria-controls="dsl_labViz"
+               aria-label="切换拓扑形态">
               <span class="ds-value" id="dsv_labViz">阻尼振荡谱核场 / SGC</span>
               <span class="ds-caret" aria-hidden="true"></span></a>
             <div class="ds-sheet ds-list" id="dsl_labViz" role="listbox"
-                 aria-label="拓扑形态" aria-hidden="true"><a class="ds-item" role="option" tabindex="0" data-value="sgc" aria-selected="true">阻尼振荡谱核场 / SGC</a><a class="ds-item" role="option" tabindex="0" data-value="attn" aria-selected="false">下三角稠密打分 / Transformer</a><a class="ds-item" role="option" tabindex="0" data-value="ssm" aria-selected="false">选择性状态链 / Mamba</a><a class="ds-item" role="option" tabindex="0" data-value="linear" aria-selected="false">特征累加 / 线性注意力</a><a class="ds-item" role="option" tabindex="0" data-value="hybrid" aria-selected="false">交替堆叠 / 混合架构</a><a class="ds-item" role="option" tabindex="0" data-value="graph" aria-selected="false">局部图邻域</a><a class="ds-item" role="option" tabindex="0" data-value="lsh" aria-selected="false">哈希定容表 / X-mqar</a></div>
+                 aria-label="拓扑形态" aria-hidden="true"><a class="ds-item" href="#" role="option" tabindex="0" data-value="sgc" aria-selected="true">阻尼振荡谱核场 / SGC</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="attn" aria-selected="false">下三角稠密打分 / Transformer</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="ssm" aria-selected="false">选择性状态链 / Mamba</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="linear" aria-selected="false">特征累加 / 线性注意力</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="hybrid" aria-selected="false">交替堆叠 / 混合架构</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="graph" aria-selected="false">局部图邻域</a><a class="ds-item" href="#" role="option" tabindex="0" data-value="lsh" aria-selected="false">哈希定容表 / X-mqar</a></div>
             <select class="viz-sel" id="sel_labViz" aria-label="拓扑形态" aria-hidden="true" tabindex="-1"><option value="sgc">阻尼振荡谱核场 / SGC</option><option value="attn">下三角稠密打分 / Transformer</option><option value="ssm">选择性状态链 / Mamba</option><option value="linear">特征累加 / 线性注意力</option><option value="hybrid">交替堆叠 / 混合架构</option><option value="graph">局部图邻域</option><option value="lsh">哈希定容表 / X-mqar</option></select>
           </div>
           <span class="sr" id="name_labViz" aria-live="polite">阻尼振荡谱核场 / SGC</span>
@@ -2289,7 +2364,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
 
   <div class="pager">
     <a class="btn btn--ghost btn-pager" id="pagerPrev" href="#/home"></a>
-    <a class="crumb btn btn--ghost btn-crumb" id="pageCrumb" role="button" tabindex="0" data-action="toggle-menu"
+    <a class="crumb btn btn--ghost btn-crumb" id="pageCrumb" href="#" role="button" tabindex="0" data-action="toggle-menu"
        aria-controls="pageMenu" aria-expanded="false" aria-label="页面导航"></a>
     <a class="btn btn--ghost btn-pager" id="pagerNext" href="#/home"></a>
   </div>
@@ -2300,7 +2375,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
       <a href="https://github.com/kino-koki/SimplCore" target="_blank" rel="noopener noreferrer">去仓库核对细节</a>
       <span class="term-cmd" data-copy="github.com/kino-koki/SimplCore" role="button" tabindex="0"
             aria-label="复制仓库地址">github.com/kino-koki/SimplCore</span>
-      <a class="scheme-toggle" role="button" tabindex="0" data-action="toggle-scheme"
+      <a class="scheme-toggle" href="#" role="button" tabindex="0" data-action="toggle-scheme"
          aria-label="切换到暗色" aria-pressed="false">
         <svg class="ico" aria-hidden="true"><use href="#icoMoon" id="schemeIcon"/></svg>
         <span class="sr">切换明暗</span></a>
@@ -2312,7 +2387,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
 <aside class="ds-sheet palette" id="pageMenu" aria-label="页面导航" aria-hidden="true">
   <p class="ds-label">认识架构</p><a class="ds-item " data-nav-page="home" href="#/home"><span class="n">01</span><span class="ds-text">总览</span></a><a class="ds-item " data-nav-page="sgc" href="#/sgc"><span class="n">02</span><span class="ds-text">主干</span></a><a class="ds-item " data-nav-page="long" href="#/long"><span class="n">03</span><span class="ds-text">长上下文融入</span></a><a class="ds-item " data-nav-page="attention" href="#/attention"><span class="n">04</span><span class="ds-text">与 Transformer</span></a><a class="ds-item " data-nav-page="mamba" href="#/mamba"><span class="n">05</span><span class="ds-text">与 Mamba</span></a><a class="ds-item " data-nav-page="architectures" href="#/architectures"><span class="n">06</span><span class="ds-text">架构对照</span></a><p class="ds-label">系统与证据</p><a class="ds-item " data-nav-page="evidence" href="#/evidence"><span class="n">07</span><span class="ds-text">实证</span></a><a class="ds-item " data-nav-page="mqar" href="#/mqar"><span class="n">08</span><span class="ds-text">内容寻址召回</span></a><a class="ds-item " data-nav-page="smm" href="#/smm"><span class="n">09</span><span class="ds-text">三层记忆</span></a><a class="ds-item " data-nav-page="theory" href="#/theory"><span class="n">10</span><span class="ds-text">理论层</span></a><a class="ds-item " data-nav-page="training" href="#/training"><span class="n">11</span><span class="ds-text">训练与数据</span></a><a class="ds-item " data-nav-page="deploy" href="#/deploy"><span class="n">12</span><span class="ds-text">生产与部署</span></a><a class="ds-item " data-nav-page="omni" href="#/omni"><span class="n">13</span><span class="ds-text">全模态与生态</span></a><a class="ds-item " data-nav-page="transfer" href="#/transfer"><span class="n">14</span><span class="ds-text">迁移与对齐</span></a><p class="ds-label">演示与结论</p><a class="ds-item " data-nav-page="lab" href="#/lab"><span class="n">15</span><span class="ds-text">3D 实验室</span></a><a class="ds-item " data-nav-page="conclusion" href="#/conclusion"><span class="n">16</span><span class="ds-text">六条判断</span></a><a class="ds-item " data-nav-page="limits" href="#/limits"><span class="n">17</span><span class="ds-text">边界与许可</span></a><p class="ds-label">攻坚与差距</p><a class="ds-item " data-nav-page="tokenizer" href="#/tokenizer"><span class="n">18</span><span class="ds-text">分词消融</span></a><a class="ds-item " data-nav-page="learnability" href="#/learnability"><span class="n">19</span><span class="ds-text">学内容诊断</span></a><a class="ds-item " data-nav-page="gate" href="#/gate"><span class="n">20</span><span class="ds-text">全闸门表</span></a><a class="ds-item " data-nav-page="gaps" href="#/gaps"><span class="n">21</span><span class="ds-text">差距清单</span></a><a class="ds-item " data-nav-page="whysgc" href="#/whysgc"><span class="n">22</span><span class="ds-text">仍是 SGC</span></a><a class="ds-item " data-nav-page="atlas" href="#/atlas"><span class="n">23</span><span class="ds-text">仓库分区</span></a><a class="ds-item " data-nav-page="integrity" href="#/integrity"><span class="n">24</span><span class="ds-text">证据纪律</span></a><p class="ds-label">工程与出处</p><a class="ds-item " data-nav-page="production" href="#/production"><span class="n">25</span><span class="ds-text">生产验收</span></a><a class="ds-item " data-nav-page="tinytrain" href="#/tinytrain"><span class="n">26</span><span class="ds-text">tiny 真训</span></a><a class="ds-item " data-nav-page="capabilities" href="#/capabilities"><span class="n">27</span><span class="ds-text">原生能力</span></a><a class="ds-item " data-nav-page="arbitration" href="#/arbitration"><span class="n">28</span><span class="ds-text">公平仲裁</span></a><a class="ds-item " data-nav-page="ideas" href="#/ideas"><span class="n">29</span><span class="ds-text">理念与后端</span></a><a class="ds-item " data-nav-page="citation" href="#/citation"><span class="n">30</span><span class="ds-text">出处与引用</span></a><p class="ds-label">上手与延伸</p><a class="ds-item " data-nav-page="getting-started" href="#/getting-started"><span class="n">31</span><span class="ds-text">上手流程</span></a><a class="ds-item " data-nav-page="numerics" href="#/numerics"><span class="n">32</span><span class="ds-text">精度与设备</span></a><a class="ds-item " data-nav-page="phase" href="#/phase"><span class="n">33</span><span class="ds-text">相位谱延伸线</span></a>
 </aside>
-<a class="to-top glass" role="button" tabindex="0" data-action="to-top" aria-label="回到顶部">
+<a class="to-top glass" href="#" role="button" tabindex="0" data-action="to-top" aria-label="回到顶部">
   <svg class="ico" aria-hidden="true"><use href="#icoUp"/></svg></a>
 <div class="sr" id="routeStatus" role="status" aria-live="polite"></div>
 <div class="sr" id="vizStatus" role="status" aria-live="polite"></div>
@@ -2320,7 +2395,24 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
 <script>/* SimplCore 官网：单文件多页路由与交互（无外部依赖） */
 (function () {
   var root = document.documentElement;
+  /* 所有跨阶段状态在文件最顶端初始化：initReveal 会在 setCurrent 里早于
+     后文任何赋值语句被调用，var 提升只带声明不带初值，曾导致初始化中断、
+     后续控件全部没绑上（表现为按钮像空气）。 */
+  var settleTimers = [];
   root.classList.add('js');   /* 页显隐、进场编排、图版都靠这个门控；无 JS 时全站退化为顺序长页 */
+  /* 假链接只为让触屏/旧 Safari 把 role=button 的 <a> 当可点元素，绝不允许改地址栏 */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href="#"]');
+    if (a) ev.preventDefault();
+  }, true);
+  /* 初始化中途任何异常都退回顺序长页，不留白屏 */
+  window.addEventListener('error', function () {
+    if (!document.querySelector('.page.is-active')) {
+      root.classList.remove('js');
+      var p = document.querySelector('.page');
+      if (p) p.classList.add('is-active');
+    }
+  });
   var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
   var ids = pages.map(function (p) { return p.dataset.page; });
   var meta = {};
@@ -2529,15 +2621,19 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
 
   /* ---------- 3 · 页面面板 ---------- */
   var palette = document.getElementById('pageMenu');
-  var menuBtn = document.querySelector('[data-action="toggle-menu"]');
-  function setPalette(open) {
+  var menuBtns = Array.prototype.slice.call(document.querySelectorAll('[data-action="toggle-menu"]'));
+  var menuBtn = document.getElementById('pageCrumb') || menuBtns[0] || null;
+  /* 默认归还落点固定为翻页条入口；从导航栏打开时由 opener 精确归还 */
+  function inMenuTriggers(t) { return menuBtns.some(function (b) { return b.contains(t); }); }
+  function setPalette(open, opener) {
     if (!palette) return;
+    if (open) palette.__opener = opener || menuBtn;
     /* 关闭时若焦点仍在面板内，归还给触发控件；沉浸态翻页条被全屏画布覆盖，改还画布 */
     var wasOpen = palette.classList.contains('open');
     var inside = wasOpen && palette.contains(document.activeElement);
     palette.classList.toggle('open', open);
     palette.setAttribute('aria-hidden', String(!open));
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtns.forEach(function (b) { b.setAttribute('aria-expanded', String(open)); });
     if (open) stagger(palette); else unstagger(palette);
     if (open) {
       closeAllDs();
@@ -2545,7 +2641,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
       if (f) { f.focus({ preventScroll: true });
         if (palette.scrollHeight > palette.clientHeight) f.scrollIntoView({ block: 'nearest' }); }
     } else if (inside) {
-      var back = document.querySelector('.viz-plate.immersive canvas') || menuBtn;
+      var back = document.querySelector('.viz-plate.immersive canvas') || palette.__opener || menuBtn;
       if (back) back.focus({ preventScroll: true });
     }
   }
@@ -2555,14 +2651,16 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
       if (ev.target.closest('a')) setPalette(false);
     });
   }
-  if (menuBtn) menuBtn.addEventListener('click', function () {
-    setPalette(!(palette && palette.classList.contains('open')));
+  menuBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      setPalette(!(palette && palette.classList.contains('open')), b);
+    });
   });
   document.addEventListener('pointerdown', function (ev) {
     var inDs = ev.target.closest && ev.target.closest('.ds[data-ds="viz"]');
     if (!inDs) closeAllDs();
     if (palette && palette.classList.contains('open')
-        && !palette.contains(ev.target) && !(menuBtn && menuBtn.contains(ev.target))) {
+        && !palette.contains(ev.target) && !inMenuTriggers(ev.target)) {
       setPalette(false);
     }
   });
@@ -2616,10 +2714,10 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
   document.addEventListener('keydown', function (ev) {
     var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName) || ev.target.isContentEditable;
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
-      ev.preventDefault(); setPalette(!(palette && palette.classList.contains('open')));
+      ev.preventDefault(); setPalette(!(palette && palette.classList.contains('open')), menuBtn);
     } else if (ev.key === '/' && !typing) {
       ev.preventDefault();
-      if (!(palette && palette.classList.contains('open'))) setPalette(true);
+      if (!(palette && palette.classList.contains('open'))) setPalette(true, menuBtn);
     }
     else if (ev.key === "Escape") {
       var wasOpen = palette && palette.classList.contains('open');
@@ -2707,6 +2805,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
   }
   function initReveal(id) {
     if (revealObs) { revealObs.disconnect(); revealObs = null; }
+    settleTimers.forEach(function (t) { clearTimeout(t); }); settleTimers = [];
     if (revealScroll) {
       window.removeEventListener('scroll', revealScroll);
       window.removeEventListener('pageshow', revealScroll);
@@ -2733,14 +2832,21 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
           obs.unobserve(en.target);
         });
       settleAbove();
-    }, { rootMargin: '0px 0px -8% 0px', threshold: .06 });
+    }, { /* 向上扩两屏：刷新恢复滚动位置、字体落位或进场收尾把块推到上方时，
+             相交状态会再次变化并自动落位，不再依赖 scroll 的离散时点 */
+         rootMargin: '200% 0px -8% 0px', threshold: .06 });
     revealObs = obs;
     blocks.forEach(function (e) { obs.observe(e); });
     revealScroll = settleAbove;
     window.addEventListener('scroll', settleAbove, { passive: true });
     window.addEventListener('pageshow', settleAbove);
-    /* 首帧结算：观察器回调可能晚于浏览器恢复滚动位置 */
+    /* 首帧结算 + 短时多点复查：观察器回调可能晚于浏览器恢复滚动位置，
+       而字体落位、进场编排收尾与画布定型还会让上方块的 bottom 再变负几次。
+       上方块永远不会再进入视口，缺这一步就会留成永久空白。 */
     settleAbove();
+    [0, 120, 400].forEach(function (t) {
+      settleTimers.push(setTimeout(function () { if (revealObs === obs) settleAbove(); }, t));
+    });
   }
   /* 偏好中途改为减弱动效时，立即让所有待进场块落位 */
   reduced.addEventListener('change', function () {
@@ -2810,6 +2916,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
 
   document.addEventListener('sc:immersive', function () { closeAllDs(); setPalette(false); });
   window.setCurrentPage = setCurrent;
+  window.__siteReady = true;
 })();
 </script>
 <script>/* ===== 原生 WebGL 细线拓扑引擎（无外部依赖，离线可用；浅纸底、多视窗） ===== */
@@ -3023,7 +3130,7 @@ function createViz(cfg){
   let inkFade=1,fadeStart=0,zoomGoal=1;
   /* 所有连续动效以真实帧间隔驱动：60/120Hz 与掉帧下速度一致。
      上一帧间隔供事件回调里的 protect 复用；上限 80ms 防止后台标签回来猛跳一下。 */
-  let lastTs=0,frameDt=16.67,fitAccum=0;
+  let lastTs=0,frameDt=16.67,fitAccum=0,DPR=Math.min(devicePixelRatio||1,2);
   function markInk(){
     if(document.documentElement.hasAttribute('data-reduced')){inkFade=1;needDraw=true;return}
     inkFade=0;fadeStart=performance.now();needDraw=true;
@@ -3108,13 +3215,14 @@ function createViz(cfg){
       inkFade=1-Math.pow(1-t,3);needDraw=true}
     gl.viewport(0,0,c.width,c.height);gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(uFade,inkFade);gl.uniform3fv(uPaper,PAPER);
-    gl.uniform1f(uPt,1.25);bind(buf);gl.drawArrays(gl.LINES,0,V.length/6);
+    gl.uniform1f(uPt,1.25*DPR);bind(buf);gl.drawArrays(gl.LINES,0,V.length/6);
     const breathe=(paused||reduced)?0:Math.sin(ts*.0012)*.45;
-    gl.uniform1f(uPt,3.8+breathe);bind(pbuf);
+    gl.uniform1f(uPt,(3.8+breathe)*DPR);bind(pbuf);
     gl.drawArrays(gl.POINTS,0,PTS.length/6);
     needDraw=false;drawCount++;
   }
-  function resize(){const d=Math.min(devicePixelRatio||1,1.6);
+  function resize(){const d=Math.min(devicePixelRatio||1,2);
+    DPR=d;
     c.width=Math.max(1,Math.round(c.clientWidth*d));c.height=Math.max(1,Math.round(c.clientHeight*d));markFit();protect(true)}
   const hold=()=>{userMoved=true;markFit();protect()};
   const pts=new Map();
