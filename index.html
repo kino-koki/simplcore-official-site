@@ -1024,6 +1024,13 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
 .ds--viz .ds-sheet{left:0;right:auto;width:220px}
 .ds--viz .ds-item{font-size:10.5px}
 .viz-hint{font:10.5px/1.7 var(--font-mono);color:var(--faint)}
+/* 功能性状态给一枚 160ms 淡入的橄榄小字，不新增控件、不做弹窗 */
+.viz-state{font:10.5px/1.7 var(--font-mono);color:var(--olive);
+  flex-basis:100%;margin-top:-4px}
+.viz-state:empty{display:none}
+@keyframes state-in{from{opacity:0}to{opacity:1}}
+.viz-state.is-in{animation:state-in 160ms var(--ease) both}
+@media (prefers-reduced-motion:reduce){.viz-state.is-in{animation:none}}
 .viz-cap{font:11px/1.8 var(--font-mono);color:var(--muted);margin:var(--sp-3) 0 0}
 .viz-plate.immersive .viz-exit{display:inline-flex}
 
@@ -1215,7 +1222,8 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
             <select class="viz-sel" id="sel_homeViz" aria-label="拓扑形态" aria-hidden="true" tabindex="-1"><option value="sgc">阻尼振荡谱核场 / SGC</option><option value="attn">下三角稠密打分 / Transformer</option><option value="ssm">选择性状态链 / Mamba</option></select>
           </div>
           <span class="sr" id="name_homeViz" aria-live="polite">阻尼振荡谱核场 / SGC</span>
-          <span class="viz-hint">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 双击沉浸 · R 重置 · ESC 退出</span>
+          <span class="viz-hint"><span class="viz-basic">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 空格暂停 · 双击沉浸 · R 重置 · ESC 退出</span></span>
+          <span class="viz-state" aria-hidden="true"></span>
         </div>
         <p class="viz-cap">图 1 · 三条路线的连接形状：谱核场的丝带、下三角稠密打分、选择性状态链。画的是连接模式与核函数形状，不是逐层网络建模；细线不代表设备内核里的数据流。</p>
       </div></div>
@@ -1265,7 +1273,8 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
             <select class="viz-sel" id="sel_sgcViz" aria-label="拓扑形态" aria-hidden="true" tabindex="-1"><option value="sgc">阻尼振荡谱核场 / SGC</option><option value="linear">特征累加 / 线性注意力</option><option value="graph">局部图邻域</option></select>
           </div>
           <span class="sr" id="name_sgcViz" aria-live="polite">阻尼振荡谱核场 / SGC</span>
-          <span class="viz-hint">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 双击沉浸 · R 重置 · ESC 退出</span>
+          <span class="viz-hint"><span class="viz-basic">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 空格暂停 · 双击沉浸 · R 重置 · ESC 退出</span></span>
+          <span class="viz-state" aria-hidden="true"></span>
         </div>
         <p class="viz-cap">图 2 · 阻尼振荡谱核场、特征累加与局部图邻域。丝带按基数量等间隔抽样、按核公式描出；横轴是固定的核展示窗口，不按序列长度铺满；三种形态都是连接形状示意。</p>
       </div>
@@ -1308,7 +1317,8 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
             <select class="viz-sel" id="sel_longViz" aria-label="拓扑形态" aria-hidden="true" tabindex="-1"><option value="lsh">哈希定容表 / X-mqar</option><option value="sgc">阻尼振荡谱核场 / SGC</option><option value="ssm">选择性状态链 / Mamba</option></select>
           </div>
           <span class="sr" id="name_longViz" aria-live="polite">哈希定容表 / X-mqar</span>
-          <span class="viz-hint">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 双击沉浸 · R 重置 · ESC 退出</span>
+          <span class="viz-hint"><span class="viz-basic">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 空格暂停 · 双击沉浸 · R 重置 · ESC 退出</span></span>
+          <span class="viz-state" aria-hidden="true"></span>
         </div>
         <p class="viz-cap">图 3 · 哈希定容表：位码带按确定性桶号连到槽表，每槽一条读出线；另标出校验门菱形、固定小窗口、谱态融合线与四实极点基组。是通路示意，不是逐槽数值。</p>
       </div>
@@ -1352,7 +1362,8 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
             <select class="viz-sel" id="sel_attnViz" aria-label="拓扑形态" aria-hidden="true" tabindex="-1"><option value="attn">下三角稠密打分 / Transformer</option><option value="sgc">阻尼振荡谱核场 / SGC</option><option value="hybrid">交替堆叠 / 混合架构</option></select>
           </div>
           <span class="sr" id="name_attnViz" aria-live="polite">下三角稠密打分 / Transformer</span>
-          <span class="viz-hint">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 双击沉浸 · R 重置 · ESC 退出</span>
+          <span class="viz-hint"><span class="viz-basic">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 空格暂停 · 双击沉浸 · R 重置 · ESC 退出</span></span>
+          <span class="viz-state" aria-hidden="true"></span>
         </div>
         <p class="viz-cap">图 4 · 下三角稠密打分、谱核场与交替堆叠。注意力形态的连线数随位置增长，深浅示意近端权重偏置；谱核场是固定基数的丝带。</p>
       </div>
@@ -1394,7 +1405,8 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
             <select class="viz-sel" id="sel_mambaViz" aria-label="拓扑形态" aria-hidden="true" tabindex="-1"><option value="ssm">选择性状态链 / Mamba</option><option value="sgc">阻尼振荡谱核场 / SGC</option><option value="linear">特征累加 / 线性注意力</option></select>
           </div>
           <span class="sr" id="name_mambaViz" aria-live="polite">选择性状态链 / Mamba</span>
-          <span class="viz-hint">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 双击沉浸 · R 重置 · ESC 退出</span>
+          <span class="viz-hint"><span class="viz-basic">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 空格暂停 · 双击沉浸 · R 重置 · ESC 退出</span></span>
+          <span class="viz-state" aria-hidden="true"></span>
         </div>
         <p class="viz-cap">图 5 · 选择性状态链逐位置画出步长脉冲与常驻状态盒、谱核场的固定极点、特征累加汇入固定维状态矩阵。均为机制示意。</p>
       </div>
@@ -1435,7 +1447,8 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
             <select class="viz-sel" id="sel_archViz" aria-label="拓扑形态" aria-hidden="true" tabindex="-1"><option value="sgc">阻尼振荡谱核场 / SGC</option><option value="attn">下三角稠密打分 / Transformer</option><option value="ssm">选择性状态链 / Mamba</option><option value="linear">特征累加 / 线性注意力</option><option value="hybrid">交替堆叠 / 混合架构</option><option value="graph">局部图邻域</option><option value="lsh">哈希定容表 / X-mqar</option></select>
           </div>
           <span class="sr" id="name_archViz" aria-live="polite">阻尼振荡谱核场 / SGC</span>
-          <span class="viz-hint">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 双击沉浸 · R 重置 · ESC 退出</span>
+          <span class="viz-hint"><span class="viz-basic">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 空格暂停 · 双击沉浸 · R 重置 · ESC 退出</span></span>
+          <span class="viz-state" aria-hidden="true"></span>
         </div>
         <p class="viz-cap">图 6 · 七种序列拓扑在同一画布切换，画的是各自的连接形状与状态账，是机制示意，不是逐层参数建模。拖动后视角保持，双击沉浸，ESC 退出。</p>
       </div>
@@ -1507,7 +1520,8 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
             <select class="viz-sel" id="sel_mqarViz" aria-label="拓扑形态" aria-hidden="true" tabindex="-1"><option value="lsh">哈希定容表 / X-mqar</option><option value="attn">下三角稠密打分 / Transformer</option><option value="linear">特征累加 / 线性注意力</option></select>
           </div>
           <span class="sr" id="name_mqarViz" aria-live="polite">哈希定容表 / X-mqar</span>
-          <span class="viz-hint">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 双击沉浸 · R 重置 · ESC 退出</span>
+          <span class="viz-hint"><span class="viz-basic">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 空格暂停 · 双击沉浸 · R 重置 · ESC 退出</span></span>
+          <span class="viz-state" aria-hidden="true"></span>
         </div>
         <p class="viz-cap">图 7 · 位码带、槽表与单槽读出的 3D 对应，可与稠密打分、特征累加两种形态切换比较；三种形态都是通路形状示意，连线只表示寻址。</p>
       </div>
@@ -1698,7 +1712,8 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
             <select class="viz-sel" id="sel_labViz" aria-label="拓扑形态" aria-hidden="true" tabindex="-1"><option value="sgc">阻尼振荡谱核场 / SGC</option><option value="attn">下三角稠密打分 / Transformer</option><option value="ssm">选择性状态链 / Mamba</option><option value="linear">特征累加 / 线性注意力</option><option value="hybrid">交替堆叠 / 混合架构</option><option value="graph">局部图邻域</option><option value="lsh">哈希定容表 / X-mqar</option></select>
           </div>
           <span class="sr" id="name_labViz" aria-live="polite">阻尼振荡谱核场 / SGC</span>
-          <span class="viz-hint">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 双击沉浸 · R 重置 · ESC 退出</span>
+          <span class="viz-hint"><span class="viz-basic">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 空格暂停 · 双击沉浸 · R 重置 · ESC 退出</span></span>
+          <span class="viz-state" aria-hidden="true"></span>
         </div>
         <p class="viz-cap">图 8 · 七种拓扑在同一画布切换。只有谱核场按阻尼振荡基的极点参数化构造，其余六种是各自的连接形状示意。</p>
       </div>
@@ -2162,6 +2177,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
 <a class="to-top glass" role="button" tabindex="0" data-action="to-top" aria-label="回到顶部">
   <svg class="ico" aria-hidden="true"><use href="#icoUp"/></svg></a>
 <div class="sr" id="routeStatus" role="status" aria-live="polite"></div>
+<div class="sr" id="vizStatus" role="status" aria-live="polite"></div>
 <div class="toast glass" role="status" aria-live="polite"></div>
 <script>/* SimplCore 官网：单文件多页路由与交互（无外部依赖） */
 (function () {
@@ -2359,9 +2375,10 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
      触屏没有滚轮、方向键、R 与 ESC，桌面说明书在手机上会误导；
      HTML 里保留桌面文案作为无 JS 的兜底，运行时按粗指针覆盖。 */
   var coarsePtr = window.matchMedia('(pointer: coarse)');
-  var hints = [].slice.call(document.querySelectorAll('.viz-hint'));
+  var hints = [].slice.call(document.querySelectorAll('.viz-basic'));
   hints.forEach(function (h) { h.setAttribute('data-hint-fine', h.textContent.trim()); });
   function syncHints() {
+    /* 只重写按键说明；同一行里的状态词由 3D 交互单独维护，不被偏好变化冲掉 */
     hints.forEach(function (h) {
       h.textContent = coarsePtr.matches
         ? '拖动旋转 · 双指缩放 · 连点两下沉浸 · 右上角收起退出'
@@ -2959,17 +2976,19 @@ function createViz(cfg){
     if(k==='ArrowLeft')rotYv-=.12;else if(k==='ArrowRight')rotYv+=.12;
     else if(k==='ArrowUp')rotXv=Math.max(-.85,rotXv-.08);else if(k==='ArrowDown')rotXv=Math.min(.85,rotXv+.08);
     else if(k==='+'||k==='=')zoomGoal=Math.min(2.2,zoomGoal/.85);else if(k==='-'||k==='_')zoomGoal=Math.max(.7,zoomGoal/1.18);
-    else if(k==='r'||k==='R'){rotYv=ROT0[0];rotXv=ROT0[1];zoomV=1;zoomGoal=1;userMoved=false}
+    else if(k==='r'||k==='R'){rotYv=ROT0[0];rotXv=ROT0[1];zoomV=1;zoomGoal=1;userMoved=false;say('视角已重置')}
     else if(k===' '){setPause(!paused)}
     else u=0;if(u){markFit();protect(k==='r'||k==='R');e.preventDefault()}});
-  function setPause(x){paused=x;const b=cfg.pause&&document.getElementById(cfg.pause);if(b)b.textContent=x?'继续':'暂停'}
+  function setPause(x){paused=x;const b=cfg.pause&&document.getElementById(cfg.pause);
+    if(b){b.textContent=x?'继续':'暂停';b.setAttribute('aria-pressed',String(x))}
+    say(x?'自转已暂停，空格继续':'自转已继续');stateWord(cfg.key,x)}
   const ex=cfg.exit&&document.getElementById(cfg.exit);
   if(ex){ex.onclick=()=>imm(cfg.key,false);
     ex.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();imm(cfg.key,false)}})}
   if(cfg.pause&&document.getElementById(cfg.pause))document.getElementById(cfg.pause).onclick=()=>setPause(!paused);
   if(cfg.reset&&document.getElementById(cfg.reset))document.getElementById(cfg.reset).onclick=()=>
     {rotYv=-.32;rotXv=.12;zoomV=1;zoomGoal=1;userMoved=false;markFit();protect(true);
-      if(window.toast)window.toast('视角已重置')};
+      say('视角已重置')};
   if(cfg.sel&&document.getElementById(cfg.sel))document.getElementById(cfg.sel).onchange=e=>{
     kind=e.target.value;R=build(kind);
     const lab=document.getElementById(cfg.label);if(lab)lab.textContent=e.target.selectedOptions[0].textContent;
@@ -2988,6 +3007,22 @@ function createViz(cfg){
     activate(){visible=true;needDraw=true;resize();camera()}};
   resize();
   return eng;
+}
+
+/* 3D 交互的功能性状态反馈：一处全局播报区 + 画布外一枚橄榄小字。
+   形态名仍由各自 name_* 播报；这里只管暂停、重置与沉浸，避免语义串线。
+   沉浸时操作提示被收起，全局播报区仍在，保证状态变化不丢。 */
+let sayTimer=0;
+function say(msg){
+  const e=document.getElementById('vizStatus');if(!e)return;
+  clearTimeout(sayTimer);e.textContent='';
+  sayTimer=setTimeout(()=>{e.textContent=msg},30);
+}
+function stateWord(key,on){
+  const st=document.getElementById('stage_'+key);if(!st)return;
+  const e=st.parentElement.querySelector('.viz-state');if(!e)return;
+  e.textContent=on?'自转已暂停':'';
+  e.classList.remove('is-in');if(on){void e.offsetWidth;e.classList.add('is-in')}
 }
 
 const ENGINES={};
@@ -3060,12 +3095,15 @@ function imm(key,x){
     document.body.classList.add('immersive-lock');
     /* 全屏画布层级高于浮层：进入时收起所有展开纸片与页面面板 */
     document.dispatchEvent(new CustomEvent('sc:immersive'));
+    say(matchMedia('(pointer: coarse)').matches
+      ? '已进入全屏演示，点右上角收起退出'
+      : '已进入全屏演示，按 Esc 或右上角收起退出');
     setTimeout(()=>Object.values(ENGINES).forEach(e=>e.resize()),60);
   }else if(was){
     /* 退出时把焦点还给原来的画布，避免落在隐藏的退出控件上 */
     const e=ENGINES[was],c=e&&document.getElementById(e.stage.id.replace(/^stage_/,'cv_'));
     if(c&&!c.closest('.page:not(.is-active)'))c.focus({preventScroll:true});
-    lastImmKey=null;
+    lastImmKey=null;say('已退出全屏演示');
   }
 }
 function exitAll(){
