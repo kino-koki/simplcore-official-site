@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://kino-koki.github.io/simplcore-official-site/og.png">
 <meta property="og:site_name" content="SimplCore">
 <meta property="og:locale" content="zh_CN">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"SimplCore","description":"纯谱卷积（SGC）序列架构研究实现：无注意力算子，训练走 FFT、推理走 O(1) IIR 流式。","programmingLanguage":["Python","C99"],"license":"MITNC-1.0","copyrightHolder":{"@type":"Organization","name":"kino-koki"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"SimplCore","description":"纯谱卷积（SGC）序列架构研究实现：无注意力算子，训练走 FFT、推理走 O(1) IIR 流式。","programmingLanguage":["Python","C99"],"license":"MITNC-1.0","url":"https://kino-koki.github.io/simplcore-official-site/","codeRepository":"https://github.com/kino-koki/SimplCore","copyrightHolder":{"@type":"Organization","name":"kino-koki"}}</script>
 <style>/* washi.css · 和纸 / 中国风 3px / 文物线框 / 新拟物 / 液态玻璃
    真相源：../DESIGN.md，令牌照搬 tuan web 实际页面
    (frontend.py -> _frontend_preview.py 的 :root 与 html[data-scheme="dark"])，
@@ -2739,7 +2739,9 @@ function createViz(cfg){
     gl.vertexAttribPointer(aC,3,gl.FLOAT,false,24,12)}
   /* 目标取景距离：二分求「全部顶点可见且投影占比不越界」的最小距离。
      透视比例随距离单调递减，故可二分；比反复乘系数的迭代更确定，
-     缩放档切换时不会出现先被近裁剪拉远、再冒出顶点的来回摆动。 */
+     缩放档切换时不会出现先被近裁剪拉远、再冒出顶点的来回摆动。
+     旋转矩阵在本次计算中固定，先把每个顶点的投影分子预计算出来，
+     每次 probe 只做一次减法和两次除法，最大几何下也远低于一帧预算。 */
   function computeFit(){
     const w=c.clientWidth||1,h=c.clientHeight||1,asp=w/h;
     /* 缩放映射到取景占比：放大指数渐进逼近 .985（留 1.5% 余量），
@@ -2749,19 +2751,22 @@ function createViz(cfg){
                        : Math.max(.5,baseT*zoomV);
     const Rot=mul(rotY(rotYv),rotX(rotXv)),tt=1/Math.tan(.36);
     const total=V.length/6;
-    /* 返回 [最大投影占比, 近裁剪之前的顶点数] */
+    /* P = [|rx·tt/asp|, |ry·tt|, rz] × total；与 D 无关，只算一次 */
+    const P=new Float32Array(total*3);
+    for(let i=0,j=0;i<V.length;i+=6,j+=3){const x=V[i],y=V[i+1],z=V[i+2];
+      P[j]=Math.abs((Rot[0]*x+Rot[4]*y+Rot[8]*z)*tt/asp);
+      P[j+1]=Math.abs((Rot[1]*x+Rot[5]*y+Rot[9]*z)*tt);
+      P[j+2]=Rot[2]*x+Rot[6]*y+Rot[10]*z;}
     function probe(D){
       let mx=0,cnt=0;
-      for(let i=0;i<V.length;i+=6){const x=V[i],y=V[i+1],z=V[i+2];
-        const rx=Rot[0]*x+Rot[4]*y+Rot[8]*z,ry=Rot[1]*x+Rot[5]*y+Rot[9]*z,
-              rz=Rot[2]*x+Rot[6]*y+Rot[10]*z,d=D-rz;
-        if(d>.2){cnt++;mx=Math.max(mx,Math.abs(rx*tt/asp/d),Math.abs(ry*tt/d))}}
+      for(let j=0;j<P.length;j+=3){const d=D-P[j+2];
+        if(d>.2){cnt++;const a=P[j]/d,b=P[j+1]/d;
+          mx=Math.max(mx,a>b?a:b)}}
       return [mx,cnt];
     }
     let lo=.2,hi=Math.max(R/Math.tan(.36)/Math.min(1,asp)*.27,3.2)*1.5;
-    /* 上界倍增到确实安全，再二分最小安全距离 */
-    for(let it=0;it<24;it++){const q=probe(hi);if(q[1]===total&&q[0]<=tgt)break;hi*=1.35}
-    for(let it=0;it<22;it++){
+    for(let it=0;it<18;it++){const q=probe(hi);if(q[1]===total&&q[0]<=tgt)break;hi*=1.35}
+    for(let it=0;it<18;it++){
       const m=(lo+hi)/2,q=probe(m);
       if(q[1]===total&&q[0]<=tgt)hi=m;else lo=m;
     }
