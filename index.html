@@ -2247,7 +2247,10 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
     var main = document.getElementById('main');
     if (main) { main.focus({ preventScroll: true }); main.scrollIntoView({ block: 'start' }); }
   });
-  if (!/^#\/[a-z0-9_-]+$/.test(location.hash)) history.replaceState(null, '', '#/' + DEFAULT);
+  /* 初始化只在完全没有 hash 时补缺省路由。
+     页内锚点（# 开头但不是 #/ 路由）与非法单字 hash 一律保留给浏览器原生处理，
+     不改写地址栏；路由型非法地址由 setCurrent 统一归一。 */
+  if (!location.hash) history.replaceState(null, '', '#/' + DEFAULT);
   setCurrent(parse(), false);
   /* 首屏用完整编排；第一次真正的 hash 换页起才切到紧凑档 */
 
@@ -2362,6 +2365,21 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
     else if (!ev.shiftKey && document.activeElement === a[a.length - 1]) { ev.preventDefault(); a[0].focus(); }
   }
   document.addEventListener('keydown', trap);
+  /* 页面面板是 33 项导航：Tab 循环之外，上下键逐项移动、Home/End 到首尾。
+     焦点跟随滚动但不整页跳动，与形态纸片的方向键行为一致。 */
+  document.addEventListener('keydown', function (ev) {
+    if (!palette || !palette.classList.contains('open') || !palette.contains(ev.target)) return;
+    if (['ArrowDown', 'ArrowUp', 'Home', 'End'].indexOf(ev.key) < 0) return;
+    var a = Array.prototype.slice.call(palette.querySelectorAll('a'));
+    if (!a.length) return;
+    var i = a.indexOf(document.activeElement);
+    if (i < 0) return;
+    ev.preventDefault();
+    var j = ev.key === 'Home' ? 0 : ev.key === 'End' ? a.length - 1
+      : (i + (ev.key === 'ArrowDown' ? 1 : -1) + a.length) % a.length;
+    a[j].focus({ preventScroll: true });
+    if (palette.scrollHeight > palette.clientHeight) a[j].scrollIntoView({ block: 'nearest' });
+  });
   /* 无 href 的图标控件用 role=button 承载语义 */
   document.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Enter' && ev.key !== ' ') return;
