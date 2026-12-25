@@ -781,7 +781,8 @@ li::marker { color: var(--faint); }
 /* 无脚本降级：隐藏一切需 JS 的路由/交互控件，图版位置留纸面说明，不留空白画布方框 */
 html:not(.js) .pager,html:not(.js) .palette,html:not(.js) .to-top,
 html:not(.js) .toast,html:not(.js) .scheme-toggle,
-html:not(.js) .viz-plate,html:not(.js) .viz-foot,html:not(.js) .viz-cap{display:none!important}
+html:not(.js) .viz-plate,html:not(.js) .viz-foot,html:not(.js) .viz-cap,
+html:not(.js) .hero-cta,html:not(.js) .btn-viz{display:none!important}
 html:not(.js) .viz-wrap::before{
   content:"当前环境未启用脚本，此图版留空；页面文字与表格不受影响。";
   display:block;padding:var(--sp-6);font:11.5px/1.75 var(--font-ui);color:var(--muted);
@@ -1175,6 +1176,9 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
 @media (prefers-contrast: more){
   :root{--line-2:#9A8F70;--faint:#5A5542}
   html[data-scheme="dark"]{--line-2:rgba(238,234,214,.34)}
+  /* 次按钮依赖纸面微凸，高对比下补一道实边才不糊进背景；
+     特异性高于后面追加的按钮材质规则，禁用态仍归它自己的淡边 */
+  .hero-cta .btn,.pager .btn:not([aria-disabled="true"]){border-color:var(--ink-2)}
 }
 @media (forced-colors: active){
   :focus-visible,.ds-trigger:focus-visible,.ds-item:focus-visible,
@@ -1189,7 +1193,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);
   margin-top:var(--sp-6)}
 .hero-cta .btn{min-height:40px;padding:0 var(--sp-5)}
-.btn-arrow{font-size:13px;line-height:1;margin-left:2px;transition:transform 160ms var(--ease)}
+.btn-arrow{width:14px;height:14px;margin-left:2px;transition:transform 160ms var(--ease)}
 .hero-links{display:flex;flex-basis:100%;flex-wrap:wrap;align-items:center;
   gap:var(--sp-4);margin-top:var(--sp-2);font:10.5px/1.7 var(--font-mono);color:var(--faint)}
 .hero-links span{letter-spacing:.08em}
@@ -1209,6 +1213,12 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
   .btn:not(.btn--ghost):hover{transform:translateY(-1px);
     box-shadow:var(--neu-up),var(--glass-hi)}
   .btn--ghost:hover{border-color:var(--olive);color:var(--olive)}
+  /* 翻页条按钮与首屏 CTA 同一套 hover：整圈转橄榄、抬升 1px、阴影升一档。
+     .pager a:hover 特异性更高，故这里同样用 .pager 前缀并落在它后面。 */
+  .pager .btn--ghost:hover{transform:translateY(-1px);
+    border-color:var(--olive);box-shadow:var(--neu-up),var(--glass-hi)}
+  .pager .btn--ghost[aria-disabled="true"]:hover{transform:none;
+    border-color:var(--line);box-shadow:none;color:var(--faint)}
   .btn--primary:hover{box-shadow:var(--neu-up),0 10px 22px -12px rgba(95,107,67,.55)}
   .btn--primary:hover .btn-arrow{transform:translate(1px,-1px)}
   .hero-links a:hover{color:var(--olive);border-bottom-color:var(--olive)}
@@ -1235,6 +1245,8 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
   background:var(--surface);box-shadow:var(--neu-up-sm)}
 @media (prefers-reduced-motion:reduce){
   .hero-cta .btn,.hero-links{animation:none}
+  .btn:not([aria-disabled="true"]):hover,.btn:not([aria-disabled="true"]):active,
+  .pager .btn--ghost:hover,.btn--primary:hover .btn-arrow{transform:none}
 }
 @media print{.hero-cta,.btn-viz{display:none!important}}
 
@@ -1256,6 +1268,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
     <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
   <symbol id="icoMoon" viewBox="0 0 24 24"><path d="M20.985 12.486A9 9 0 1 1 11.514 3.015a7 7 0 0 0 9.471 9.471Z"/></symbol>
   <symbol id="icoUp" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol>
+  <symbol id="icoExternal" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
 </svg>
 <div class="paper">
 <div class="site" id="top">
@@ -1271,7 +1284,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <h1 tabindex="-1">一整套不含注意力算子的序列架构实现</h1>
         <p class="page-intro">SimplCore 是一份围绕「纯谱卷积」组织起来的研究实现：主干用阻尼振荡基做序列混合，训练时把核一次铺开走频域卷积，推理时退化成每步只记前两步状态的二阶递推。围绕这份主干，还有三层记忆、理论台账、训练与部署、全模态扩展与权重迁移。这一页讲清它是什么、与另外两条主流路线的分界在哪、以及整套系统由哪些部分组成。</p>
         <div class="hero-cta">
-          <a class="btn btn--primary" href="https://github.com/kino-koki/SimplCore" target="_blank" rel="noopener noreferrer">去仓库核对细节<span class="btn-arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn--primary" href="https://github.com/kino-koki/SimplCore" target="_blank" rel="noopener noreferrer">去仓库核对细节<svg class="ico btn-arrow" aria-hidden="true"><use href="#icoExternal"/></svg></a>
           <a class="btn" href="#/architectures">看三条路线的分界</a>
           <div class="hero-links"><span>继续探索</span>
             <a href="#/evidence">实证与证据链</a><a href="#/lab">3D 实验室</a><a href="#/limits">边界与许可</a>
