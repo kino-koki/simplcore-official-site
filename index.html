@@ -2737,44 +2737,35 @@ function createViz(cfg){
   function bind(b){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(aP);
     gl.vertexAttribPointer(aP,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(aC);
     gl.vertexAttribPointer(aC,3,gl.FLOAT,false,24,12)}
-  /* 目标取景距离：按当前旋转对全部顶点做真实投影，迭代求到 NDC <= .84 */
+  /* 目标取景距离：二分求「全部顶点可见且投影占比不越界」的最小距离。
+     透视比例随距离单调递减，故可二分；比反复乘系数的迭代更确定，
+     缩放档切换时不会出现先被近裁剪拉远、再冒出顶点的来回摆动。 */
   function computeFit(){
     const w=c.clientWidth||1,h=c.clientHeight||1,asp=w/h;
-    /* 取景目标随缩放变化，否则双向迭代会把距离收敛回固定点，滚轮与双指缩放形同虚设；
-       上限 .94 留 6% 余量，任何缩放档都不会越过 NDC 边界 */
-    const tgt=Math.min(.94,(cfg.fitTarget||.84)*zoomV);
-    const base=Math.max(R/Math.tan(.36)/Math.min(1,asp)*.27,3.2)/zoomV;
+    /* 缩放映射到取景占比：放大指数渐进逼近 .985（留 1.5% 余量），
+       缩小线性退到更宽留白；连续滚轮每档都有可见变化且不一步饱和。 */
+    const baseT=cfg.fitTarget||.84;
+    const tgt=zoomV>=1 ? baseT+(.985-baseT)*(1-Math.exp(-(zoomV-1)*1.2))
+                       : Math.max(.5,baseT*zoomV);
     const Rot=mul(rotY(rotYv),rotX(rotXv)),tt=1/Math.tan(.36);
-    let D=base;
-    /* 双向迭代：几何小的形态拉近、大的拉远，都收敛到目标投影占比 */
-    for(let it=0;it<12;it++){
-      let mx=0;
-      for(let i=0;i<V.length;i+=6){const x=V[i],y=V[i+1],z=V[i+2];
-        const rx=Rot[0]*x+Rot[4]*y+Rot[8]*z,ry=Rot[1]*x+Rot[5]*y+Rot[9]*z,
-              rz=Rot[2]*x+Rot[6]*y+Rot[10]*z,d=D-rz;
-        if(d>.2)mx=Math.max(mx,Math.abs(rx*tt/asp/d),Math.abs(ry*tt/d));}
-      /* 顶点全落在近裁剪之后时 mx 为 0，不能当作「已收敛」提前退出，
-         否则放大档会返回一个过近的距离而出框 */
-      if(!mx){D*=1.6;continue}
-      if(Math.abs(mx-tgt)<.015)break;
-      D*=Math.min(1.35,Math.max(.74,mx/(tgt-.02)));
-      D=Math.max(1.6,D);
-    }
-    /* 收尾安全步：迭代若因钳制来回摆动，按最终投影再拉远一次 */
-    /* 最终安全校验：只有当全部顶点都落在近裁剪之前，投影占比才有单调意义。
-       距离过近时大部分顶点被裁掉，mx 看似很小其实会在拉远后突然冒出并出框 */
     const total=V.length/6;
-    for(let it=0;it<32;it++){
+    /* 返回 [最大投影占比, 近裁剪之前的顶点数] */
+    function probe(D){
       let mx=0,cnt=0;
       for(let i=0;i<V.length;i+=6){const x=V[i],y=V[i+1],z=V[i+2];
         const rx=Rot[0]*x+Rot[4]*y+Rot[8]*z,ry=Rot[1]*x+Rot[5]*y+Rot[9]*z,
               rz=Rot[2]*x+Rot[6]*y+Rot[10]*z,d=D-rz;
         if(d>.2){cnt++;mx=Math.max(mx,Math.abs(rx*tt/asp/d),Math.abs(ry*tt/d))}}
-      if(cnt<total){D*=1.25;continue}
-      if(mx<=tgt)break;
-      D*=Math.min(2,Math.max(1.15,mx/(tgt-.05)));
+      return [mx,cnt];
     }
-    return D;
+    let lo=.2,hi=Math.max(R/Math.tan(.36)/Math.min(1,asp)*.27,3.2)*1.5;
+    /* 上界倍增到确实安全，再二分最小安全距离 */
+    for(let it=0;it<24;it++){const q=probe(hi);if(q[1]===total&&q[0]<=tgt)break;hi*=1.35}
+    for(let it=0;it<22;it++){
+      const m=(lo+hi)/2,q=probe(m);
+      if(q[1]===total&&q[0]<=tgt)hi=m;else lo=m;
+    }
+    return hi;
   }
   /* 目标取景只在旋转/参数/尺寸变化时重算；拉远立即生效，回缩带迟滞 */
   function markFit(){fitDirty=true;needDraw=true}
@@ -2805,7 +2796,7 @@ function createViz(cfg){
     if(zoomGoal!==zoomV){
       zoomV = reduced ? zoomGoal : zoomV+(zoomGoal-zoomV)*.3;
       if(Math.abs(zoomGoal-zoomV)<1e-4)zoomV=zoomGoal;
-      markFit();needDraw=true;
+      markFit();protect(true);needDraw=true;
     }
     camera();
     if(inkFade<1){inkFade=Math.min(1,(ts-fadeStart)/180);needDraw=true}
@@ -2828,19 +2819,19 @@ function createViz(cfg){
     const dx=e.clientX-q.x,dy=e.clientY-q.y;q.x=e.clientX;q.y=e.clientY;
     if(pts.size===1&&(Math.abs(dx)+Math.abs(dy))>0){hold();rotYv+=dx*.005;rotXv=Math.max(-.85,Math.min(.85,rotXv+dy*.0035))}
     else if(pts.size===2){const a=[...pts.values()],dd=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
-      if(c._pinch>0&&dd>0){hold();zoomGoal=Math.max(.55,Math.min(2.6,zoomGoal*dd/c._pinch))}c._pinch=dd}
+      if(c._pinch>0&&dd>0){hold();zoomGoal=Math.max(.7,Math.min(2.2,zoomGoal*dd/c._pinch))}c._pinch=dd}
   });
   const up=e=>{pts.delete(e.pointerId);if(pts.size<2)c._pinch=0;
     if(!pts.size)c.classList.remove('is-dragging')};
   c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
   c.addEventListener('wheel',e=>{e.preventDefault();hold();
-    zoomGoal=Math.max(.55,Math.min(2.6,zoomGoal*(1-e.deltaY*.0011)))},{passive:false});
+    zoomGoal=Math.max(.7,Math.min(2.2,zoomGoal*(1-e.deltaY*.0015)))},{passive:false});
   if(cfg.imm!==false)c.addEventListener('dblclick',e=>{e.preventDefault();imm(cfg.key,!stage.classList.contains('immersive'))});
   c.addEventListener('keydown',e=>{const k=e.key;let u=1;
     if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','_','r','R'].includes(k))hold();
     if(k==='ArrowLeft')rotYv-=.12;else if(k==='ArrowRight')rotYv+=.12;
     else if(k==='ArrowUp')rotXv=Math.max(-.85,rotXv-.08);else if(k==='ArrowDown')rotXv=Math.min(.85,rotXv+.08);
-    else if(k==='+'||k==='=')zoomGoal=Math.min(2.6,zoomGoal/.85);else if(k==='-'||k==='_')zoomGoal=Math.max(.55,zoomGoal/1.18);
+    else if(k==='+'||k==='=')zoomGoal=Math.min(2.2,zoomGoal/.85);else if(k==='-'||k==='_')zoomGoal=Math.max(.7,zoomGoal/1.18);
     else if(k==='r'||k==='R'){rotYv=ROT0[0];rotXv=ROT0[1];zoomV=1;zoomGoal=1;userMoved=false}
     else if(k===' '){setPause(!paused)}
     else u=0;if(u){markFit();protect(k==='r'||k==='R');e.preventDefault()}});
