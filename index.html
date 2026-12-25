@@ -2867,9 +2867,7 @@ function initVizAll(){
     /* 换页时显式切换激活组：display:none 的祖先不一定触发观察器回调，
        不显式收起会让离屏引擎一直绘制 */
     activatePage(keys){
-      const seen=new Set();
       Object.values(ENGINES).forEach(e=>{
-        if(seen.has(e))return;seen.add(e);
         const on=keys.indexOf(e.key)>=0;
         e.visible=on;
         if(on){e.resize();e.refresh()}
@@ -2889,9 +2887,11 @@ function initVizAll(){
     new MutationObserver(()=>Object.values(ENGINES).forEach(e=>e.applyTheme()))
       .observe(document.documentElement,{attributes:true,attributeFilter:['data-scheme']});
   }
-  /* 兼容别名：首屏主视觉与七拓扑实验室 */
-  if(ENGINES.homeViz)ENGINES.hero=ENGINES.homeViz;
-  if(ENGINES.labViz)ENGINES.atlas=ENGINES.labViz;
+  /* 兼容别名挂到 GL 顶层，不塞进 ENGINES：
+     否则 Object.values(ENGINES) 会出现同一引擎的重复引用，
+     帧驱动、主题换纸、参数重建都会把首屏与实验室各做两遍。 */
+  if(ENGINES.homeViz)window.GL.hero=ENGINES.homeViz;
+  if(ENGINES.labViz)window.GL.atlas=ENGINES.labViz;
   const at=ENGINES.labViz||ENGINES.archViz||ENGINES.homeViz;
   if(at)Object.defineProperties(window.GL,{
     kind:{get:()=>at.kind}, paused:{get:()=>at.paused}, R:{get:()=>at.R},
