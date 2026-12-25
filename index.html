@@ -1127,8 +1127,11 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
 }
 @media (max-width:820px){
   .page{padding:var(--sp-7) var(--sp-6) var(--sp-6)}
+  /* 面板从极简导航下方展开，顶栏字标与仓库入口始终可见可点；
+     可用高度同步扣掉顶栏，避免 320px / 横屏下底部被挤出视口 */
   .palette.open{left:var(--sp-2);right:var(--sp-2);
-    top:var(--sp-2);bottom:auto;width:auto;max-height:70vh}
+    top:calc(var(--nav-h) + var(--sp-2));bottom:auto;width:auto;
+    max-height:calc(70vh - var(--nav-h))}
   .viz-plate{height:280px}
   .viz-foot{flex-direction:column;align-items:flex-start;gap:var(--sp-2)}
   .ds--viz .ds-trigger{width:100%;max-width:280px}
@@ -1206,6 +1209,8 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
 
 /* ── 极简导航：一条纸色细线，只有字标、页面入口与仓库入口 ──
    没有侧栏、没有分组菜单、没有工作台式操作区；sticky 占位，不遮挡页头。 */
+:root{--nav-h:49px}
+html{scroll-padding-top:calc(var(--nav-h) + var(--sp-6))}
 .topbar{position:sticky;top:0;z-index:45;background:var(--surface);
   border-bottom:1px solid var(--line)}
 .topbar-inner{max-width:1180px;margin:0 auto;min-height:48px;
@@ -1221,6 +1226,9 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
   border-radius:var(--radius);background:var(--surface);box-shadow:var(--neu-up-sm);
   transition:color 160ms var(--ease-io),border-color 160ms var(--ease-io),
              box-shadow 160ms var(--ease-io)}
+/* 滚动态只加一道极轻的下沿阴影，让吸顶的纸线与正文分开；不是遮罩、不改高度 */
+.topbar{transition:box-shadow 180ms var(--ease-io)}
+.topbar.is-scrolled{box-shadow:0 2px 12px -6px rgba(48,44,30,.22)}
 .topbar-menu .ds-caret{margin-top:-3px}
 .topbar-menu[aria-expanded="true"]{color:var(--olive);border-color:var(--olive);
   box-shadow:var(--neu-down-sm)}
@@ -1233,6 +1241,9 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
   .topbar-menu:hover,.topbar-repo:hover,.brand:hover{color:var(--olive)}
   .topbar-menu:hover{border-color:var(--olive)}
   .topbar-repo:hover{border-bottom-color:var(--olive)}
+  /* 按下内凹与全站 .btn 同一套材质语言 */
+  .topbar-menu:active{box-shadow:var(--neu-down-sm);color:var(--olive)}
+  .topbar-repo:active{color:var(--olive)}
 }
 @media (max-width:480px){
   .topbar-inner{gap:var(--sp-3);padding:0 var(--sp-4)}
@@ -1241,7 +1252,8 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
 }
 @media (pointer:coarse){.topbar-menu,.topbar-repo{min-height:44px}}
 body.immersive-lock .topbar{visibility:hidden}
-@media print{.topbar{display:none!important}}
+@media (prefers-reduced-motion:reduce){.topbar{transition:none}}
+@media print{.topbar{display:none!important;box-shadow:none}}
 html:not(.js) .topbar-menu{display:none}
 
 /* ── 桌面端按钮：启用设计语言里本就存在的 .btn 令牌，不再只剩细线文字 ──
@@ -2773,6 +2785,8 @@ html:not(.js) .topbar-menu{display:none}
   var toTop = document.querySelector('.to-top');
   function onScroll() {
     if (toTop) toTop.classList.toggle('is-on', window.scrollY > 600);
+    var nav = document.querySelector('.topbar');
+    if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 8);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
