@@ -2281,6 +2281,9 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
   var menuBtn = document.querySelector('[data-action="toggle-menu"]');
   function setPalette(open) {
     if (!palette) return;
+    /* 关闭时若焦点仍在面板内，归还给触发控件；沉浸态翻页条被全屏画布覆盖，改还画布 */
+    var wasOpen = palette.classList.contains('open');
+    var inside = wasOpen && palette.contains(document.activeElement);
     palette.classList.toggle('open', open);
     palette.setAttribute('aria-hidden', String(!open));
     if (menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
@@ -2289,6 +2292,9 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
       var f = palette.querySelector('a.active') || palette.querySelector('a');
       if (f) { f.focus({ preventScroll: true });
         if (palette.scrollHeight > palette.clientHeight) f.scrollIntoView({ block: 'nearest' }); }
+    } else if (inside) {
+      var back = document.querySelector('.viz-plate.immersive canvas') || menuBtn;
+      if (back) back.focus({ preventScroll: true });
     }
   }
   if (palette) {
@@ -2333,8 +2339,10 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
     } else if (ev.key === '/' && !typing) { ev.preventDefault(); setPalette(true); }
     else if (ev.key === "Escape") {
       var wasOpen = palette && palette.classList.contains('open');
+      var hadDs = !!document.querySelector('.ds[data-ds="viz"].is-open');
       setPalette(false); closeAllDs();
-      if (wasOpen && menuBtn) menuBtn.focus({ preventScroll: true });
+      /* 浮层正在消费这次 Esc：阻止沉浸退出抢跑，关闭浮层优先 */
+      if (wasOpen || hadDs) ev.stopImmediatePropagation();
     }
   });
 
