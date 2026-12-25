@@ -864,17 +864,21 @@ html:not(.js) .viz-wrap::before{
 .foot-inner .scheme-toggle:hover{border-bottom-color:var(--olive)}
 
 /* ── 动效与微交互：纸感、克重、可被打断 ─────────────────── */
-/* 唯一时间曲线沿用设计令牌，禁止 transition:all */
-@keyframes enter-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* 曲线分三层：进入减速（--ease）、离场加速（--ease-in）、状态对称（--ease-io）。
+   禁止 transition:all；位移与透明度各走自己的曲线，避免一上来就"啪"地显形。 */
+:root{--ease-in:cubic-bezier(.4,0,1,1);--ease-io:cubic-bezier(.65,0,.35,1)}
+@keyframes enter-up{from{transform:translateY(10px)}to{transform:none}}
+@keyframes enter-fade{from{opacity:0}to{opacity:1}}
 
 /* 换页：页容器不做整屏闪烁，进场动效落在文字编排与滚动块上；
    3D 主视觉始终实底呈现，不参与淡入。 */
-.page.is-active .hero-copy > *{animation:enter-up 280ms var(--ease) both}
+.page.is-active .hero-copy > *{animation:enter-up 280ms var(--ease) both,enter-fade 280ms var(--ease-io) both}
 .page.is-active .hero-copy > :nth-child(1){animation-delay:0ms}
 .page.is-active .hero-copy > :nth-child(2){animation-delay:55ms}
 .page.is-active .hero-copy > :nth-child(3){animation-delay:110ms}
 .page.is-active .hero-copy > :nth-child(4){animation-delay:165ms}
 .page.is-active .hero-copy > :nth-child(5){animation-delay:220ms}
+.page.is-active .hero-copy > :nth-child(6){animation-delay:275ms}
 /* 翻页阅读不该等半秒：后续换页收紧到 180ms / 35ms 一档，首次加载保留完整编排 */
 [data-route-fast] .page.is-active .hero-copy > *{animation-duration:180ms}
 [data-route-fast] .page.is-active .hero-copy > :nth-child(1){animation-delay:0ms}
@@ -882,10 +886,11 @@ html:not(.js) .viz-wrap::before{
 [data-route-fast] .page.is-active .hero-copy > :nth-child(3){animation-delay:70ms}
 [data-route-fast] .page.is-active .hero-copy > :nth-child(4){animation-delay:105ms}
 [data-route-fast] .page.is-active .hero-copy > :nth-child(5){animation-delay:140ms}
+[data-route-fast] .page.is-active .hero-copy > :nth-child(6){animation-delay:175ms}
 
 /* 滚动进场：只在脚本成功注册观察器后生效，失败/关闭 JS 时内容照常可见 */
 .js-reveal [data-reveal]{opacity:0;transform:translateY(10px);
-  transition:opacity 280ms var(--ease),transform 280ms var(--ease);
+  transition:opacity 280ms var(--ease-io),transform 280ms var(--ease);
   transition-delay:var(--d,0ms)}
 .js-reveal [data-reveal].is-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
@@ -897,8 +902,8 @@ html:not(.js) .viz-wrap::before{
 .blk-h,.blk-p,.blk-note,.cap,.viz-cap,.viz-hint,.pager a,.pager .crumb,
 .foot,.foot a,.ds-trigger,.ds-item,.strip-v,.strip-l,
 .cards .card h3,.cards .card p,.line-item h4,.line-item p,.tbl th,.tbl td{
-  transition:color 200ms var(--ease),border-color 200ms var(--ease),
-             background-color 200ms var(--ease)}
+  transition:color 200ms var(--ease-io),border-color 200ms var(--ease-io),
+             background-color 200ms var(--ease-io)}
 /* 下划线与折角不渐入渐出焦点态，只管指针态 */
 .pg-body .blk-p a,.pg-body .blk-note a,.pager a,.pager .crumb,.foot a{
   transition:color 160ms var(--ease),border-bottom-color 160ms var(--ease)}
@@ -1135,8 +1140,9 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
 /* ── 微交互收口：层叠最后一段，保证与前面的组件定义不打架 ─────────
    回顶淡入与轻微上浮共用 180ms，纸片条目按可见顺序错峰浮现，
    选中态、整站滚动条、焦点环、复制反馈全部沿用同一套纸/橄榄令牌。 */
-.to-top{transition:opacity 180ms var(--ease),transform 180ms var(--ease),visibility 180ms var(--ease)}
-.to-top.is-on{transition-duration:180ms}
+.to-top{transition:opacity 180ms var(--ease-in),transform 180ms var(--ease-in),visibility 180ms var(--ease-in)}
+.to-top.is-on{transition-duration:180ms;
+  transition-timing-function:var(--ease),var(--ease),var(--ease)}
 ::selection{background:var(--accent-soft);color:var(--ink)}
 html{scrollbar-width:thin;scrollbar-color:var(--line-2) var(--canvas)}
 html::-webkit-scrollbar{width:8px;height:8px}
@@ -1177,6 +1183,61 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
   ::selection{background:Highlight;color:HighlightText}
 }
 
+/* ── 桌面端按钮：启用设计语言里本就存在的 .btn 令牌，不再只剩细线文字 ──
+   3px 圆角、拟物微凸、按下内凹；主按钮取 send 柠檬绿，次按钮与纸片同源。
+   hover 只在精细指针，键盘由 :focus-visible 承担；无脚本时链接仍可跳转。 */
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);
+  margin-top:var(--sp-6)}
+.hero-cta .btn{min-height:40px;padding:0 var(--sp-5)}
+.btn-arrow{font-size:13px;line-height:1;margin-left:2px;transition:transform 160ms var(--ease)}
+.hero-links{display:flex;flex-basis:100%;flex-wrap:wrap;align-items:center;
+  gap:var(--sp-4);margin-top:var(--sp-2);font:10.5px/1.7 var(--font-mono);color:var(--faint)}
+.hero-links span{letter-spacing:.08em}
+.hero-links a{color:var(--ink-2);text-decoration:none;
+  border-bottom:1px solid var(--line-2);transition:color 160ms var(--ease-io),
+  border-bottom-color 160ms var(--ease-io)}
+.btn:focus-visible,.hero-links a:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+@media (pointer:coarse){
+  .hero-cta .btn,.pager .btn{min-height:44px}
+  .hero-links a{padding:6px 0;display:inline-flex;align-items:center}
+}
+@keyframes cta-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero-cta .btn{animation:cta-in 220ms var(--ease) backwards}
+.hero-cta .btn:nth-child(2){animation-delay:55ms}
+.hero-links{animation:cta-in 220ms var(--ease) backwards;animation-delay:110ms}
+@media (hover:hover) and (pointer:fine){
+  .btn:not(.btn--ghost):hover{transform:translateY(-1px);
+    box-shadow:var(--neu-up),var(--glass-hi)}
+  .btn--ghost:hover{border-color:var(--olive);color:var(--olive)}
+  .btn--primary:hover{box-shadow:var(--neu-up),0 10px 22px -12px rgba(95,107,67,.55)}
+  .btn--primary:hover .btn-arrow{transform:translate(1px,-1px)}
+  .hero-links a:hover{color:var(--olive);border-bottom-color:var(--olive)}
+}
+/* 按下态特异性需高于上面的 hover 抬升，否则按下去仍停在 -1px */
+.btn:not([aria-disabled="true"]):active{transform:translateY(1px);
+  box-shadow:var(--neu-down-sm)}
+/* 翻页条按钮：覆盖 .pager a 的细线链接规则，按钮与纸片同材质 */
+.pager .btn{border:1px solid var(--line-2);border-bottom:1px solid var(--line-2);
+  background:var(--surface);background-image:none;box-shadow:var(--neu-up-sm);
+  font:600 10.5px var(--font-mono);letter-spacing:.04em;color:var(--ink-2);
+  max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  min-height:38px;padding:0 var(--sp-4);border-radius:var(--radius);}
+.pager .btn[aria-disabled="true"]{color:var(--faint);border-color:var(--line);
+  cursor:default;pointer-events:none;box-shadow:none}
+.pager .btn-crumb{margin-left:auto;max-width:34%;display:inline-flex;align-items:center;
+  cursor:pointer;flex-shrink:0}
+.pager .btn-crumb[aria-expanded="true"]{color:var(--olive);border-color:var(--olive);
+  box-shadow:var(--neu-down-sm)}
+.pager .btn-crumb:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+.pager .btn-crumb::after{margin:-3px 0 0 8px}
+/* 图版脚注里的实验室入口：细线小按钮，不抢画布 */
+.btn-viz{min-height:32px;padding:0 var(--sp-3);font-size:10px;
+  background:var(--surface);box-shadow:var(--neu-up-sm)}
+@media (prefers-reduced-motion:reduce){
+  .hero-cta .btn,.hero-links{animation:none}
+}
+@media print{.hero-cta,.btn-viz{display:none!important}}
+
 @media print{
   .page{display:block!important;page-break-after:always}
   .palette,.to-top,.toast,.scheme-toggle,.viz-wrap,.pager,.viz-foot,.viz-cap,.viz-exit,.ds-sheet{display:none!important}
@@ -1209,6 +1270,13 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">〇 · 总览</p>
         <h1 tabindex="-1">一整套不含注意力算子的序列架构实现</h1>
         <p class="page-intro">SimplCore 是一份围绕「纯谱卷积」组织起来的研究实现：主干用阻尼振荡基做序列混合，训练时把核一次铺开走频域卷积，推理时退化成每步只记前两步状态的二阶递推。围绕这份主干，还有三层记忆、理论台账、训练与部署、全模态扩展与权重迁移。这一页讲清它是什么、与另外两条主流路线的分界在哪、以及整套系统由哪些部分组成。</p>
+        <div class="hero-cta">
+          <a class="btn btn--primary" href="https://github.com/kino-koki/SimplCore" target="_blank" rel="noopener noreferrer">去仓库核对细节<span class="btn-arrow" aria-hidden="true">↗</span></a>
+          <a class="btn" href="#/architectures">看三条路线的分界</a>
+          <div class="hero-links"><span>继续探索</span>
+            <a href="#/evidence">实证与证据链</a><a href="#/lab">3D 实验室</a><a href="#/limits">边界与许可</a>
+          </div>
+        </div>
         <span class="page-stamp">01 / 33</span>
       </div>
       <div class="hero-side">      <div class="viz-wrap">
@@ -1229,6 +1297,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
           <span class="sr" id="name_homeViz" aria-live="polite">阻尼振荡谱核场 / SGC</span>
           <span class="viz-hint"><span class="viz-basic">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 空格暂停 · 双击沉浸 · R 重置 · ESC 退出</span></span>
           <span class="viz-state" aria-hidden="true"></span>
+          <a class="btn btn--ghost btn-viz" href="#/lab">进入 3D 实验室</a>
         </div>
         <p class="viz-cap">图 1 · 三条路线的连接形状：谱核场的丝带、下三角稠密打分、选择性状态链。画的是连接模式与核函数形状，不是逐层网络建模；细线不代表设备内核里的数据流。</p>
       </div></div>
@@ -1251,6 +1320,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">一 · 主干</p>
         <h1 tabindex="-1">一份算子，两种执行计划</h1>
         <p class="page-intro">每层序列混合等于内容门控输入乘上 M 个阻尼振荡基张成的全局核，加上短程逐通道因果卷积与逐通道瞬时项，残差输出。同一份算子在训练与推理时走两条不同的执行计划，数值上是同一个东西。</p>
+        
         <span class="page-stamp">02 / 33</span>
       </div>
       
@@ -1280,6 +1350,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
           <span class="sr" id="name_sgcViz" aria-live="polite">阻尼振荡谱核场 / SGC</span>
           <span class="viz-hint"><span class="viz-basic">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 空格暂停 · 双击沉浸 · R 重置 · ESC 退出</span></span>
           <span class="viz-state" aria-hidden="true"></span>
+          <a class="btn btn--ghost btn-viz" href="#/lab">进入 3D 实验室</a>
         </div>
         <p class="viz-cap">图 2 · 阻尼振荡谱核场、特征累加与局部图邻域。丝带按基数量等间隔抽样、按核公式描出；横轴是固定的核展示窗口，不按序列长度铺满；三种形态都是连接形状示意。</p>
       </div>
@@ -1293,6 +1364,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">二 · 长上下文</p>
         <h1 tabindex="-1">长上下文回到同一个名字下</h1>
         <p class="page-intro">三条分支归一为单一主干，混合器只保留 sgc 一个主名。哈希定容表长上下文机制不再单独占一个后缀名，而是作为开关原地融入同一份实现；开启时复用同一份长上下文实现，关闭时逐位回到原谱卷积统一档。</p>
+        
         <span class="page-stamp">03 / 33</span>
       </div>
       
@@ -1324,6 +1396,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
           <span class="sr" id="name_longViz" aria-live="polite">哈希定容表 / X-mqar</span>
           <span class="viz-hint"><span class="viz-basic">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 空格暂停 · 双击沉浸 · R 重置 · ESC 退出</span></span>
           <span class="viz-state" aria-hidden="true"></span>
+          <a class="btn btn--ghost btn-viz" href="#/lab">进入 3D 实验室</a>
         </div>
         <p class="viz-cap">图 3 · 哈希定容表：位码带按确定性桶号连到槽表，每槽一条读出线；另标出校验门菱形、固定小窗口、谱态融合线与四实极点基组。是通路示意，不是逐槽数值。</p>
       </div>
@@ -1337,6 +1410,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">三 · 与 Transformer</p>
         <h1 tabindex="-1">分界判得出，优势有边界</h1>
         <p class="page-intro">与 Transformer 的分界不是风格差异，是一组可机械判别的算子特征。等预算对照把两条路线放在同参数量、同 token 预算、配对验证窗与多种子配对置信区间下比，读数好看，但结论有明确边界。</p>
+        
         <span class="page-stamp">04 / 33</span>
       </div>
       
@@ -1369,6 +1443,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
           <span class="sr" id="name_attnViz" aria-live="polite">下三角稠密打分 / Transformer</span>
           <span class="viz-hint"><span class="viz-basic">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 空格暂停 · 双击沉浸 · R 重置 · ESC 退出</span></span>
           <span class="viz-state" aria-hidden="true"></span>
+          <a class="btn btn--ghost btn-viz" href="#/lab">进入 3D 实验室</a>
         </div>
         <p class="viz-cap">图 4 · 下三角稠密打分、谱核场与交替堆叠。注意力形态的连线数随位置增长，深浅示意近端权重偏置；谱核场是固定基数的丝带。</p>
       </div>
@@ -1382,6 +1457,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">四 · 与 Mamba</p>
         <h1 tabindex="-1">时不变对时变，一条数学分界</h1>
         <p class="page-intro">SGC 与选择性状态空间模型都把常驻状态做成与长度无关，但两者的状态转移是不是随输入变化，是可以严格判别的数学差异，不能互相归约。</p>
+        
         <span class="page-stamp">05 / 33</span>
       </div>
       
@@ -1412,6 +1488,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
           <span class="sr" id="name_mambaViz" aria-live="polite">选择性状态链 / Mamba</span>
           <span class="viz-hint"><span class="viz-basic">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 空格暂停 · 双击沉浸 · R 重置 · ESC 退出</span></span>
           <span class="viz-state" aria-hidden="true"></span>
+          <a class="btn btn--ghost btn-viz" href="#/lab">进入 3D 实验室</a>
         </div>
         <p class="viz-cap">图 5 · 选择性状态链逐位置画出步长脉冲与常驻状态盒、谱核场的固定极点、特征累加汇入固定维状态矩阵。均为机制示意。</p>
       </div>
@@ -1425,6 +1502,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">五 · 架构对照</p>
         <h1 tabindex="-1">把序列路线摆在一张表上</h1>
         <p class="page-intro">按「状态转移是否随输入变化」「是否存在跨位置归一化权重」「常驻状态是否随长度增长」三个判据，可以把常见的序列混合路线分到几个家族里。下面按家族给出对照，不把没测过的架构写成已验证结论。</p>
+        
         <span class="page-stamp">06 / 33</span>
       </div>
       
@@ -1454,6 +1532,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
           <span class="sr" id="name_archViz" aria-live="polite">阻尼振荡谱核场 / SGC</span>
           <span class="viz-hint"><span class="viz-basic">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 空格暂停 · 双击沉浸 · R 重置 · ESC 退出</span></span>
           <span class="viz-state" aria-hidden="true"></span>
+          <a class="btn btn--ghost btn-viz" href="#/lab">进入 3D 实验室</a>
         </div>
         <p class="viz-cap">图 6 · 七种序列拓扑在同一画布切换，画的是各自的连接形状与状态账，是机制示意，不是逐层参数建模。拖动后视角保持，双击沉浸，ESC 退出。</p>
       </div>
@@ -1467,6 +1546,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">六 · 实证与证据链</p>
         <h1 tabindex="-1">两台对照，旋钮各自成立</h1>
         <p class="page-intro">两条可复现实证线都跑在纯 numpy、无 torch 依赖的环境里，同预算、三个种子、配对 bootstrap 置信区间：一条做真实语料建模与长度外推，一条做合成 O(1) 状态联想召回。两台的任务相关旋钮取值不同，各自成立，不得互相冲抵或挑一张报。</p>
+        
         <span class="page-stamp">07 / 33</span>
       </div>
       
@@ -1494,6 +1574,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">七 · 内容寻址召回</p>
         <h1 tabindex="-1">按内容取址，另开一条通路</h1>
         <p class="page-intro">序列混合的三条通路都是时不变卷积，结构上没有成对打分。给出一个查询、取出历史里对应键的值，得另开一条通路：用哈希寻址定容表补上这一条，冲突靠多探针与逐槽校验门消解。</p>
+        
         <span class="page-stamp">08 / 33</span>
       </div>
       
@@ -1527,6 +1608,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
           <span class="sr" id="name_mqarViz" aria-live="polite">哈希定容表 / X-mqar</span>
           <span class="viz-hint"><span class="viz-basic">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 空格暂停 · 双击沉浸 · R 重置 · ESC 退出</span></span>
           <span class="viz-state" aria-hidden="true"></span>
+          <a class="btn btn--ghost btn-viz" href="#/lab">进入 3D 实验室</a>
         </div>
         <p class="viz-cap">图 7 · 位码带、槽表与单槽读出的 3D 对应，可与稠密打分、特征累加两种形态切换比较；三种形态都是通路形状示意，连线只表示寻址。</p>
       </div>
@@ -1540,6 +1622,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">八 · 三层记忆</p>
         <h1 tabindex="-1">记忆分三层，写回前先过独立验证</h1>
         <p class="page-intro">主干之外有一套围绕「经验如何沉淀」组织的记忆系统：短期上下文、可回放的差异账本、候选改进各占一层，巩固循环把三者串成一条可审计的流程。</p>
+        
         <span class="page-stamp">09 / 33</span>
       </div>
       
@@ -1567,6 +1650,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">九 · 理论层</p>
         <h1 tabindex="-1">把边界写成定理，而不是留成口号</h1>
         <p class="page-intro">理论层把「固定状态能装多少」这类问题写成可解析的条件与结论，并配一份逐项登记的台账。这部分决定哪些说法能讲、哪些只能算猜想。</p>
+        
         <span class="page-stamp">10 / 33</span>
       </div>
       
@@ -1593,6 +1677,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">十 · 训练与数据</p>
         <h1 tabindex="-1">从文本到能训的目录</h1>
         <p class="page-intro">训练侧的口径很清楚：模型规模只由配置决定，代码里没有规模表；语料先打包成二进制加索引与词表，再交给训练入口。这一页把这些环节讲成流程，不贴命令与文件清单。</p>
+        
         <span class="page-stamp">11 / 33</span>
       </div>
       
@@ -1615,6 +1700,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">十一 · 生产与部署</p>
         <h1 tabindex="-1">16 个算子的接口固定成契约</h1>
         <p class="page-intro">部署侧的目标是把「换设备」与「改模型定义」分开：后端只需实现一组固定的算子接口，上层实现不动。</p>
+        
         <span class="page-stamp">12 / 33</span>
       </div>
       
@@ -1641,6 +1727,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">十二 · 全模态与生态</p>
         <h1 tabindex="-1">主干之外还有 41 个实现单元</h1>
         <p class="page-intro">全模态分区把序列架构之外的模态处理独立成一层：波场表示、统一基础模型、扩散式生成、语音合成等各成体系，不把主干的纯度判据强行套到它们身上。</p>
+        
         <span class="page-stamp">13 / 33</span>
       </div>
       
@@ -1666,6 +1753,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">十三 · 迁移与对齐</p>
         <h1 tabindex="-1">五阶段权重迁移与对齐说明</h1>
         <p class="page-intro">权重迁移按五个阶段推进，另有一份对齐说明把接口、命名与主张状态的对应关系固定下来。这两部分处理的是「已有工作怎么接进来」，不是「主干怎么改」。</p>
+        
         <span class="page-stamp">14 / 33</span>
       </div>
       
@@ -1691,6 +1779,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">十四 · 3D 实验室</p>
         <h1 tabindex="-1">把连接形状转成可旋转的细线</h1>
         <p class="page-intro">七种序列拓扑在同一套细线语言里各自描出连接形状与状态账：只有谱核场按阻尼振荡基的极点参数化构造，模由 sigmoid 参数化并夹紧在 1 以下，相角夹在小数与 π 之间，核是模的幂乘上相角的正弦；其余六种是各自机制的形状示意，不是逐层网络建模。丝带与节点数量按基数量等间隔抽样。</p>
+        
         <span class="page-stamp">15 / 33</span>
       </div>
       
@@ -1719,6 +1808,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
           <span class="sr" id="name_labViz" aria-live="polite">阻尼振荡谱核场 / SGC</span>
           <span class="viz-hint"><span class="viz-basic">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 空格暂停 · 双击沉浸 · R 重置 · ESC 退出</span></span>
           <span class="viz-state" aria-hidden="true"></span>
+          
         </div>
         <p class="viz-cap">图 8 · 七种拓扑在同一画布切换。只有谱核场按阻尼振荡基的极点参数化构造，其余六种是各自的连接形状示意。</p>
       </div>
@@ -1732,6 +1822,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">十五 · 结论</p>
         <h1 tabindex="-1">六条判断，每条都带失效条件</h1>
         <p class="page-intro">不做总结复述，六条判断每条都是「判断 + 证据位置 + 失效条件」三件套，缺一不成结论。</p>
+        
         <span class="page-stamp">16 / 33</span>
       </div>
       
@@ -1752,6 +1843,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">十六 · 边界与许可</p>
         <h1 tabindex="-1">拦得住什么，还没做到什么</h1>
         <p class="page-intro">三条限制写在明面上，免得把机制对照的读数当成规模化结论。这一页也交代许可、版权与去哪里核对细节。</p>
+        
         <span class="page-stamp">17 / 33</span>
       </div>
       
@@ -1776,6 +1868,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">十七 · 分词消融</p>
         <h1 tabindex="-1">删掉分词会不会更强</h1>
         <p class="page-intro">把拟合字符词表与未登录词折叠这一层摘掉，让模型直接读 UTF-8 字节，是这轮单变量判定要回答的问题。两臂词表 256、参数初值逐位一致、同文本同切分同种子同优化器，唯一差别是 token 序列；评估统一按每字节比特数算，配对窗按验证集相对位置分位数取。</p>
+        
         <span class="page-stamp">18 / 33</span>
       </div>
       
@@ -1801,6 +1894,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">十八 · 学内容诊断</p>
         <h1 tabindex="-1">模型真的能学到语料内容吗</h1>
         <p class="page-intro">有人指出架构实测语言模型根本学不到任何内容。这个问题被复现、定位并修好了：用同语料、同参数账、同优化器把「学到内容」拆成可实测硬判据，而不是看生成文本像不像英文。</p>
+        
         <span class="page-stamp">19 / 33</span>
       </div>
       
@@ -1823,6 +1917,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">十九 · 全闸门表</p>
         <h1 tabindex="-1">首张过全部闸门的表是怎么翻盘的</h1>
         <p class="page-intro">在合格的小规模口径下，统一档优于同预算带位置编码的 Transformer；第一张过全部闸门的真实语料等预算表给出了完整口径、判据结果与翻盘的原因。</p>
+        
         <span class="page-stamp">20 / 33</span>
       </div>
       
@@ -1847,6 +1942,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">二十 · 差距清单</p>
         <h1 tabindex="-1">还差什么，逐层写清</h1>
         <p class="page-intro">把差距按层拆开，并标明每一层的性质：哪些靠算力与数据配比可补，哪些是定理级、不能靠调参绕过，哪些命题本身不可证。</p>
+        
         <span class="page-stamp">21 / 33</span>
       </div>
       
@@ -1870,6 +1966,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">二十一 · 身份与契约</p>
         <h1 tabindex="-1">为什么主干仍然叫 SGC</h1>
         <p class="page-intro">带哈希定容表的子类只是 SGC 的一个子类，不是另一套架构。代码、契约与取舍三层给出的理由各自独立，合起来构成名字收口的依据。</p>
+        
         <span class="page-stamp">22 / 33</span>
       </div>
       
@@ -1893,6 +1990,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">二十二 · 仓库分区</p>
         <h1 tabindex="-1">整套实现分成哪些区</h1>
         <p class="page-intro">按职责列出仓库的主要分区，只讲各区负责什么，不展开源码、文档与文件索引；想核对细节的读者去唯一权威仓库。</p>
+        
         <span class="page-stamp">23 / 33</span>
       </div>
       
@@ -1916,6 +2014,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">二十三 · 证据纪律</p>
         <h1 tabindex="-1">哪些数字能引用，哪些不能</h1>
         <p class="page-intro">这一页收拢证据纪律：合格对照与不可引用档的界线、预注册实验的地位，以及机制对照与端到端真训之间不可冲抵的口径。</p>
+        
         <span class="page-stamp">24 / 33</span>
       </div>
       
@@ -1940,6 +2039,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">二十四 · 生产部署与验收</p>
         <h1 tabindex="-1">76 项生产就绪门禁</h1>
         <p class="page-intro">生产化层是与架构层同算子的纯 numpy 部署实现，随发布包交付。它补齐的是工业可用的工程缺口，不代替端到端真训质量实证。</p>
+        
         <span class="page-stamp">25 / 33</span>
       </div>
       
@@ -1964,6 +2064,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">二十五 · tiny 三臂真训</p>
         <h1 tabindex="-1">tiny 规模的端到端梯度真训</h1>
         <p class="page-intro">三臂串联、同参数 32800 非嵌入权重（偏差 0%）、同语料同优化器，200 步 × 3 种子、144 配对窗；参数量 36,768。这一页按版本顺序登记读数，不挑版本报。</p>
+        
         <span class="page-stamp">26 / 33</span>
       </div>
       
@@ -1988,6 +2089,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">二十六 · 原生能力与预算</p>
         <h1 tabindex="-1">两条 SGC 原生独特能力与算力预算</h1>
         <p class="page-intro">算力侧可证、能力侧如实登记未验证：硬路由是结构性省算力，会话迁移是固定状态的直接结果；两份大预算协议写清「能喂多少」而不是「已训成什么」。</p>
+        
         <span class="page-stamp">27 / 33</span>
       </div>
       
@@ -2013,6 +2115,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">二十七 · 公平仲裁</p>
         <h1 tabindex="-1">真正公平口径下的判负</h1>
         <p class="page-intro">有人要求「同参数规模等、真正的公平，不是偏袒 sgc」。核对后如实登记了五条对本项目有利的不对称，不辩解；随后做了三臂完全对称的网格与独立种子复训，结论是拒绝反超宣称。</p>
+        
         <span class="page-stamp">28 / 33</span>
       </div>
       
@@ -2038,6 +2141,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">二十八 · 理念融入与后端</p>
         <h1 tabindex="-1">公开理念、索引核心与设备可移植性</h1>
         <p class="page-intro">三条外围线各自有明确边界：理念融入只取公开理念、不复制第三方代码；索引核心是零依赖编译的对偶实现；设备后端把同一份算子契约铺到三类实现。</p>
+        
         <span class="page-stamp">29 / 33</span>
       </div>
       
@@ -2062,6 +2166,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">二十九 · 出处与引用</p>
         <h1 tabindex="-1">从哪里核对，怎么引用</h1>
         <p class="page-intro">这一站按权威仓库的说明做通俗二次介绍，不展示源码、文档与文件索引。所有实现细节、预注册台账、闸门报告与复现步骤都在唯一权威仓库，项目许可与版权以仓库内文件为准。</p>
+        
         <span class="page-stamp">30 / 33</span>
       </div>
       
@@ -2086,6 +2191,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">三十 · 上手流程</p>
         <h1 tabindex="-1">从安装到第一次解码</h1>
         <p class="page-intro">这一页把权威仓库的安装、自检、语料、训练、流式解码与服务启动串成一条可读的流程，讲清每一步在做什么、哪里容易踩坑。具体命令、路径与配置名以唯一权威仓库为准，站内不落命令原文。</p>
+        
         <span class="page-stamp">31 / 33</span>
       </div>
       
@@ -2108,6 +2214,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">三十一 · 精度、初始化与设备</p>
         <h1 tabindex="-1">精度、初始化与设备前置条件</h1>
         <p class="page-intro">把数值精度、初始化设置与设备前置条件集中讲清：哪些对偶验到什么量级、默认设置是什么、不同加速卡要满足什么条件，以及几类常见误读。</p>
+        
         <span class="page-stamp">32 / 33</span>
       </div>
       
@@ -2133,6 +2240,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
         <p class="page-kicker">三十二 · 相位谱内容寻址</p>
         <h1 tabindex="-1">相位谱内容寻址：另一条独立延伸线</h1>
         <p class="page-intro">整套实现之外，还有一条从主干内部独立出去的延伸线：把「每 token 读多少字节」当成本口径，用阻尼振荡基的频率维做内容地址谱。这里讲清它保留了什么、便宜在哪一层、以及三处必须说清的张力。</p>
+        
         <span class="page-stamp">33 / 33</span>
       </div>
       
@@ -2156,10 +2264,10 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
   </main>
 
   <div class="pager">
-    <a id="pagerPrev" href="#/home"></a>
-    <a class="crumb" id="pageCrumb" role="button" tabindex="0" data-action="toggle-menu"
+    <a class="btn btn--ghost btn-pager" id="pagerPrev" href="#/home"></a>
+    <a class="crumb btn btn--ghost btn-crumb" id="pageCrumb" role="button" tabindex="0" data-action="toggle-menu"
        aria-controls="pageMenu" aria-expanded="false" aria-label="页面导航"></a>
-    <a id="pagerNext" href="#/home"></a>
+    <a class="btn btn--ghost btn-pager" id="pagerNext" href="#/home"></a>
   </div>
 
   <footer class="foot">
@@ -2889,6 +2997,9 @@ function createViz(cfg){
   const ROT0=cfg.rot0||[-.32,.12];
   let R=build(cfg.kind),rotYv=ROT0[0],rotXv=ROT0[1],zoomV=1,paused=false,userMoved=false,t=0,kind=cfg.kind,fitDist=6,fitGoal=6,fitDirty=true,visible=true,spinTick=0,needDraw=true,drawCount=0;
   let inkFade=1,fadeStart=0,zoomGoal=1;
+  /* 所有连续动效以真实帧间隔驱动：60/120Hz 与掉帧下速度一致。
+     上一帧间隔供事件回调里的 protect 复用；上限 80ms 防止后台标签回来猛跳一下。 */
+  let lastTs=0,frameDt=16.67,fitAccum=0;
   function markInk(){
     if(document.documentElement.hasAttribute('data-reduced')){inkFade=1;needDraw=true;return}
     inkFade=0;fadeStart=performance.now();needDraw=true;
@@ -2936,7 +3047,7 @@ function createViz(cfg){
   function protect(instant){
     if(fitDirty||instant){fitGoal=computeFit();fitDirty=false}
     if(fitGoal>fitDist||instant)fitDist=fitGoal;
-    else fitDist=Math.max(fitGoal,fitDist*.994);
+    else fitDist=Math.max(fitGoal,fitDist*Math.exp(-frameDt/2770));
   }
   function camera(){
     protect();
@@ -2949,21 +3060,28 @@ function createViz(cfg){
   /* 单次绘制：由全局驱动统一调度，避免八个视窗各占一条 rAF 链；
      减弱动效下只在状态真正变化时画一次，静止时零重绘 */
   function render(ts){
+    frameDt = lastTs ? Math.min(80, Math.max(1, ts-lastTs)) : 16.67;
+    lastTs = ts;
     const reduced=document.documentElement.hasAttribute('data-reduced');
     if(reduced&&!needDraw)return;
+    /* 自转速率归一到 60Hz：0.00030 rad/帧 → rad/ms，按 dt 积分 */
     if(!paused&&!userMoved&&cfg.auto&&!reduced){
-      rotYv=(rotYv+.00030)%(Math.PI*2);
-      if((spinTick++&7)===0){markFit();protect()}
+      rotYv=(rotYv+.00030*frameDt/16.67)%(Math.PI*2);
+      fitAccum+=frameDt;
+      if(fitAccum>=110){fitAccum=0;markFit();protect()}
     }
-    /* 缩放走约 200ms 阻尼，滚轮/键盘/双指与全站柔和过渡同语言；
-       减弱动效下即时落位，静止时零重绘 */
+    /* 缩放阻尼用时间常数 70ms 的指数收敛（约 210ms 落定），
+       与全站柔和过渡同语言；减弱动效下即时落位，静止时零重绘 */
     if(zoomGoal!==zoomV){
-      zoomV = reduced ? zoomGoal : zoomV+(zoomGoal-zoomV)*.3;
+      const k = reduced ? 1 : 1-Math.exp(-frameDt/70);
+      zoomV += (zoomGoal-zoomV)*k;
       if(Math.abs(zoomGoal-zoomV)<1e-4)zoomV=zoomGoal;
       markFit();protect(true);needDraw=true;
     }
     camera();
-    if(inkFade<1){inkFade=Math.min(1,(ts-fadeStart)/180);needDraw=true}
+    /* 落墨用三次减速：起笔快、收锋缓，不做匀速线性淡入 */
+    if(inkFade<1){const t=Math.min(1,(ts-fadeStart)/180);
+      inkFade=1-Math.pow(1-t,3);needDraw=true}
     gl.viewport(0,0,c.width,c.height);gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(uFade,inkFade);gl.uniform3fv(uPaper,PAPER);
     gl.uniform1f(uPt,1.25);bind(buf);gl.drawArrays(gl.LINES,0,V.length/6);
@@ -3022,7 +3140,7 @@ function createViz(cfg){
     setKind(k){kind=k;R=build(k);zoomV=1;zoomGoal=1;userMoved=false;markFit();protect(true);markInk()},
     rebuild(){R=build(kind);zoomV=1;zoomGoal=1;userMoved=false;markFit();protect(true)},
     setPause,refresh:camera,applyTheme,render,stage,
-    get inkFade(){return inkFade},
+    get inkFade(){return inkFade},get frameDt(){return frameDt},
     get needDraw(){return needDraw},get rendered(){return drawCount},
     activate(){visible=true;needDraw=true;resize();camera()}};
   resize();
