@@ -1248,6 +1248,17 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
   .btn:not([aria-disabled="true"]):hover,.btn:not([aria-disabled="true"]):active,
   .pager .btn--ghost:hover,.btn--primary:hover .btn-arrow{transform:none}
 }
+/* 按钮化后追加的规则会覆盖早先的窄屏与粗指针口径，这里在层叠末尾收口：
+   触屏三处翻页按钮与图版入口同达 44px；≤480 时翻页条三按钮按 DOM 顺序
+   各占一行全宽，页面标题不再被 34% 上限挤成省略号，Tab 顺序与视觉顺序一致。 */
+@media (pointer:coarse){
+  .pager .btn,.btn-viz{min-height:44px}
+}
+@media (max-width:480px){
+  .pager .btn{width:100%;max-width:100%;flex:0 0 100%}
+  .pager .btn-crumb{margin-left:0;flex-shrink:1}
+}
+
 @media print{.hero-cta,.btn-viz{display:none!important}}
 
 @media print{
