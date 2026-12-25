@@ -1015,6 +1015,11 @@ html:not(.js) .page{page-break-after:always}
 .viz-wrap.wrap-immersive > .viz-cap{display:none}
 .viz-plate.immersive .viz-exit{display:block}
 body.immersive-lock{overflow:hidden}
+/* 全屏画布盖住页脚与翻页条：隐藏可见性而非仅 display，
+   让它们同时退出 Tab 顺序，不留看得见点不着的键盘焦点 */
+body.immersive-lock .pager,body.immersive-lock .foot,
+body.immersive-lock .to-top,body.immersive-lock .toast,
+body.immersive-lock .skip{visibility:hidden;transition:none}
 .viz-foot{display:flex;align-items:center;gap:var(--sp-4);flex-wrap:wrap;
   padding:var(--sp-3) 0 0}
 /* 原生 select 退为数据镜像，可见形态由统一展开控件承担 */
@@ -1758,6 +1763,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
       <p class="blk-p">CPU 纯 numpy 逐步循环下每 token 微秒常数大于 mamba（120.9 对 25.4），但每 token 微秒与状态随长度恒定（108.7@128 → 109.9@2048、15,968 B 五档恒定），attention 从 2.4@128 涨到 21.4@2048、8192 档 85.3。渐近性质不变，常数上涨来自小数组开销而非复杂度。</p>
       <h3 class="blk-h">许可与出处</h3>
       <p class="blk-p">项目按 MITNC-1.0（MIT + NO CLAUDE）许可发布，版权归 kino-koki，历史版本的 Apache-2.0 归属说明保留；许可全文见权威仓库内 LICENSE 文件，仓库侧栏对自定义许可显示 Other，以许可文件为准。属源码可用、非 OSI 开源。本站页面文件与项目许可同源。</p>
+      <p class="blk-p">排除条款须随所有副本与衍生作品一并流转；第三方组件与上游权重各自保留原许可，不因本项目的许可而改换归属。换句话说，源码可用不等于可以把别人的东西一并收编，这条边界与架构边界一样写在前头。</p>
       <p class="blk-p">这一站只做介绍。实现、预注册台账、闸门报告、复现步骤与全部说明文档都在唯一权威仓库 github.com/kino-koki/SimplCore，核对细节请直接到那里。</p>
       <p class="blk-note">项目许可全文见权威仓库内 LICENSE；页面不绑定具体提交号，以免上游更新后立刻过期。</p>
     </div>
@@ -2062,7 +2068,7 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
     </header>
     <div class="pg-body">
       <h3 class="blk-h">引用这个项目</h3>
-      <table class="tbl"><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td data-l="项">项目</td><td data-l="值">SimplCore · 纯谱卷积（SGC）序列架构研究实现</td></tr><tr><td data-l="项">版权</td><td data-l="值">© 2026 kino-koki</td></tr><tr><td data-l="项">许可</td><td data-l="值">MITNC-1.0（MIT + NO CLAUDE），源码可用、非 OSI 开源</td></tr><tr><td data-l="项">许可全文</td><td data-l="值">见权威仓库内 LICENSE 文件；历史 Apache-2.0 归属说明保留</td></tr><tr><td data-l="项">权威入口</td><td data-l="值">github.com/kino-koki/SimplCore</td></tr></tbody></table>      <p class="cap">表 23 · 引用与许可信息。项目许可按权威仓库内 LICENSE 文件判定；页面不绑定具体提交号。</p>
+      <table class="tbl"><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td data-l="项">项目</td><td data-l="值">SimplCore · 纯谱卷积（SGC）序列架构研究实现</td></tr><tr><td data-l="项">版权</td><td data-l="值">© 2026 kino-koki</td></tr><tr><td data-l="项">许可</td><td data-l="值">MITNC-1.0（MIT + NO CLAUDE），源码可用、非 OSI 开源</td></tr><tr><td data-l="项">许可全文</td><td data-l="值">见权威仓库内 LICENSE 文件；历史 Apache-2.0 归属说明保留</td></tr><tr><td data-l="项">权威入口</td><td data-l="值">github.com/kino-koki/SimplCore</td></tr><tr><td data-l="项">许可流转</td><td data-l="值">排除条款随副本与衍生作品流转；第三方组件与上游权重各自保留原许可</td></tr></tbody></table>      <p class="cap">表 23 · 引用与许可信息。项目许可按权威仓库内 LICENSE 文件判定；页面不绑定具体提交号，排除条款的流转义务不因二次介绍而省略。</p>
       <h3 class="blk-h">到哪里核对什么</h3>
       <div class="lines">        <div class="line-item"><h4>核对公式与实现</h4><p>核的阻尼振荡基参数化、核构造、二阶递推与纯度守卫，权威仓库里有公式与代码逐条对应的机制说明。</p></div>        <div class="line-item"><h4>核对读数与判据</h4><p>两条实证线、首张过全部闸门表、稳健性扫描、公平仲裁、生成质量判据与全部失败配置，各自有独立的报告与预注册台账。</p></div>        <div class="line-item"><h4>核对复现步骤</h4><p>安装与自检、语料打包、训练、等预算对照、生产门禁与设备后端的命令与验收清单，都在权威仓库的说明里。</p></div>        <div class="line-item"><h4>核对主张状态</h4><p>哪些结论能讲、哪些还不能讲，以权威仓库的主张状态与诚实边界为准；页面上的数字均带口径与失效条件。</p></div></div>
       <h3 class="blk-h">读这个站点的三条提醒</h3>
@@ -2439,6 +2445,20 @@ html::-webkit-scrollbar-thumb{background:var(--line-2);
     else if (!ev.shiftKey && document.activeElement === a[a.length - 1]) { ev.preventDefault(); a[0].focus(); }
   }
   document.addEventListener('keydown', trap);
+  /* 沉浸是全屏态：Tab 只在画布与收起入口之间闭环。
+     页面面板打开时让位给面板自己的循环；关闭后面板把焦点还给画布。 */
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Tab' || !body.classList.contains('immersive-lock')) return;
+    if (palette && palette.classList.contains('open')) return;
+    var im = document.querySelector('.viz-plate.immersive');
+    if (!im) return;
+    var cv = im.querySelector('canvas'), ex = im.querySelector('.viz-exit');
+    if (!cv || !ex) return;
+    var a = [cv, ex], i = a.indexOf(document.activeElement);
+    ev.preventDefault();
+    a[(i < 0 ? 0 : (i + (ev.shiftKey ? a.length - 1 : 1)) % a.length)]
+      .focus({ preventScroll: true });
+  });
   /* 页面面板是 33 项导航：Tab 循环之外，上下键逐项移动、Home/End 到首尾。
      焦点跟随滚动但不整页跳动，与形态纸片的方向键行为一致。 */
   document.addEventListener('keydown', function (ev) {
