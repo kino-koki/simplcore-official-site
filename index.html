@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://kino-koki.github.io/simplcore-official-site/">
 <meta property="og:title" content="SimplCore · 纯谱卷积序列架构">
 <meta property="og:description" content="不含注意力算子的序列架构：训练走 FFT，推理退化为 O(1) 二阶递推；33 个页面介绍主干、记忆、理论、实证、工程与边界。">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SimplCore · 纯谱卷积序列架构">
 <meta name="twitter:description" content="不含注意力算子的序列架构：训练走 FFT，推理退化为 O(1) 二阶递推；33 个页面介绍主干、记忆、理论、实证、工程与边界。">
 <meta property="og:image" content="https://kino-koki.github.io/simplcore-official-site/og.png">
@@ -1133,7 +1133,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">〇 · 总览</p>
         <h1 tabindex="-1">一整套不含注意力算子的序列架构实现</h1>
         <p class="page-intro">SimplCore 是一份围绕「纯谱卷积」组织起来的研究实现：主干用阻尼振荡基做序列混合，训练时把核一次铺开走频域卷积，推理时退化成每步只记前两步状态的二阶递推。围绕这份主干，还有三层记忆、理论台账、训练与部署、全模态扩展与权重迁移。这一页讲清它是什么、与另外两条主流路线的分界在哪、以及整套系统由哪些部分组成。</p>
-        <span class="page-stamp" id="pageStamp">01 / 33</span>
+        <span class="page-stamp">01 / 33</span>
       </div>
       <div class="hero-side">      <div class="viz-wrap">
         <div class="viz-plate" id="stage_homeViz" data-viz="homeViz" data-kinds="sgc,attn,ssm">
@@ -1174,7 +1174,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">一 · 主干</p>
         <h1 tabindex="-1">一份算子，两种执行计划</h1>
         <p class="page-intro">每层序列混合等于内容门控输入乘上 M 个阻尼振荡基张成的全局核，加上短程逐通道因果卷积与逐通道瞬时项，残差输出。同一份算子在训练与推理时走两条不同的执行计划，数值上是同一个东西。</p>
-        <span class="page-stamp" id="pageStamp">02 / 33</span>
+        <span class="page-stamp">02 / 33</span>
       </div>
       
     </header>
@@ -1215,7 +1215,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">二 · 长上下文</p>
         <h1 tabindex="-1">长上下文回到同一个名字下</h1>
         <p class="page-intro">三条分支归一为单一主干，混合器只保留 sgc 一个主名。哈希定容表长上下文机制不再单独占一个后缀名，而是作为开关原地融入同一份实现；开启时复用同一份长上下文实现，关闭时逐位回到原谱卷积统一档。</p>
-        <span class="page-stamp" id="pageStamp">03 / 33</span>
+        <span class="page-stamp">03 / 33</span>
       </div>
       
     </header>
@@ -1258,7 +1258,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">三 · 与 Transformer</p>
         <h1 tabindex="-1">分界判得出，优势有边界</h1>
         <p class="page-intro">与 Transformer 的分界不是风格差异，是一组可机械判别的算子特征。等预算对照把两条路线放在同参数量、同 token 预算、配对验证窗与多种子配对置信区间下比，读数好看，但结论有明确边界。</p>
-        <span class="page-stamp" id="pageStamp">04 / 33</span>
+        <span class="page-stamp">04 / 33</span>
       </div>
       
     </header>
@@ -1302,7 +1302,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">四 · 与 Mamba</p>
         <h1 tabindex="-1">时不变对时变，一条数学分界</h1>
         <p class="page-intro">SGC 与选择性状态空间模型都把常驻状态做成与长度无关，但两者的状态转移是不是随输入变化，是可以严格判别的数学差异，不能互相归约。</p>
-        <span class="page-stamp" id="pageStamp">05 / 33</span>
+        <span class="page-stamp">05 / 33</span>
       </div>
       
     </header>
@@ -1344,7 +1344,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">五 · 架构对照</p>
         <h1 tabindex="-1">把序列路线摆在一张表上</h1>
         <p class="page-intro">按「状态转移是否随输入变化」「是否存在跨位置归一化权重」「常驻状态是否随长度增长」三个判据，可以把常见的序列混合路线分到几个家族里。下面按家族给出对照，不把没测过的架构写成已验证结论。</p>
-        <span class="page-stamp" id="pageStamp">06 / 33</span>
+        <span class="page-stamp">06 / 33</span>
       </div>
       
     </header>
@@ -1385,7 +1385,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">六 · 实证与证据链</p>
         <h1 tabindex="-1">两台对照，旋钮各自成立</h1>
         <p class="page-intro">两条可复现实证线都跑在纯 numpy、无 torch 依赖的环境里，同预算、三个种子、配对 bootstrap 置信区间：一条做真实语料建模与长度外推，一条做合成 O(1) 状态联想召回。两台的任务相关旋钮取值不同，各自成立，不得互相冲抵或挑一张报。</p>
-        <span class="page-stamp" id="pageStamp">07 / 33</span>
+        <span class="page-stamp">07 / 33</span>
       </div>
       
     </header>
@@ -1412,7 +1412,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">七 · 内容寻址召回</p>
         <h1 tabindex="-1">按内容取址，另开一条通路</h1>
         <p class="page-intro">序列混合的三条通路都是时不变卷积，结构上没有成对打分。给出一个查询、取出历史里对应键的值，得另开一条通路：用哈希寻址定容表补上这一条，冲突靠多探针与逐槽校验门消解。</p>
-        <span class="page-stamp" id="pageStamp">08 / 33</span>
+        <span class="page-stamp">08 / 33</span>
       </div>
       
     </header>
@@ -1457,7 +1457,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">八 · 三层记忆</p>
         <h1 tabindex="-1">记忆分三层，写回前先过独立验证</h1>
         <p class="page-intro">主干之外有一套围绕「经验如何沉淀」组织的记忆系统：短期上下文、可回放的差异账本、候选改进各占一层，巩固循环把三者串成一条可审计的流程。</p>
-        <span class="page-stamp" id="pageStamp">09 / 33</span>
+        <span class="page-stamp">09 / 33</span>
       </div>
       
     </header>
@@ -1484,7 +1484,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">九 · 理论层</p>
         <h1 tabindex="-1">把边界写成定理，而不是留成口号</h1>
         <p class="page-intro">理论层把「固定状态能装多少」这类问题写成可解析的条件与结论，并配一份逐项登记的台账。这部分决定哪些说法能讲、哪些只能算猜想。</p>
-        <span class="page-stamp" id="pageStamp">10 / 33</span>
+        <span class="page-stamp">10 / 33</span>
       </div>
       
     </header>
@@ -1510,7 +1510,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">十 · 训练与数据</p>
         <h1 tabindex="-1">从文本到能训的目录</h1>
         <p class="page-intro">训练侧的口径很清楚：模型规模只由配置决定，代码里没有规模表；语料先打包成二进制加索引与词表，再交给训练入口。这一页把这些环节讲成流程，不贴命令与文件清单。</p>
-        <span class="page-stamp" id="pageStamp">11 / 33</span>
+        <span class="page-stamp">11 / 33</span>
       </div>
       
     </header>
@@ -1518,7 +1518,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
       <h3 class="blk-h">四步流程</h3>
       <div class="lines">        <div class="line-item"><h4>打包语料</h4><p>支持纯文本、逐行 JSON、JSON 对象或目录；纯文本按空行分段，没有空行就按行切。产出二进制、索引与字符词表，词表用私用区哨兵做结束符，避免与正文冲突。</p></div>        <div class="line-item"><h4>选配置</h4><p>配置是唯一真源，测试夹具、350m、1b、3b 各有自己的档位与显存定位；任何质量数字都不能用测试夹具得出。</p></div>        <div class="line-item"><h4>自检</h4><p>八项独立架构自检覆盖核心包导入、子包导入、全部配置校验、前向反向与梯度、严格因果、纯度三层、频域与递推双形式对偶、五步训练损失下降；还有跳过训练与流式两项的快检。</p></div>        <div class="line-item"><h4>训练与归档</h4><p>训练段里的键是命令行默认值；历史档位保留为只读别名，与旧配置一一对应、数值逐位相同。改规模只能改配置。</p></div></div>
       <h3 class="blk-h">规模档</h3>
-      <table class="tbl"><thead><tr><th>档位</th><th>总参数</th><th>非嵌入参数</th><th>定位</th></tr></thead><tbody><tr><td data-l="档位">测试夹具</td><td data-l="总参数">0.63M</td><td data-l="非嵌入参数">0.50M</td><td data-l="定位">只做集成验证</td></tr><tr><td data-l="档位">350m</td><td data-l="总参数">280.2M</td><td data-l="非嵌入参数">247.4M</td><td data-l="定位">单卡 24 GB，bf16，序列 4096</td></tr><tr><td data-l="档位">1b</td><td data-l="总参数">825.7M</td><td data-l="非嵌入参数">760.1M</td><td data-l="定位">单卡 80 GB 或多卡</td></tr><tr><td data-l="档位">3b</td><td data-l="总参数">2863.9M</td><td data-l="非嵌入参数">2781.9M</td><td data-l="定位">多卡，分块 BPTT</td></tr></tbody></table>      <p class="cap">表 9 · 当前主干的实算参数账。三份通用配方在本机 2 vCPU / 3 GB / 无 GPU 的环境里没有真的训过，它们是可执行的数据，不是已完成的实验。</p>
+      <table class="tbl"><thead><tr><th>档位</th><th>总参数</th><th>非嵌入参数</th><th>定位</th></tr></thead><tbody><tr><td data-l="档位">测试夹具</td><td data-l="总参数">0.63M</td><td data-l="非嵌入参数">0.50M</td><td data-l="定位">只做集成验证</td></tr><tr><td data-l="档位">350m</td><td data-l="总参数">280.2M</td><td data-l="非嵌入参数">247.4M</td><td data-l="定位">单卡 24 GB，bf16，序列 4096</td></tr><tr><td data-l="档位">1b</td><td data-l="总参数">825.7M</td><td data-l="非嵌入参数">760.1M</td><td data-l="定位">单卡 80 GB 或多卡</td></tr><tr><td data-l="档位">3b</td><td data-l="总参数">2863.9M</td><td data-l="非嵌入参数">2781.9M</td><td data-l="定位">多卡，分块 BPTT</td></tr></tbody></table>      <p class="cap">表 9 · 当前主干的实算参数账。归档时代另有一套旧规模表（342.6M / 1013.9M / 3491.7M），属不同主干口径，不与本表混用；三份通用配方在本机 2 vCPU / 3 GB / 无 GPU 的环境里没有真的训过，它们是可执行的数据，不是已完成的实验。</p>
       <h3 class="blk-h">全流程自检的 SKIP 语义</h3>
       <p class="blk-p">共 14 项：算子层 5 项（分块、流式、因果、状态恒定、检查点往返）不需要备料；教师侧 5 项需要训练产物，语料侧 4 项需要打包好的语料，这两样都不入库。缺料记 SKIP，不记 FAIL：SKIP 说明本机没备料，FAIL 才说明代码回归。只想验代码本体可以走快检，五项通过加两项跳过，约 6 秒。覆盖检查同时守住「合法覆盖生效」与「退役旋钮明确拒绝而非静默忽略」两条。</p>
       <p class="blk-note">推荐配方：线性初始化（条件数约 1.04、秩满）、解析归一化核（消除注入幅度随长度漂移）、32 个基。这是设置建议，不构成规模化实证。</p>
@@ -1532,7 +1532,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">十一 · 生产与部署</p>
         <h1 tabindex="-1">16 个算子的接口固定成契约</h1>
         <p class="page-intro">部署侧的目标是把「换设备」与「改模型定义」分开：后端只需实现一组固定的算子接口，上层实现不动。</p>
-        <span class="page-stamp" id="pageStamp">12 / 33</span>
+        <span class="page-stamp">12 / 33</span>
       </div>
       
     </header>
@@ -1558,7 +1558,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">十二 · 全模态与生态</p>
         <h1 tabindex="-1">主干之外还有 41 个实现单元</h1>
         <p class="page-intro">全模态分区把序列架构之外的模态处理独立成一层：波场表示、统一基础模型、扩散式生成、语音合成等各成体系，不把主干的纯度判据强行套到它们身上。</p>
-        <span class="page-stamp" id="pageStamp">13 / 33</span>
+        <span class="page-stamp">13 / 33</span>
       </div>
       
     </header>
@@ -1583,7 +1583,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">十三 · 迁移与对齐</p>
         <h1 tabindex="-1">五阶段权重迁移与对齐说明</h1>
         <p class="page-intro">权重迁移按五个阶段推进，另有一份对齐说明把接口、命名与主张状态的对应关系固定下来。这两部分处理的是「已有工作怎么接进来」，不是「主干怎么改」。</p>
-        <span class="page-stamp" id="pageStamp">14 / 33</span>
+        <span class="page-stamp">14 / 33</span>
       </div>
       
     </header>
@@ -1608,7 +1608,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">十四 · 3D 实验室</p>
         <h1 tabindex="-1">把连接形状转成可旋转的细线</h1>
         <p class="page-intro">七种序列拓扑在同一套细线语言里各自描出连接形状与状态账：只有谱核场按阻尼振荡基的极点参数化构造，模由 sigmoid 参数化并夹紧在 1 以下，相角夹在小数与 π 之间，核是模的幂乘上相角的正弦；其余六种是各自机制的形状示意，不是逐层网络建模。丝带与节点数量按基数量等间隔抽样。</p>
-        <span class="page-stamp" id="pageStamp">15 / 33</span>
+        <span class="page-stamp">15 / 33</span>
       </div>
       
     </header>
@@ -1648,7 +1648,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">十五 · 结论</p>
         <h1 tabindex="-1">六条判断，每条都带失效条件</h1>
         <p class="page-intro">不做总结复述，六条判断每条都是「判断 + 证据位置 + 失效条件」三件套，缺一不成结论。</p>
-        <span class="page-stamp" id="pageStamp">16 / 33</span>
+        <span class="page-stamp">16 / 33</span>
       </div>
       
     </header>
@@ -1668,7 +1668,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">十六 · 边界与许可</p>
         <h1 tabindex="-1">拦得住什么，还没做到什么</h1>
         <p class="page-intro">三条限制写在明面上，免得把机制对照的读数当成规模化结论。这一页也交代许可、版权与去哪里核对细节。</p>
-        <span class="page-stamp" id="pageStamp">17 / 33</span>
+        <span class="page-stamp">17 / 33</span>
       </div>
       
     </header>
@@ -1691,7 +1691,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">十七 · 分词消融</p>
         <h1 tabindex="-1">删掉分词会不会更强</h1>
         <p class="page-intro">把拟合字符词表与未登录词折叠这一层摘掉，让模型直接读 UTF-8 字节，是这轮单变量判定要回答的问题。两臂词表 256、参数初值逐位一致、同文本同切分同种子同优化器，唯一差别是 token 序列；评估统一按每字节比特数算，配对窗按验证集相对位置分位数取。</p>
-        <span class="page-stamp" id="pageStamp">18 / 33</span>
+        <span class="page-stamp">18 / 33</span>
       </div>
       
     </header>
@@ -1716,7 +1716,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">十八 · 学内容诊断</p>
         <h1 tabindex="-1">模型真的能学到语料内容吗</h1>
         <p class="page-intro">有人指出架构实测语言模型根本学不到任何内容。这个问题被复现、定位并修好了：用同语料、同参数账、同优化器把「学到内容」拆成可实测硬判据，而不是看生成文本像不像英文。</p>
-        <span class="page-stamp" id="pageStamp">19 / 33</span>
+        <span class="page-stamp">19 / 33</span>
       </div>
       
     </header>
@@ -1738,7 +1738,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">十九 · 全闸门表</p>
         <h1 tabindex="-1">首张过全部闸门的表是怎么翻盘的</h1>
         <p class="page-intro">在合格的小规模口径下，统一档优于同预算带位置编码的 Transformer；第一张过全部闸门的真实语料等预算表给出了完整口径、判据结果与翻盘的原因。</p>
-        <span class="page-stamp" id="pageStamp">20 / 33</span>
+        <span class="page-stamp">20 / 33</span>
       </div>
       
     </header>
@@ -1762,7 +1762,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">二十 · 差距清单</p>
         <h1 tabindex="-1">还差什么，逐层写清</h1>
         <p class="page-intro">把差距按层拆开，并标明每一层的性质：哪些靠算力与数据配比可补，哪些是定理级、不能靠调参绕过，哪些命题本身不可证。</p>
-        <span class="page-stamp" id="pageStamp">21 / 33</span>
+        <span class="page-stamp">21 / 33</span>
       </div>
       
     </header>
@@ -1785,7 +1785,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">二十一 · 身份与契约</p>
         <h1 tabindex="-1">为什么主干仍然叫 SGC</h1>
         <p class="page-intro">带哈希定容表的子类只是 SGC 的一个子类，不是另一套架构。代码、契约与取舍三层给出的理由各自独立，合起来构成名字收口的依据。</p>
-        <span class="page-stamp" id="pageStamp">22 / 33</span>
+        <span class="page-stamp">22 / 33</span>
       </div>
       
     </header>
@@ -1808,7 +1808,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">二十二 · 仓库分区</p>
         <h1 tabindex="-1">整套实现分成哪些区</h1>
         <p class="page-intro">按职责列出仓库的主要分区，只讲各区负责什么，不展开源码、文档与文件索引；想核对细节的读者去唯一权威仓库。</p>
-        <span class="page-stamp" id="pageStamp">23 / 33</span>
+        <span class="page-stamp">23 / 33</span>
       </div>
       
     </header>
@@ -1831,7 +1831,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">二十三 · 证据纪律</p>
         <h1 tabindex="-1">哪些数字能引用，哪些不能</h1>
         <p class="page-intro">这一页收拢证据纪律：合格对照与不可引用档的界线、预注册实验的地位，以及机制对照与端到端真训之间不可冲抵的口径。</p>
-        <span class="page-stamp" id="pageStamp">24 / 33</span>
+        <span class="page-stamp">24 / 33</span>
       </div>
       
     </header>
@@ -1855,7 +1855,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">二十四 · 生产部署与验收</p>
         <h1 tabindex="-1">76 项生产就绪门禁</h1>
         <p class="page-intro">生产化层是与架构层同算子的纯 numpy 部署实现，随发布包交付。它补齐的是工业可用的工程缺口，不代替端到端真训质量实证。</p>
-        <span class="page-stamp" id="pageStamp">25 / 33</span>
+        <span class="page-stamp">25 / 33</span>
       </div>
       
     </header>
@@ -1879,7 +1879,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">二十五 · tiny 三臂真训</p>
         <h1 tabindex="-1">tiny 规模的端到端梯度真训</h1>
         <p class="page-intro">三臂串联、同参数 32800 非嵌入权重（偏差 0%）、同语料同优化器，200 步 × 3 种子、144 配对窗；参数量 36,768。这一页按版本顺序登记读数，不挑版本报。</p>
-        <span class="page-stamp" id="pageStamp">26 / 33</span>
+        <span class="page-stamp">26 / 33</span>
       </div>
       
     </header>
@@ -1903,7 +1903,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">二十六 · 原生能力与预算</p>
         <h1 tabindex="-1">两条 SGC 原生独特能力与算力预算</h1>
         <p class="page-intro">算力侧可证、能力侧如实登记未验证：硬路由是结构性省算力，会话迁移是固定状态的直接结果；两份大预算协议写清「能喂多少」而不是「已训成什么」。</p>
-        <span class="page-stamp" id="pageStamp">27 / 33</span>
+        <span class="page-stamp">27 / 33</span>
       </div>
       
     </header>
@@ -1928,7 +1928,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">二十七 · 公平仲裁</p>
         <h1 tabindex="-1">真正公平口径下的判负</h1>
         <p class="page-intro">有人要求「同参数规模等、真正的公平，不是偏袒 sgc」。核对后如实登记了五条对本项目有利的不对称，不辩解；随后做了三臂完全对称的网格与独立种子复训，结论是拒绝反超宣称。</p>
-        <span class="page-stamp" id="pageStamp">28 / 33</span>
+        <span class="page-stamp">28 / 33</span>
       </div>
       
     </header>
@@ -1953,7 +1953,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">二十八 · 理念融入与后端</p>
         <h1 tabindex="-1">公开理念、索引核心与设备可移植性</h1>
         <p class="page-intro">三条外围线各自有明确边界：理念融入只取公开理念、不复制第三方代码；索引核心是零依赖编译的对偶实现；设备后端把同一份算子契约铺到三类实现。</p>
-        <span class="page-stamp" id="pageStamp">29 / 33</span>
+        <span class="page-stamp">29 / 33</span>
       </div>
       
     </header>
@@ -1977,7 +1977,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">二十九 · 出处与引用</p>
         <h1 tabindex="-1">从哪里核对，怎么引用</h1>
         <p class="page-intro">这一站按权威仓库的说明做通俗二次介绍，不展示源码、文档与文件索引。所有实现细节、预注册台账、闸门报告与复现步骤都在唯一权威仓库，项目许可与版权以仓库内文件为准。</p>
-        <span class="page-stamp" id="pageStamp">30 / 33</span>
+        <span class="page-stamp">30 / 33</span>
       </div>
       
     </header>
@@ -2001,7 +2001,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">三十 · 上手流程</p>
         <h1 tabindex="-1">从安装到第一次解码</h1>
         <p class="page-intro">这一页把权威仓库的安装、自检、语料、训练、流式解码与服务启动串成一条可读的流程，讲清每一步在做什么、哪里容易踩坑。具体命令、路径与配置名以唯一权威仓库为准，站内不落命令原文。</p>
-        <span class="page-stamp" id="pageStamp">31 / 33</span>
+        <span class="page-stamp">31 / 33</span>
       </div>
       
     </header>
@@ -2023,7 +2023,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">三十一 · 精度、初始化与设备</p>
         <h1 tabindex="-1">精度、初始化与设备前置条件</h1>
         <p class="page-intro">把数值精度、初始化设置与设备前置条件集中讲清：哪些对偶验到什么量级、默认设置是什么、不同加速卡要满足什么条件，以及几类常见误读。</p>
-        <span class="page-stamp" id="pageStamp">32 / 33</span>
+        <span class="page-stamp">32 / 33</span>
       </div>
       
     </header>
@@ -2048,7 +2048,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
         <p class="page-kicker">三十二 · 相位谱内容寻址</p>
         <h1 tabindex="-1">相位谱内容寻址：另一条独立延伸线</h1>
         <p class="page-intro">整套实现之外，还有一条从主干内部独立出去的延伸线：把「每 token 读多少字节」当成本口径，用阻尼振荡基的频率维做内容地址谱。这里讲清它保留了什么、便宜在哪一层、以及三处必须说清的张力。</p>
-        <span class="page-stamp" id="pageStamp">33 / 33</span>
+        <span class="page-stamp">33 / 33</span>
       </div>
       
     </header>
@@ -2177,7 +2177,7 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
       else { next.removeAttribute('href'); next.setAttribute('aria-disabled', 'true');
         next.setAttribute('tabindex', '-1'); next.textContent = '已是最后一页'; }
     }
-    var stamp = document.getElementById('pageStamp');
+    var stamp = document.querySelector('.page.is-active .page-stamp');
     if (stamp) stamp.textContent = m.num + ' / ' + String(ids.length).padStart(2, '0');
     var crumb = document.getElementById('pageCrumb');
     if (crumb) {
@@ -2729,7 +2729,7 @@ function createViz(cfg){
   }
   const ROT0=cfg.rot0||[-.32,.12];
   let R=build(cfg.kind),rotYv=ROT0[0],rotXv=ROT0[1],zoomV=1,paused=false,userMoved=false,t=0,kind=cfg.kind,fitDist=6,fitGoal=6,fitDirty=true,visible=true,spinTick=0,needDraw=true,drawCount=0;
-  let inkFade=1,fadeStart=0;
+  let inkFade=1,fadeStart=0,zoomGoal=1;
   function markInk(){
     if(document.documentElement.hasAttribute('data-reduced')){inkFade=1;needDraw=true;return}
     inkFade=0;fadeStart=performance.now();needDraw=true;
@@ -2740,7 +2740,9 @@ function createViz(cfg){
   /* 目标取景距离：按当前旋转对全部顶点做真实投影，迭代求到 NDC <= .84 */
   function computeFit(){
     const w=c.clientWidth||1,h=c.clientHeight||1,asp=w/h;
-    const tgt=cfg.fitTarget||.84;
+    /* 取景目标随缩放变化，否则双向迭代会把距离收敛回固定点，滚轮与双指缩放形同虚设；
+       上限 .94 留 6% 余量，任何缩放档都不会越过 NDC 边界 */
+    const tgt=Math.min(.94,(cfg.fitTarget||.84)*zoomV);
     const base=Math.max(R/Math.tan(.36)/Math.min(1,asp)*.27,3.2)/zoomV;
     const Rot=mul(rotY(rotYv),rotX(rotXv)),tt=1/Math.tan(.36);
     let D=base;
@@ -2751,20 +2753,26 @@ function createViz(cfg){
         const rx=Rot[0]*x+Rot[4]*y+Rot[8]*z,ry=Rot[1]*x+Rot[5]*y+Rot[9]*z,
               rz=Rot[2]*x+Rot[6]*y+Rot[10]*z,d=D-rz;
         if(d>.2)mx=Math.max(mx,Math.abs(rx*tt/asp/d),Math.abs(ry*tt/d));}
-      if(!mx)break;
+      /* 顶点全落在近裁剪之后时 mx 为 0，不能当作「已收敛」提前退出，
+         否则放大档会返回一个过近的距离而出框 */
+      if(!mx){D*=1.6;continue}
       if(Math.abs(mx-tgt)<.015)break;
       D*=Math.min(1.35,Math.max(.74,mx/(tgt-.02)));
       D=Math.max(1.6,D);
     }
     /* 收尾安全步：迭代若因钳制来回摆动，按最终投影再拉远一次 */
-    for(let it=0;it<3;it++){
-      let mx=0;
+    /* 最终安全校验：只有当全部顶点都落在近裁剪之前，投影占比才有单调意义。
+       距离过近时大部分顶点被裁掉，mx 看似很小其实会在拉远后突然冒出并出框 */
+    const total=V.length/6;
+    for(let it=0;it<32;it++){
+      let mx=0,cnt=0;
       for(let i=0;i<V.length;i+=6){const x=V[i],y=V[i+1],z=V[i+2];
         const rx=Rot[0]*x+Rot[4]*y+Rot[8]*z,ry=Rot[1]*x+Rot[5]*y+Rot[9]*z,
               rz=Rot[2]*x+Rot[6]*y+Rot[10]*z,d=D-rz;
-        if(d>.2)mx=Math.max(mx,Math.abs(rx*tt/asp/d),Math.abs(ry*tt/d));}
-      if(mx<=tgt-.03)break;
-      D*=Math.min(1.3,mx/(tgt-.05));
+        if(d>.2){cnt++;mx=Math.max(mx,Math.abs(rx*tt/asp/d),Math.abs(ry*tt/d))}}
+      if(cnt<total){D*=1.25;continue}
+      if(mx<=tgt)break;
+      D*=Math.min(2,Math.max(1.15,mx/(tgt-.05)));
     }
     return D;
   }
@@ -2792,6 +2800,13 @@ function createViz(cfg){
       rotYv=(rotYv+.00030)%(Math.PI*2);
       if((spinTick++&7)===0){markFit();protect()}
     }
+    /* 缩放走约 200ms 阻尼，滚轮/键盘/双指与全站柔和过渡同语言；
+       减弱动效下即时落位，静止时零重绘 */
+    if(zoomGoal!==zoomV){
+      zoomV = reduced ? zoomGoal : zoomV+(zoomGoal-zoomV)*.3;
+      if(Math.abs(zoomGoal-zoomV)<1e-4)zoomV=zoomGoal;
+      markFit();needDraw=true;
+    }
     camera();
     if(inkFade<1){inkFade=Math.min(1,(ts-fadeStart)/180);needDraw=true}
     gl.viewport(0,0,c.width,c.height);gl.clear(gl.COLOR_BUFFER_BIT);
@@ -2813,40 +2828,42 @@ function createViz(cfg){
     const dx=e.clientX-q.x,dy=e.clientY-q.y;q.x=e.clientX;q.y=e.clientY;
     if(pts.size===1&&(Math.abs(dx)+Math.abs(dy))>0){hold();rotYv+=dx*.005;rotXv=Math.max(-.85,Math.min(.85,rotXv+dy*.0035))}
     else if(pts.size===2){const a=[...pts.values()],dd=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
-      if(c._pinch>0&&dd>0){hold();zoomV=Math.max(.55,Math.min(2.6,zoomV*c._pinch/dd))}c._pinch=dd}
+      if(c._pinch>0&&dd>0){hold();zoomGoal=Math.max(.55,Math.min(2.6,zoomGoal*dd/c._pinch))}c._pinch=dd}
   });
   const up=e=>{pts.delete(e.pointerId);if(pts.size<2)c._pinch=0;
     if(!pts.size)c.classList.remove('is-dragging')};
   c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
-  c.addEventListener('wheel',e=>{e.preventDefault();hold();zoomV=Math.max(.55,Math.min(2.6,zoomV*(1+e.deltaY*.0011)))},{passive:false});
+  c.addEventListener('wheel',e=>{e.preventDefault();hold();
+    zoomGoal=Math.max(.55,Math.min(2.6,zoomGoal*(1-e.deltaY*.0011)))},{passive:false});
   if(cfg.imm!==false)c.addEventListener('dblclick',e=>{e.preventDefault();imm(cfg.key,!stage.classList.contains('immersive'))});
   c.addEventListener('keydown',e=>{const k=e.key;let u=1;
     if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','_','r','R'].includes(k))hold();
     if(k==='ArrowLeft')rotYv-=.12;else if(k==='ArrowRight')rotYv+=.12;
     else if(k==='ArrowUp')rotXv=Math.max(-.85,rotXv-.08);else if(k==='ArrowDown')rotXv=Math.min(.85,rotXv+.08);
-    else if(k==='+'||k==='=')zoomV=Math.min(2.6,zoomV/.85);else if(k==='-'||k==='_')zoomV=Math.max(.55,zoomV/1.18);
-    else if(k==='r'||k==='R'){rotYv=ROT0[0];rotXv=ROT0[1];zoomV=1;userMoved=false}
+    else if(k==='+'||k==='=')zoomGoal=Math.min(2.6,zoomGoal/.85);else if(k==='-'||k==='_')zoomGoal=Math.max(.55,zoomGoal/1.18);
+    else if(k==='r'||k==='R'){rotYv=ROT0[0];rotXv=ROT0[1];zoomV=1;zoomGoal=1;userMoved=false}
     else if(k===' '){setPause(!paused)}
-    else u=0;if(u){markFit();protect();e.preventDefault()}});
+    else u=0;if(u){markFit();protect(k==='r'||k==='R');e.preventDefault()}});
   function setPause(x){paused=x;const b=cfg.pause&&document.getElementById(cfg.pause);if(b)b.textContent=x?'继续':'暂停'}
   const ex=cfg.exit&&document.getElementById(cfg.exit);
   if(ex){ex.onclick=()=>imm(cfg.key,false);
     ex.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();imm(cfg.key,false)}})}
   if(cfg.pause&&document.getElementById(cfg.pause))document.getElementById(cfg.pause).onclick=()=>setPause(!paused);
   if(cfg.reset&&document.getElementById(cfg.reset))document.getElementById(cfg.reset).onclick=()=>
-    {rotYv=-.32;rotXv=.12;zoomV=1;userMoved=false;if(window.toast)window.toast('视角已重置')};
+    {rotYv=-.32;rotXv=.12;zoomV=1;zoomGoal=1;userMoved=false;markFit();protect(true);
+      if(window.toast)window.toast('视角已重置')};
   if(cfg.sel&&document.getElementById(cfg.sel))document.getElementById(cfg.sel).onchange=e=>{
     kind=e.target.value;R=build(kind);
     const lab=document.getElementById(cfg.label);if(lab)lab.textContent=e.target.selectedOptions[0].textContent;
-    zoomV=1;userMoved=false;protect(true);markInk()};
+    zoomV=1;zoomGoal=1;userMoved=false;protect(true);markInk()};
   addEventListener('resize',resize);
   const eng={key:cfg.key,resize,engine:1,get kind(){return kind},get paused(){return paused},
-    get R(){return R},get fitDist(){return fitDist},get V(){return V},get rot(){return [rotYv,rotXv]},
+    get R(){return R},get fitDist(){return fitDist},get fitGoal(){return fitGoal},get V(){return V},get rot(){return [rotYv,rotXv]},
     set rot(a){rotYv=a[0];rotXv=a[1];userMoved=true;markFit();protect()},get userMoved(){return userMoved},
     set userMoved(v){userMoved=v},get visible(){return visible},
     set visible(v){if(visible!==v){visible=v;needDraw=true}},
-    setKind(k){kind=k;R=build(k);zoomV=1;userMoved=false;markFit();protect(true);markInk()},
-    rebuild(){R=build(kind);zoomV=1;userMoved=false;markFit();protect(true)},
+    setKind(k){kind=k;R=build(k);zoomV=1;zoomGoal=1;userMoved=false;markFit();protect(true);markInk()},
+    rebuild(){R=build(kind);zoomV=1;zoomGoal=1;userMoved=false;markFit();protect(true)},
     setPause,refresh:camera,applyTheme,render,stage,
     get inkFade(){return inkFade},
     get needDraw(){return needDraw},get rendered(){return drawCount},
