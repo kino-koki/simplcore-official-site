@@ -994,6 +994,11 @@ li::marker { color: var(--faint); }
   background:var(--surface);box-shadow:var(--neu-up-sm)}
 .viz-plate.immersive{position:fixed;inset:0;z-index:60;width:100vw;height:100vh;
   border:0;box-shadow:none}
+/* 沉浸是全屏纯净画面：形态控件与操作提示在画布外，会被全屏画布拦截点击，
+   此时一并收起，只留右上角退出入口，不留看得见点不着的无效交互。
+   由沉浸链路显式加类，不依赖 :has()，退出/换页统一清理 */
+.viz-wrap.wrap-immersive > .viz-foot,
+.viz-wrap.wrap-immersive > .viz-cap{display:none}
 .viz-plate.immersive .viz-exit{display:block}
 body.immersive-lock{overflow:hidden}
 .viz-foot{display:flex;align-items:center;gap:var(--sp-4);flex-wrap:wrap;
@@ -2336,7 +2341,10 @@ select.viz-sel{position:absolute;left:0;top:0;width:1px;height:1px;
     var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName) || ev.target.isContentEditable;
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
       ev.preventDefault(); setPalette(!(palette && palette.classList.contains('open')));
-    } else if (ev.key === '/' && !typing) { ev.preventDefault(); setPalette(true); }
+    } else if (ev.key === '/' && !typing) {
+      ev.preventDefault();
+      if (!(palette && palette.classList.contains('open'))) setPalette(true);
+    }
     else if (ev.key === "Escape") {
       var wasOpen = palette && palette.classList.contains('open');
       var hadDs = !!document.querySelector('.ds[data-ds="viz"].is-open');
@@ -2933,6 +2941,8 @@ function imm(key,x){
   if(x&&key&&ENGINES[key]){
     lastImmKey=key;
     ENGINES[key].stage.classList.add('immersive');
+    const wrap=ENGINES[key].stage.closest('.viz-wrap');
+    if(wrap)wrap.classList.add('wrap-immersive');
     document.body.classList.add('immersive-lock');
     /* 全屏画布层级高于浮层：进入时收起所有展开纸片与页面面板 */
     document.dispatchEvent(new CustomEvent('sc:immersive'));
@@ -2946,6 +2956,7 @@ function imm(key,x){
 }
 function exitAll(){
   Object.values(ENGINES).forEach(e=>e.stage.classList.remove('immersive'));
+  document.querySelectorAll('.viz-wrap.wrap-immersive').forEach(w=>w.classList.remove('wrap-immersive'));
   document.body.classList.remove('immersive-lock');
   setTimeout(()=>Object.values(ENGINES).forEach(e=>e.resize()),50);
 }
