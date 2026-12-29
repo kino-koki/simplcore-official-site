@@ -1405,7 +1405,7 @@ html:not(.js) .topbar-menu{display:none}
 <h3 class="blk-h" data-t="p01.028">三条路线，三种状态账</h3>
 <div class="cards"> <div class="card"><h3 data-t="p01.029">Transformer：成对打分</h3><p data-t="p01.030">每个位置对历史位置生成归一化权重，权重矩阵随序列长度平方增长；解码时要把历史键与值保留成缓存，缓存随长度线性增长。位置信息靠专门编码注入。</p></div> <div class="card"><h3 data-t="p01.031">Mamba：输入生成状态转移</h3><p data-t="p01.032">状态维度固定，与长度无关，但转移矩阵由当前输入生成，逐位置变化。属于输入依赖的时变系统，靠并行扫描把递推训练做成可并行。</p></div> <div class="card"><h3 data-t="p01.033">SGC：常数极点的阻尼振荡核</h3><p data-t="p01.034">极点的模与相角都是常数，核时不变；训练走频域卷积，推理走二阶递推，常驻状态与长度无关。内容选择性放在输入门控与定容表，不进入状态转移。</p></div></div>
 <h3 class="blk-h" data-t="p01.035">仓库里有什么</h3>
-<div class="lines"> <div class="line-item"><h4 data-t="p01.036">主干与长上下文</h4><p data-t="p01.037">唯一主名 sgc 承载谱卷积主干；哈希定容表作为开关原地融入同一份实现，开启时多出五项原生机制，关闭时逐位回到原主干。旧后缀名降级为兼容别名，只为历史配置与证据链保留。</p></div> <div class="line-item"><h4 data-t="p01.038">纯度守卫</h4><p data-t="p01.039">把「不引入注意力」变成可自动执行的一组检查：无三投影、无成对打分矩阵、无跨槽归一化权重、无位置表、无随长度增长的缓存。退役的归一化路由类旋钮从主注册表移出，开启会报错，不静默忽略。</p></div> <div class="line-item"><h4 data-t="p01.040">等预算对照</h4><p data-t="p01.041">同参数量、同 token 预算、配对验证窗、多种子配对 bootstrap 置信区间，两条纯 numpy 实证线各自登记结果，失败配置也不删。</p></div> <div class="line-item"><h4 data-t="p01.042">记忆与自进化</h4><p data-t="p01.043">短期上下文、可回放的差异账本、候选改进各占一层；巩固循环从账本抽候选、生成提议、经独立验证判定后再决定写不写回。</p></div> <div class="line-item"><h4 data-t="p01.044">理论层</h4><p data-t="p01.045">46 条有解析证明的定理与 65 项台账条目，把固定状态负载的上界、百万 token 单层精确检索的信噪比边界写成定理级结论。</p></div> <div class="line-item"><h4 data-t="p01.046">工程与外围</h4><p data-t="p01.047">训练侧有配方、语料打包与规模档；部署侧把 16 个算子的接口固定成契约，换设备不动模型定义；全模态分区有 41 个实现单元，权重迁移按五阶段推进。</p></div></div>
+<div class="lines"> <div class="line-item"><h4 data-t="p01.036">主干与长上下文</h4><p data-t="p01.037">唯一主名 sgc 承载谱卷积主干；哈希定容表作为开关原地融入同一份实现，开启时多出五项原生机制，关闭时逐位回到原主干。旧后缀名降级为兼容别名，只为历史配置与证据链保留。</p></div> <div class="line-item"><h4 data-t="p01.038">纯度守卫</h4><p data-t="p01.039">把「不引入注意力」变成可自动执行的一组检查：无三投影、无成对打分矩阵、无跨槽归一化权重、无位置表、无随长度增长的缓存。退役的归一化路由类旋钮从主注册表移出，开启会报错，不静默忽略。</p></div> <div class="line-item"><h4 data-t="p01.040">等预算对照</h4><p data-t="p01.041">同参数量、同 token 预算、配对验证窗、多种子配对 bootstrap 置信区间，两条纯 numpy 实证线分开登记结果，失败配置也不删。</p></div> <div class="line-item"><h4 data-t="p01.042">记忆与自进化</h4><p data-t="p01.043">短期上下文、可回放的差异账本、候选改进各占一层；巩固循环从账本抽候选、生成提议、经独立验证判定后再决定写不写回。</p></div> <div class="line-item"><h4 data-t="p01.044">理论层</h4><p data-t="p01.045">46 条有解析证明的定理与 65 项台账条目，把固定状态负载的上界、百万 token 单层精确检索的信噪比边界写成定理级结论。</p></div> <div class="line-item"><h4 data-t="p01.046">工程与外围</h4><p data-t="p01.047">训练侧有配方、语料打包与规模档；部署侧把 16 个算子的接口固定成契约，换设备不动模型定义；全模态分区有 41 个实现单元，权重迁移按五阶段推进。</p></div></div>
 <h3 class="blk-h" data-t="p01.048">边界与失效条件</h3>
 <p class="blk-p" data-t="p01.049">质量读数只成立于冻结混合器加闭式读出头的机制对照，不是端到端梯度真训；350m / 1b / 3b 三档没有真训，多语言与通用能力评测空白。本机无 torch 与 GPU，torch 侧改动只经语法编译、纯度标识符与注册表一致性静态核对。实现、台账与复现步骤见<a data-t="p01.050" href="https://github.com/kino-koki/SimplCore" rel="noopener noreferrer" target="_blank">唯一权威仓库</a>。</p>
 </div>
@@ -1602,7 +1602,7 @@ html:not(.js) .topbar-menu{display:none}
 <span aria-hidden="true" class="viz-state"></span>
 <a class="btn btn--ghost btn-viz" data-t="p06.053" href="#/lab">进入 3D 实验室</a>
 </div>
-<p class="viz-cap" data-t="p06.054">图 6 · 七种序列拓扑在同一画布切换，画的是各自的连接形状与状态账，是机制示意，不是逐层参数建模。拖动后视角保持，双击沉浸，ESC 退出。</p>
+<p class="viz-cap" data-t="p06.054">图 6 · 七种序列拓扑在同一画布切换，画的是各条拓扑的连接形状与状态账，是机制示意，不是逐层参数建模。拖动后视角保持，双击沉浸，ESC 退出。</p>
 </div>
 </div>
 </article>
@@ -1755,7 +1755,7 @@ html:not(.js) .topbar-menu{display:none}
 <p class="blk-p" data-t="p12.014">清单校验用 SHA-256 条目盯住文件完整性，冷检查记录环境状态；这些不是产品功能，但决定一份研究实现能不能被别人接手与复现。</p>
 <p class="blk-note" data-t="p12.015">本环境无 torch 与 GPU，导入自检、全量单元测试与全流程自检未运行。。</p>
 <h3 class="blk-h" data-t="p12.016">一份契约，三类后端</h3>
-<div class="lines"> <div class="line-item"><h4 data-t="p12.017">CPU 参考实现</h4><p data-t="p12.018">零依赖的参考后端，用来自检算子语义与逐位对偶；部署期由探测逻辑按可用设备选择后端。</p></div> <div class="line-item"><h4 data-t="p12.019">CUDA 与 HIP 实现</h4><p data-t="p12.020">同一份 16 算子契约由两类加速后端共享，设备侧源码按各自编译器构建；归约按运行时的 warp 宽度自适应，32 宽与 64 宽都正确。</p></div> <div class="line-item"><h4 data-t="p12.021">C99 索引核心</h4><p data-t="p12.022">位码、开放寻址定容表与单槽读出有零依赖编译核心，与训练侧路径逐位对偶；索引算子实测 2.6–14.4× 加速，状态仍与长度无关。</p></div> <div class="line-item"><h4 data-t="p12.023">会话状态迁移</h4><p data-t="p12.024">常驻状态可导出成 8,178 B 的固定大小块且与对话轮数无关，带自校验、不用序列化 pickle、类型白名单；导出→导入→继续解码逐位一致，篡改或截断一律拒绝。</p></div></div>
+<div class="lines"> <div class="line-item"><h4 data-t="p12.017">CPU 参考实现</h4><p data-t="p12.018">零依赖的参考后端，用来自检算子语义与逐位对偶；部署期由探测逻辑按可用设备选择后端。</p></div> <div class="line-item"><h4 data-t="p12.019">CUDA 与 HIP 实现</h4><p data-t="p12.020">同一份 16 算子契约由两类加速后端共享，设备侧源码按对应编译器构建；归约按运行时的 warp 宽度自适应，32 宽与 64 宽都正确。</p></div> <div class="line-item"><h4 data-t="p12.021">C99 索引核心</h4><p data-t="p12.022">位码、开放寻址定容表与单槽读出有零依赖编译核心，与训练侧路径逐位对偶；索引算子实测 2.6–14.4× 加速，状态仍与长度无关。</p></div> <div class="line-item"><h4 data-t="p12.023">会话状态迁移</h4><p data-t="p12.024">常驻状态可导出成 8,178 B 的固定大小块且与对话轮数无关，带自校验、不用序列化 pickle、类型白名单；导出→导入→继续解码逐位一致，篡改或截断一律拒绝。</p></div></div>
 <p class="blk-note" data-t="p12.025">会话状态迁移是固定状态带来的独有性质：注意力侧的缓存随长度增长，搬不动同等大小的跨实例状态。</p>
 <h3 class="blk-h" data-t="p12.026">服务链路覆盖什么</h3>
 <p class="blk-p" data-t="p12.027">部署层还把版本化检查点、双档量化、常驻状态流式引擎、多轮会话状态仓库、连续批处理、限流超时与优雅排空、结构化日志、指标、输入输出安全与 HTTP/SSE 接口接成一条可跑的服务链路。配置由单一真源加环境变量覆盖；缺权重时拒绝以随机权重启动，量化误差超档位阈值自动回退并如实标注，不宣称量化算子加速。</p>
@@ -1775,7 +1775,7 @@ html:not(.js) .topbar-menu{display:none}
 <div class="lines"> <div class="line-item"><h4 data-t="p13.006">波场与表示</h4><p data-t="p13.007">用波场类表示承载连续信号，与主干的阻尼振荡基在数学气质上同源，但用途不同。</p></div> <div class="line-item"><h4 data-t="p13.008">统一基础模型</h4><p data-t="p13.009">把多模态输入映射到共享表示，再交给下游任务头；接口与训练侧的规模配置分开管理。</p></div> <div class="line-item"><h4 data-t="p13.010">扩散式生成与语音</h4><p data-t="p13.011">扩散式生成与语音合成各有自己的采样与推理流程，属于生成侧而非序列混合侧。</p></div> <div class="line-item"><h4 data-t="p13.012">外围协作</h4><p data-t="p13.013">另有身份、集群、流水线、安全、实验台与运维等分区，负责运行与协作，不参与主干的算子定义。</p></div></div>
 <h3 class="blk-h" data-t="p13.014">为什么要分开</h3>
 <p class="blk-p" data-t="p13.015">主干的纯度判据只约束序列混合算子：无三投影、无成对打分矩阵、无跨槽归一化权重、无位置表、无随长度增长的缓存。多模态生成侧有自己的归一化与采样需求，若混在一起讲，既解释不清主干的分界，也会把不同模块的结论错配。</p>
-<p class="blk-p" data-t="p13.016">这些方向共用同一条约束：输入先落到共享表示，序列混合才交给主干的时不变递推；生成侧的采样、归一化与任务头各自独立演化，不把它们的结论算进主干的纯度账。波场类表示与阻尼振荡基在数学气质上同源，但前者服务于连续信号表达，后者服务于序列混合，两者不能互相代替。</p>
+<p class="blk-p" data-t="p13.016">这些方向共用同一条约束：输入先落到共享表示，序列混合才交给主干的时不变递推；生成侧的采样、归一化与任务头分头演化，不把它们的结论算进主干的纯度账。波场类表示与阻尼振荡基在数学气质上同源，但前者服务于连续信号表达，后者服务于序列混合，两者不能互相代替。</p>
 <p class="blk-note" data-t="p13.017">分区计数只说明规模，不说明能力：全模态方向没有端到端真训质量实证，也不参与站内的等预算读数。</p>
 <p class="blk-p" data-t="p13.018">主干、记忆、理论、训练、部署、全模态、迁移分作七块；对照读数只在标注口径的页里出现。</p>
 <p class="blk-note" data-t="p13.019">41 个实现单元是全模态分区的计数；全仓 803 个实现单元、233,016 行、456 份说明文档，规模口径按云端检出登记。</p>
@@ -1810,7 +1810,7 @@ html:not(.js) .topbar-menu{display:none}
 <div class="hero-copy">
 <p class="page-kicker" data-t="p15.001">十四 · 3D 实验室</p>
 <h1 data-t="p15.002" tabindex="-1">把连接形状转成可旋转的细线</h1>
-<p class="page-intro" data-t="p15.003">七种序列拓扑在同一套细线语言里各自描出连接形状与状态账：只有谱核场按阻尼振荡基的极点参数化构造，模由 sigmoid 参数化并夹紧在 1 以下，相角夹在小数与 π 之间，核是模的幂乘上相角的正弦；其余六种是各自机制的形状示意，不是逐层网络建模。丝带与节点数量按基数量等间隔抽样。</p>
+<p class="page-intro" data-t="p15.003">七种序列拓扑在同一套细线语言里分别描出连接形状与状态账：只有谱核场按阻尼振荡基的极点参数化构造，模由 sigmoid 参数化并夹紧在 1 以下，相角夹在小数与 π 之间，核是模的幂乘上相角的正弦；其余六种是各自机制的形状示意，不是逐层网络建模。丝带与节点数量按基数量等间隔抽样。</p>
 <span class="page-stamp" data-t="p15.004">15 / 33</span>
 </div>
 </header>
@@ -1837,7 +1837,7 @@ html:not(.js) .topbar-menu{display:none}
 <span class="viz-hint"><span class="viz-basic" data-t="p15.044">拖拽旋转 · 滚轮／双指缩放 · 方向键旋转 · +／− 缩放 · 空格暂停 · 双击沉浸 · R 重置 · ESC 退出</span></span>
 <span aria-hidden="true" class="viz-state"></span>
 </div>
-<p class="viz-cap" data-t="p15.045">图 8 · 七种拓扑在同一画布切换。只有谱核场按阻尼振荡基的极点参数化构造，其余六种是各自的连接形状示意。</p>
+<p class="viz-cap" data-t="p15.045">图 8 · 七种拓扑在同一画布切换。只有谱核场按阻尼振荡基的极点参数化构造，其余六种是各条的连接形状示意。</p>
 </div>
 </div>
 </article>
@@ -1855,7 +1855,7 @@ html:not(.js) .topbar-menu{display:none}
 <p class="blk-note" data-t="p16.017">这些判断都附了口径与失效条件；实现、预注册台账、闸门报告与复现步骤都在唯一权威仓库。</p>
 <h3 class="blk-h" data-t="p16.018">判断对应的证据位置</h3>
 <table class="tbl"><thead><tr><th data-t="p16.019">判断</th><th data-t="p16.020">到哪里核对</th><th data-t="p16.021">核对什么</th></tr></thead><tbody><tr><td data-l="判断" data-t="p16.022">V-01</td><td data-l="到哪里核对" data-t="p16.023">主干实现与纯度守卫</td><td data-l="核对什么" data-t="p16.024">五项可机械判别的算子特征是否都在</td></tr><tr><td data-l="判断" data-t="p16.025">V-02</td><td data-l="到哪里核对" data-t="p16.026">主干极点参数化与状态链说明</td><td data-l="核对什么" data-t="p16.027">模与相角是否为常数、转移是否由输入生成</td></tr><tr><td data-l="判断" data-t="p16.028">V-03</td><td data-l="到哪里核对" data-t="p16.029">状态账、渐近读数与检索边界说明</td><td data-l="核对什么" data-t="p16.030">状态字节、每 token 微秒随长度的恒定性</td></tr><tr><td data-l="判断" data-t="p16.031">V-04</td><td data-l="到哪里核对" data-t="p16.032">真实语料预注册与全闸门表</td><td data-l="核对什么" data-t="p16.033">配对区间、逐窗胜负、五闸门与参数偏差</td></tr><tr><td data-l="判断" data-t="p16.034">V-05</td><td data-l="到哪里核对" data-t="p16.035">联想召回协议与预注册证伪</td><td data-l="核对什么" data-t="p16.036">三闸门、逐 seed 读数与淘汰规则对照</td></tr><tr><td data-l="判断" data-t="p16.037">V-06</td><td data-l="到哪里核对" data-t="p16.038">唯一主名收口说明与命名规范</td><td data-l="核对什么" data-t="p16.039">别名状态、缺省行为与公共接口是否逐位不变</td></tr></tbody></table> <p class="cap" data-t="p16.040">表 12 · 六条判断与证据位置的对应关系。站内的页名即索引，具体台账、报告与复现步骤在唯一权威仓库。</p>
-<p class="blk-p" data-t="p16.041">这六条不是按「好消息」挑出来的：V-03、V-04、V-05 各自带着反例、口径限定或尚未追平的通路，V-06 只是一条命名纪律。失效条件与判断并排登记；任何一条被推翻时，可直接定位到对应证据位置。</p>
+<p class="blk-p" data-t="p16.041">这六条不是按「好消息」挑出来的：V-03、V-04、V-05 分别带着反例、口径限定或尚未追平的通路，V-06 只是一条命名纪律。失效条件与判断并排登记；任何一条被推翻时，可直接定位到对应证据位置。</p>
 </div>
 </article>
 <article class="page" data-num="17" data-page="limits" data-title="拦得住什么，还没做到什么" id="pg-limits">
@@ -2099,7 +2099,7 @@ html:not(.js) .topbar-menu{display:none}
 <h3 class="blk-h" data-t="p28.005">五条不对称，逐条登记</h3>
 <div class="lines"> <div class="line-item"><h4 data-t="p28.006">B1 搜索预算不对等</h4><p data-t="p28.007">只给本项目 6~8 档调优机会，对手臂固定并复用旧存档，带来赢家诅咒与多重比较偏袒。</p></div> <div class="line-item"><h4 data-t="p28.008">B2 活跃参数不对等</h4><p data-t="p28.009">极点的模与相角是本项目专属 32 个可训练标量，名义非嵌入参数三臂逐位相同但对手臂不使用。</p></div> <div class="line-item"><h4 data-t="p28.010">B3 算力预算不对等</h4><p data-t="p28.011">同 200 步下本项目每步约 71 秒、mamba 22 秒、transformer 8 秒，等于给本项目数倍壁钟时间。</p></div> <div class="line-item"><h4 data-t="p28.012">B4 数据依赖挑赢家</h4><p data-t="p28.013">先看数据选出赢家再判定。</p></div> <div class="line-item"><h4 data-t="p28.014">B5 命名泄漏</h4><p data-t="p28.015">某个本项目旋钮曾被对手臂读取，已限定到对应臂。</p></div></div>
 <h3 class="blk-h" data-t="p28.016">对称化契约</h3>
-<p class="blk-p" data-t="p28.017">三臂各得完全对称的 8 档零参数旋钮网格（幅度 4 档 × 状态／残差开关 2 档），都是架构常数、不改各自架构类别；各自最优按同一规则选出（自身留出每字符比特数最小、不参照对手）；最终在独立种子 3/4/5 上全部真训、不复用任何存档读数。同算力步数由产物前探测固定：谱卷积 200、mamba 634、transformer 1757（同壁钟），同步数与同算力两张表并列给出。</p>
+<p class="blk-p" data-t="p28.017">三臂各得完全对称的 8 档零参数旋钮网格（幅度 4 档 × 状态／残差开关 2 档），都是架构常数、不改所属架构类别；最优档按同一规则选出（自身留出每字符比特数最小、不参照对手）；最终在独立种子 3/4/5 上全部真训、不复用任何存档读数。同算力步数由产物前探测固定：谱卷积 200、mamba 634、transformer 1757（同壁钟），同步数与同算力两张表并列给出。</p>
 <table class="tbl"><thead><tr><th data-t="p28.018">预算口径</th><th data-t="p28.019">谱卷积</th><th data-t="p28.020">mamba</th><th data-t="p28.021">transformer</th><th data-t="p28.022">本项目减 mamba</th><th data-t="p28.023">本项目减 transformer</th></tr></thead><tbody><tr><td data-l="预算口径" data-t="p28.024">同步数 200 / 200 / 200</td><td data-l="谱卷积" data-t="p28.025">3.5926</td><td data-l="mamba" data-t="p28.026">3.5333</td><td data-l="transformer" data-t="p28.027">3.9381</td><td data-l="本项目减 mamba" data-t="p28.028">+0.0593（15/144）</td><td data-l="本项目减 transformer" data-t="p28.029">−0.3454（144/144）</td></tr><tr><td data-l="预算口径" data-t="p28.030">同算力 200 / 634 / 1757</td><td data-l="谱卷积" data-t="p28.031">3.5926</td><td data-l="mamba" data-t="p28.032">3.0387</td><td data-l="transformer" data-t="p28.033">3.0069</td><td data-l="本项目减 mamba" data-t="p28.034">+0.5539（0/144）</td><td data-l="本项目减 transformer" data-t="p28.035">+0.5857（0/144）</td></tr></tbody></table> <p class="cap" data-t="p28.036">表 22 · 三臂各自最优档：本项目 3.6049、mamba 3.5185、transformer 3.9043。判定拒绝（两条失败、三条通过）。</p>
 <p class="blk-p" data-t="p28.037">按同算力补齐后的结论是判负：此前各轴「本项目赢」的读数主要来自算力不对等——同 200 步等于给本项目约 3.2 倍（对 mamba）／8.8 倍（对 transformer）的壁钟。按同算力把对手臂步数补齐后，两条对照路线都反超，本项目在 tiny 口径下落后。不引用同步数表冲抵同算力表。</p>
 <h3 class="blk-h" data-t="p28.038">生成质量硬判据仍然成立</h3>
@@ -2113,7 +2113,7 @@ html:not(.js) .topbar-menu{display:none}
 <div class="hero-copy">
 <p class="page-kicker" data-t="p29.001">二十八 · 理念融入与后端</p>
 <h1 data-t="p29.002" tabindex="-1">公开理念、索引核心与设备可移植性</h1>
-<p class="page-intro" data-t="p29.003">三条外围线各自有边界：理念融入只取公开理念、不复制第三方代码；索引核心是零依赖编译的对偶实现；设备后端把同一份算子契约铺到三类实现。</p>
+<p class="page-intro" data-t="p29.003">三条外围线各有边界：理念融入只取公开理念、不复制第三方代码；索引核心是零依赖编译的对偶实现；设备后端把同一份算子契约铺到三类实现。</p>
 <span class="page-stamp" data-t="p29.004">29 / 33</span>
 </div>
 </header>
@@ -2122,7 +2122,7 @@ html:not(.js) .topbar-menu{display:none}
 <p class="blk-p" data-t="p29.006">只取公开理念：时间分解、终点约束、训练期 predictor 与部署期剥离，以及切空间对齐、语料中心化、失败审计四条；用时不变递推与 O(1) 常驻状态重新表述成可选性质，不做代码合入。四台合成可判定对照（三个种子，含预注册消融矩阵）验证严格线性误差小于 1e−16、反义翻转余弦约 −0.995、终点约束与部署逐位一致、O(1) 状态消歧且迁移后不变；台 D 登记关中心化、关分解、关历史三条负例（关中心化余弦 +0.587~+0.845 塌陷，开中心化 −0.993~−0.996 翻转）。</p>
 <p class="blk-p" data-t="p29.007">四条理念抽成 P1–P4 可证命题：时不变对偶、严格线性、固定维状态、部署解耦零渐近成本；结论落在架构性质上，不是质量结论，未被证明项逐条登记。没复制第三方代码、权重与数据，没动主名、注册表三表、配置默认值与缺省服务路径，不引入图像、机器人或主流训练框架依赖，也不用 attention 当 predictor。来源项目自报的成功率与延迟仅作背景，与本仓各台不得冲抵。</p>
 <h3 class="blk-h" data-t="p29.008">C99 索引核心与真实语料预注册</h3>
-<div class="cards"> <div class="card"><h3 data-t="p29.009">零依赖编译核心</h3><p data-t="p29.010">位码、开放寻址定容表、单槽读出做成零依赖核心，与训练路径逐位对偶，索引算子 2.6–14.4 倍加速，状态仍与长度无关。</p></div> <div class="card"><h3 data-t="p29.011">真实语料预注册</h3><p data-t="p29.012">真实语料等预算预注册含复现命令、判据与已跑读数。三分支归一与机制搜索的失败候选逐条登记，两张对照台的完整矩阵各自留存。</p></div></div>
+<div class="cards"> <div class="card"><h3 data-t="p29.009">零依赖编译核心</h3><p data-t="p29.010">位码、开放寻址定容表、单槽读出做成零依赖核心，与训练路径逐位对偶，索引算子 2.6–14.4 倍加速，状态仍与长度无关。</p></div> <div class="card"><h3 data-t="p29.011">真实语料预注册</h3><p data-t="p29.012">真实语料等预算预注册含复现命令、判据与已跑读数。三分支归一与机制搜索的失败候选逐条登记，两张对照台的完整矩阵分别留存。</p></div></div>
 <h3 class="blk-h" data-t="p29.013">设备后端可移植性</h3>
 <p class="blk-p" data-t="p29.014">架构层不再绑定具体加速卡。同一份 16 算子契约由 CPU 参考、CUDA、HIP（海光 DTK，含 BW1000 DCU）三类实现共享；设备源码由对应编译器编译，归约按运行时 warp 宽度自适应（32 宽 warp 与 64 宽 wavefront 均正确）。后端在部署期探测，构建入口按 CPU / CUDA / HIP 选择；单卡专项脚本已删除。</p>
 <p class="blk-p" data-t="p29.015">完整架构手册与本地源码以增量方式收录在归档区，配哈希清单；误删资产恢复报告说明 313 个仍有引用或承载证据链的文件如何按原路径归位，主架构与纯度守卫未改。</p>
@@ -2142,7 +2142,7 @@ html:not(.js) .topbar-menu{display:none}
 <h3 class="blk-h" data-t="p30.005">引用这个项目</h3>
 <table class="tbl"><thead><tr><th data-t="p30.006">项</th><th data-t="p30.007">值</th></tr></thead><tbody><tr><td data-l="项" data-t="p30.008">项目</td><td data-l="值" data-t="p30.009">SimplCore · 纯谱卷积（SGC）序列架构研究实现</td></tr><tr><td data-l="项" data-t="p30.010">版权</td><td data-l="值" data-t="p30.011">© 2026 kino-koki</td></tr><tr><td data-l="项" data-t="p30.012">许可</td><td data-l="值" data-t="p30.013">MITNC-1.0（MIT + NO CLAUDE），源码可用、非 OSI 开源</td></tr><tr><td data-l="项" data-t="p30.014">许可全文</td><td data-l="值" data-t="p30.015">见权威仓库内 LICENSE 文件；历史 Apache-2.0 归属说明保留</td></tr><tr><td data-l="项" data-t="p30.016">权威入口</td><td data-l="值" data-t="p30.017">github.com/kino-koki/SimplCore</td></tr><tr><td data-l="项" data-t="p30.018">许可流转</td><td data-l="值" data-t="p30.019">排除条款随副本与衍生作品流转；第三方组件与上游权重各自保留原许可</td></tr></tbody></table> <p class="cap" data-t="p30.020">表 23 · 引用与许可信息。项目许可按权威仓库内 LICENSE 文件判定；页面不绑定具体提交号，排除条款的流转义务不因二次介绍而省略。</p>
 <h3 class="blk-h" data-t="p30.021">核对项与出处</h3>
-<div class="lines"> <div class="line-item"><h4 data-t="p30.022">核对公式与实现</h4><p data-t="p30.023">核的阻尼振荡基参数化、核构造、二阶递推与纯度守卫，权威仓库里有公式与代码逐条对应的机制说明。</p></div> <div class="line-item"><h4 data-t="p30.024">核对读数与判据</h4><p data-t="p30.025">两条实证线、首张过全部闸门表、稳健性扫描、公平仲裁、生成质量判据与全部失败配置，各自有独立的报告与预注册台账。</p></div> <div class="line-item"><h4 data-t="p30.026">核对复现步骤</h4><p data-t="p30.027">安装与自检、语料打包、训练、等预算对照、生产门禁与设备后端的命令与验收清单，都在权威仓库的说明里。</p></div> <div class="line-item"><h4 data-t="p30.028">核对主张状态</h4><p data-t="p30.029">哪些结论能讲、哪些还不能讲，以权威仓库的主张状态与边界为准；页面上的数字均带口径与失效条件。</p></div></div>
+<div class="lines"> <div class="line-item"><h4 data-t="p30.022">核对公式与实现</h4><p data-t="p30.023">核的阻尼振荡基参数化、核构造、二阶递推与纯度守卫，权威仓库里有公式与代码逐条对应的机制说明。</p></div> <div class="line-item"><h4 data-t="p30.024">核对读数与判据</h4><p data-t="p30.025">两条实证线、首张过全部闸门表、稳健性扫描、公平仲裁、生成质量判据与全部失败配置，各有独立的报告与预注册台账。</p></div> <div class="line-item"><h4 data-t="p30.026">核对复现步骤</h4><p data-t="p30.027">安装与自检、语料打包、训练、等预算对照、生产门禁与设备后端的命令与验收清单，都在权威仓库的说明里。</p></div> <div class="line-item"><h4 data-t="p30.028">核对主张状态</h4><p data-t="p30.029">哪些结论能讲、哪些还不能讲，以权威仓库的主张状态与边界为准；页面上的数字均带口径与失效条件。</p></div></div>
 <h3 class="blk-h" data-t="p30.030">口径上的三条提醒</h3>
 <p class="blk-p" data-t="p30.031">数字带口径：bpc、每字节比特数、状态字节比、困惑度比、胜窗数与置信区间分别属于不同对照台，不互相换算，各台分别报。</p>
 <p class="blk-p" data-t="p30.032">结论带失效条件：机制对照不是端到端梯度真训，tiny 规模不是规模化质量，联想召回不是语言建模质量，工程门禁不是整体生产可用度。</p>
