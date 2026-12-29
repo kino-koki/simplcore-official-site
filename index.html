@@ -1581,7 +1581,7 @@ html:not(.js) .topbar-menu{display:none}
 <h3 class="blk-h" data-t="p06.005">六个家族</h3>
 <table class="tbl"><thead><tr><th data-t="p06.006">家族</th><th data-t="p06.007">代表路线</th><th data-t="p06.008">混合方式</th><th data-t="p06.009">状态</th></tr></thead><tbody><tr><td data-l="家族" data-t="p06.010">成对打分</td><td data-l="代表路线" data-t="p06.011">Transformer、RoPE attention</td><td data-l="混合方式" data-t="p06.012">生成跨位置归一化权重</td><td data-l="状态" data-t="p06.013">KV 随长度增长</td></tr><tr><td data-l="家族" data-t="p06.014">线性注意力</td><td data-l="代表路线" data-t="p06.015">特征累加、delta 规则矩阵状态</td><td data-l="混合方式" data-t="p06.016">累加或矩阵状态替代打分</td><td data-l="状态" data-t="p06.017">固定维或定容状态</td></tr><tr><td data-l="家族" data-t="p06.018">选择性状态空间</td><td data-l="代表路线" data-t="p06.019">Mamba、Mamba-2</td><td data-l="混合方式" data-t="p06.020">输入生成状态转移</td><td data-l="状态" data-t="p06.021">固定维</td></tr><tr><td data-l="家族" data-t="p06.022">线性时不变递推</td><td data-l="代表路线" data-t="p06.023">SGC、RetNet 类、RWKV 类</td><td data-l="混合方式" data-t="p06.024">常数转移的核或递推</td><td data-l="状态" data-t="p06.025">固定维</td></tr><tr><td data-l="家族" data-t="p06.026">混合与稀疏</td><td data-l="代表路线" data-t="p06.027">Jamba 类、MoE 路由</td><td data-l="混合方式" data-t="p06.028">交替堆叠或条件路由</td><td data-l="状态" data-t="p06.029">视子层而定</td></tr><tr><td data-l="家族" data-t="p06.030">图与邻域</td><td data-l="代表路线" data-t="p06.031">GCN 类、局部邻域消息传递</td><td data-l="混合方式" data-t="p06.032">固定邻域连接</td><td data-l="状态" data-t="p06.033">连接数与长度无关</td></tr></tbody></table> <p class="cap" data-t="p06.034">表 4 · 家族级对照。具体型号的读数以权威仓库台账为准，本表只给机制分类。</p>
 <h3 class="blk-h" data-t="p06.035">七种可旋转的连接形状</h3>
-<p class="blk-p" data-t="p06.036">3D 实验室把上面几类抽象成七种拓扑：阻尼振荡谱核场、下三角稠密打分、选择性状态链、特征累加、交替堆叠、局部图邻域、哈希定容表。每种都用细线画出状态、打分与邻域连接，几何按阻尼振荡基的极点参数化构造，节点与丝带数量按视窗抽样。</p>
+<p class="blk-p" data-t="p06.036">3D 实验室把连接形状归成七种拓扑：阻尼振荡谱核场、下三角稠密打分、选择性状态链、特征累加、交替堆叠、局部图邻域、哈希定容表。每种都用细线画出状态、打分与邻域连接，几何按阻尼振荡基的极点参数化构造，节点与丝带数量按视窗抽样。</p>
 <h3 class="blk-h" data-t="p06.037">对照的两条纪律</h3>
 <div class="lines"> <div class="line-item"><h4 data-t="p06.038">只报同预算口径</h4><p data-t="p06.039">参数量、token 预算、验证窗、种子数都对齐后再比；不同口径的结论分开读，不互相冲抵，也不挑一张表报。</p></div> <div class="line-item"><h4 data-t="p06.040">反例与失败配置留在台账</h4><p data-t="p06.041">128k / 96k 反例、独立语料档统计不可分、三条已证伪的旋钮配置都登记在案。</p></div></div>
 <div class="viz-wrap">
@@ -1701,7 +1701,7 @@ html:not(.js) .topbar-menu{display:none}
 <div class="hero-copy">
 <p class="page-kicker" data-t="p10.001">九 · 理论层</p>
 <h1 data-t="p10.002" tabindex="-1">边界写成定理</h1>
-<p class="page-intro" data-t="p10.003">理论层把「固定状态能装多少」这类问题写成可解析的条件与结论，并配一份逐项登记的台账。这部分决定哪些说法能讲、哪些只能算猜想。</p>
+<p class="page-intro" data-t="p10.003">理论层把「固定状态能装多少」写成可解析的条件与结论，并配一份逐项登记的台账。哪些说法能讲、哪些只能算猜想，台账里逐条给出。</p>
 <span class="page-stamp" data-t="p10.004">10 / 33</span>
 </div>
 </header>
@@ -1712,9 +1712,9 @@ html:not(.js) .topbar-menu{display:none}
 <h3 class="blk-h" data-t="p10.018">四条定理级边界</h3>
 <table class="tbl"><thead><tr><th data-t="p10.019">命题</th><th data-t="p10.020">结论</th><th data-t="p10.021">成立条件</th></tr></thead><tbody><tr><td data-l="命题" data-t="p10.022">固定状态负载</td><td data-l="结论" data-t="p10.023">超过 O(d) 量级必然饱和</td><td data-l="成立条件" data-t="p10.024">任何固定维状态，无论是矩阵形式还是定容表形式</td></tr><tr><td data-l="命题" data-t="p10.025">单层精确检索</td><td data-l="结论" data-t="p10.026">百万 token 单层精确检索信噪比小于 1</td><td data-l="成立条件" data-t="p10.027">容量够、读出结构是瓶颈，属结构性限制</td></tr><tr><td data-l="命题" data-t="p10.028">召回可局部证</td><td data-l="结论" data-t="p10.029">低秩聚合任务上矩阵状态结构上优于时不变卷积</td><td data-l="成立条件" data-t="p10.030">只在特定任务族内成立，不代表通用能力</td></tr><tr><td data-l="命题" data-t="p10.031">召回全局不可证</td><td data-l="结论" data-t="p10.032">「通用能力超过 Transformer 及其变体」不是可证明命题</td><td data-l="成立条件" data-t="p10.033">取决于数据、规模、优化器与预算，只能靠预注册实验证伪或证实</td></tr></tbody></table> <p class="cap" data-t="p10.034">表 8 · 定理级边界与可证范围。前两条不随实现下线作废；后两条划出论证能走多远。</p>
 <p class="blk-p" data-t="p10.035">这四条合起来给出一个很具体的结论：便宜的是推理侧常驻状态，不是「记得住任意长的任意内容」。要突破检索边界得改结构——加层、加通路或加外部存储，调参绕不过去。同一份诚实口径也写在召回通路与差距清单两页里。</p>
-<div class="lines"> <div class="line-item"><h4 data-t="p10.036">能力上界类</h4><p data-t="p10.037">固定维状态的信息量随维度线性增长，超过量级会饱和；这条对谱态与哈希定容表同样适用。</p></div> <div class="line-item"><h4 data-t="p10.038">检索边界类</h4><p data-t="p10.039">单层精确检索的信噪比在百万 token 档小于 1，是读出结构而非容量的限制。</p></div> <div class="line-item"><h4 data-t="p10.040">收敛与约束类</h4><p data-t="p10.041">另有若干组约束与收敛性条目，逐条标明成立条件与失效条件，与解析脚本、结果台账按编号对齐。</p></div></div>
+<div class="lines"> <div class="line-item"><h4 data-t="p10.036">能力上界类</h4><p data-t="p10.037">固定维状态的信息量随维度线性增长，超过量级会饱和；这条对谱态与哈希定容表同样适用。</p></div> <div class="line-item"><h4 data-t="p10.038">检索边界类</h4><p data-t="p10.039">单层精确检索的信噪比在百万 token 档小于 1，是读出结构而非容量的限制。</p></div> <div class="line-item"><h4 data-t="p10.040">收敛与约束类</h4><p data-t="p10.041">另有约束与收敛性条目，逐条标明成立条件与失效条件，与解析脚本、结果台账按编号对齐。</p></div></div>
 <h3 class="blk-h" data-t="p10.042">台账登记项</h3>
-<p class="blk-p" data-t="p10.043">理论工作区把定理、条件、解析脚本与结果按编号对齐，另有几组约束与收敛性条目；每一条都标明成立条件与失效条件。对照台里的失败配置、逐种子读数、闸门报告与主张状态也都按同样的纪律登记，不删不藏。</p>
+<p class="blk-p" data-t="p10.043">理论工作区把定理、条件、解析脚本与结果按编号对齐，另按编号收进约束与收敛性条目；每一条都标明成立条件与失效条件。对照台里的失败配置、逐种子读数、闸门报告与主张状态也都按同样的纪律登记，不删不藏。</p>
 <p class="blk-p" data-t="p10.044">这样做的实际效果是：这个站点上任何一句带数字的话，都能在仓库里指到出处；任何一句越界的话，都能在边界页找到对应的限制条件。</p>
 <p class="blk-note" data-t="p10.045">本环境无 torch 与 GPU，导入自检、全量单元测试与全流程自检未运行；torch 侧改动只经语法编译、纯度标识符与注册表一致性静态核对。理论结论不等于规模化实证。</p>
 </div>
@@ -1916,7 +1916,7 @@ html:not(.js) .topbar-menu{display:none}
 <h3 class="blk-h" data-t="p19.007">修复：一份零新增参数的结构</h3>
 <div class="lines"> <div class="line-item"><h4 data-t="p19.008">前置归一化</h4><p data-t="p19.009">无参的逐层归一化放在混合器之前，稳住输入尺度。</p></div> <div class="line-item"><h4 data-t="p19.010">残差与逐位置门控前馈</h4><p data-t="p19.011">混合器输出改走残差，再接逐位置门控前馈；前馈复用已有的三个投影权重，参数账逐位不变。</p></div> <div class="line-item"><h4 data-t="p19.012">收尾归一化</h4><p data-t="p19.013">输出前再做一次归一化。三臂同等地套用这份结构，关闭开关时逐位回到原行为。</p></div></div>
 <div class="strip"> <div class="strip-cell"><div class="strip-v" data-t="p19.014">4.0000 → 3.3938</div><span class="strip-l" data-t="p19.015">验证集每字符比特数</span></div> <div class="strip-cell"><div class="strip-v" data-t="p19.016">0.2539 → 0.3394</div><span class="strip-l" data-t="p19.017">教师强制 top-1</span></div> <div class="strip-cell"><div class="strip-v" data-t="p19.018">0.1281 → 0.2739</div><span class="strip-l" data-t="p19.019">采样三元组命中率</span></div> <div class="strip-cell"><div class="strip-v" data-t="p19.020">0.279</div><span class="strip-l" data-t="p19.021">修复后 logits 标准差</span></div></div>
-<p class="blk-p" data-t="p19.022">判据变为「学到内容」：采样样本已出现戏剧人名前缀、换行、标点、词边界与空格分布；单字分布总变差 0.1319。这部分证明的是结构可学，不是质量反超，也不改变规模化边界。</p>
+<p class="blk-p" data-t="p19.022">判据变为「学到内容」：采样样本已出现戏剧人名前缀、换行、标点、词边界与空格分布；单字分布总变差 0.1319。说明结构可学，不是质量反超，也不改变规模化边界。</p>
 <p class="blk-note" data-t="p19.023">贪心解码在修复后仍锁死在高频模式（400 个 token 里最长重复 385），这是解码策略问题而非模型能力；生产服务默认温度 1.0 采样，本来不用贪心。两边读数都登记，不挑一边报。</p>
 </div>
 </article>
@@ -2209,7 +2209,7 @@ html:not(.js) .topbar-menu{display:none}
 <p class="blk-p" data-t="p33.022">常驻状态与序列长度无关，每 token 耗时恒定；在 d=1024、24 层的口径下，P≤1024 档每 token 读低 attention 十倍以上，训练浮点运算低数百到上万倍。但这里的「便宜」指渐近性质与资源口径，不是 CPU 墙钟：默认把内容通路全开时，100 步配对里墙钟约为纯主干的 3.3 倍，质量也净负。</p>
 <div class="lines"> <div class="line-item"><h4 data-t="p33.023">关掉内容通路才无条件兼顾</h4><p data-t="p33.024">关闭档与纯主干前向逐位相等，验证损失只差 0.0022，耗时持平；这时「便宜」与「逐位保留主干」同时成立。开启相位谱后主干依然完整、渐近成本依然便宜，但 CPU 墙钟变贵、字符级语言建模净负。</p></div> <div class="line-item"><h4 data-t="p33.025">CPU 墙钟不能当判据</h4><p data-t="p33.026">同一组 100 步配对重复四次，关闭档对纯主干的墙钟比依次是 1.156、1.10、0.99、1.07，调度噪声足以让固定阈值偶发假失败；「便宜」的判据已换成确定性成本模型。</p></div> <div class="line-item"><h4 data-t="p33.027">两个招牌读数不在同一档位</h4><p data-t="p33.028">地址命中 0.938 用的是 P=2048，而该档在 32k 长度的读优势只有 7.8 倍，P=4096 更只有 3.9 倍。P 是容量旋钮，扩大它要付常数级状态与计算代价。</p></div></div>
 <h3 class="blk-h" data-t="p33.029">恒定预算的内容寻址</h3>
-<p class="blk-p" data-t="p33.030">另一条结构把容量与每 token 预算拆开：若干槽轮转写入，每 token 只对最相关的两个槽做完整相位相关打分与共轭相长组合，工作量与长度无关。关键杠杆是把槽地址改成槽内所有项相位的累加摘要，而不是只取末项相位，同协议召回从 0.188 提到 0.875。</p>
+<p class="blk-p" data-t="p33.030">另一条结构把容量与每 token 预算拆开：槽位轮转写入，每 token 只对最相关的两个槽做完整相位相关打分与共轭相长组合，工作量与长度无关。关键杠杆是把槽地址改成槽内所有项相位的累加摘要，而不是只取末项相位，同协议召回从 0.188 提到 0.875。</p>
 <div class="lines"> <div class="line-item"><h4 data-t="p33.031">十三项严格证明</h4><p data-t="p33.032">状态约 2,129,956 B、每 token 约 200,964 次乘加，在 512 到 4096 的长度档完全相同；槽数涨八倍时每 token 乘加只涨 7.2%；三形式逐位等价、严格因果、纯度守卫全过。</p></div> <div class="line-item"><h4 data-t="p33.033">同预算召回对照</h4><p data-t="p33.034">同预算下召回 0.438，每 token 约 17,026 次乘加，比对比架构的 24,576 更省约 31%；线性注意力 0.000、滑动窗口的结构上限 0.062、随机 0.125。</p></div> <div class="line-item"><h4 data-t="p33.035">边界与口径</h4><p data-t="p33.036">这条结构尚未接入主干，读数是合成协议，每 token 可打的槽数是结构性寻址带宽上限，对照是结构同型的简化实现而非官方模型。</p></div></div>
 <h3 class="blk-h" data-t="p33.037">边界</h3>
 <div class="lines"> <div class="line-item"><h4 data-t="p33.038">训练证据尺度</h4><p data-t="p33.039">只验证了机制正确性，没有验证规模化质量；训练证据最大到 102,400 token 的字符级小规模档。</p></div> <div class="line-item"><h4 data-t="p33.040">质量结论不可引用</h4><p data-t="p33.041">与 attention 的对照只在合成协议和这份小语料上跑过，没有过等预算对照的配对区间与吞吐闸门；相位谱内容通路在字符语言建模上净负，价值在按内容取址任务。</p></div> <div class="line-item"><h4 data-t="p33.042">检索边界未被推翻</h4><p data-t="p33.043">有效状态维从 O(d) 扩到 O(P·D)，负载超过这个量级仍会饱和；扩大 P 只是把饱和点推后，代价是常数级的状态与计算。</p></div> <div class="line-item"><h4 data-t="p33.044">不宣称全面超越</h4><p data-t="p33.045">「通用能力超过 Transformer 及其变体」不是可证明命题，只能靠预注册实验证伪或证实；这条线不把负面结果包装成主干全面超越。</p></div></div>
