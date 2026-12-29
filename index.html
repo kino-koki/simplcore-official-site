@@ -1369,7 +1369,7 @@ html:not(.js) .topbar-menu{display:none}
 <svg aria-hidden="true" class="logo hero-logo"><use href="#scMark"></use></svg>
 <p class="page-kicker" data-t="p01.001">〇 · 总览</p>
 <h1 data-t="p01.002" tabindex="-1">一整套不含注意力算子的序列架构实现</h1>
-<p class="page-intro" data-t="p01.003">SimplCore 是一份围绕「纯谱卷积」组织起来的研究实现：主干用阻尼振荡基做序列混合，训练时把核一次铺开走频域卷积，推理时退化成每步只记前两步状态的二阶递推。围绕这份主干，还有三层记忆、理论台账、训练与部署、全模态扩展与权重迁移。组成、分界与实现位置以仓库内文件为准。</p>
+<p class="page-intro" data-t="p01.003">SimplCore 是一份围绕「纯谱卷积」组织起来的研究实现：主干用阻尼振荡基做序列混合，训练时把核一次铺开走频域卷积，推理时退化成每步只记前两步状态的二阶递推。围绕这份主干，还有三层记忆、理论台账、训练与部署、全模态扩展与权重迁移。组成、分界与实现位置见仓库内文件。</p>
 <div class="hero-cta">
 <a class="btn btn--primary" data-t="p01.004" href="https://github.com/kino-koki/SimplCore" rel="noopener noreferrer" target="_blank">去仓库核对细节<svg aria-hidden="true" class="ico btn-arrow"><use href="#icoExternal"></use></svg></a>
 <a class="btn" data-t="p01.005" href="#/architectures">看三条路线的分界</a>
@@ -1622,7 +1622,7 @@ html:not(.js) .topbar-menu{display:none}
 <p class="blk-p" data-t="p07.015">首张过全部闸门的真实语料等预算表：6 语种 UD 树库 char 词表、三个种子、64k tokens、等预算配对、参数对齐 ±5%；均值差 −0.0488、CI [−0.0874, −0.0163]，逐窗 32:0 / 30:2 / 22:10。优势稳健于五个种子、序列长度 256、32k / 64k 预算与多语种档。</p>
 <h3 class="blk-h" data-t="p07.016">召回台：合成 O(1) 状态联想召回</h3>
 <p class="blk-p" data-t="p07.017">平均 EM 0.620 对历史别名 0.593，配对差 +0.0272、CI95 [+0.0081, +0.0486]，对 sgc 与 mamba 各 24/24 档赢。这一侧靠稀疏精确保留的绑定取胜，与建模台需要字符级局部统计的需求正好相反。</p>
-<h3 class="blk-h" data-t="p07.018">任务相关旋钮，两台各自成立</h3>
+<h3 class="blk-h" data-t="p07.018">任务相关旋钮，两台分开读</h3>
 <table class="tbl"><thead><tr><th data-t="p07.019">旋钮</th><th data-t="p07.020">建模台</th><th data-t="p07.021">召回台</th></tr></thead><tbody><tr><td data-l="旋钮" data-t="p07.022">谱态融合</td><td data-l="建模台" data-t="p07.023">0.1</td><td data-l="召回台" data-t="p07.024">0</td></tr><tr><td data-l="旋钮" data-t="p07.025">局部窗口 / 增益</td><td data-l="建模台" data-t="p07.026">4 / 4</td><td data-l="召回台" data-t="p07.027">0 / 0</td></tr><tr><td data-l="旋钮" data-t="p07.028">实极点基组</td><td data-l="建模台" data-t="p07.029">24</td><td data-l="召回台" data-t="p07.030">0</td></tr></tbody></table> <p class="cap" data-t="p07.031">表 5 · 同一套旋钮在两台上的取值不同，不构成矛盾，也不能互相冲抵。</p>
 <p class="blk-p" data-t="p07.032">谱态融合在召回台取 0.1，相对历史别名的差从 +0.056 掉到 −0.090；局部卷积启用掉到 −0.35、实极点基组启用掉到 −0.389，三条都已证伪并留下读数。低通平滑会糊掉精确保留的绑定，这是两台旋钮取值分开的原因。</p>
 <h3 class="blk-h" data-t="p07.033">渐近性质，不是小常数</h3>
@@ -1778,9 +1778,9 @@ html:not(.js) .topbar-menu{display:none}
 <p class="blk-p" data-t="p13.016">这些方向共用同一条约束：输入先落到共享表示，序列混合才交给主干的时不变递推；生成侧的采样、归一化与任务头各自独立演化，不把它们的结论算进主干的纯度账。波场类表示与阻尼振荡基在数学气质上同源，但前者服务于连续信号表达，后者服务于序列混合，两者不能互相代替。</p>
 <p class="blk-note" data-t="p13.017">分区计数只说明规模，不说明能力：全模态方向没有端到端真训质量实证，也不参与站内的等预算读数。</p>
 <p class="blk-p" data-t="p13.018">主干、记忆、理论、训练、部署、全模态、迁移分作七块；对照读数只在标注口径的页里出现。</p>
-<p class="blk-note" data-t="p13.019">41 个实现单元是全模态分区的计数；全仓 803 个实现单元、233,016 行、456 份说明文档，规模口径以云端检出为准。</p>
+<p class="blk-note" data-t="p13.019">41 个实现单元是全模态分区的计数；全仓 803 个实现单元、233,016 行、456 份说明文档，规模口径按云端检出登记。</p>
 <h3 class="blk-h" data-t="p13.020">41 个实现单元的分布</h3>
-<table class="tbl"><thead><tr><th data-t="p13.021">方向</th><th data-t="p13.022">主要职责</th><th data-t="p13.023">与主干的关系</th></tr></thead><tbody><tr><td data-l="方向" data-t="p13.024">波场与连续表示</td><td data-l="主要职责" data-t="p13.025">用波场类表示承载连续信号</td><td data-l="与主干的关系" data-t="p13.026">数学气质同源，用途不同，不进序列混合</td></tr><tr><td data-l="方向" data-t="p13.027">统一基础模型</td><td data-l="主要职责" data-t="p13.028">多模态输入映射到共享表示再交任务头</td><td data-l="与主干的关系" data-t="p13.029">接口与训练侧规模配置分开管理</td></tr><tr><td data-l="方向" data-t="p13.030">生成与语音</td><td data-l="主要职责" data-t="p13.031">扩散式生成与语音合成各有采样与推理流程</td><td data-l="与主干的关系" data-t="p13.032">属生成侧，有独立归一化与采样需求</td></tr><tr><td data-l="方向" data-t="p13.033">专家与身份</td><td data-l="主要职责" data-t="p13.034">专家黏合与身份微调</td><td data-l="与主干的关系" data-t="p13.035">全部基于主干实现，不另立架构</td></tr><tr><td data-l="方向" data-t="p13.036">外围协作</td><td data-l="主要职责" data-t="p13.037">身份、集群、流水线、安全、实验台、运维</td><td data-l="与主干的关系" data-t="p13.038">负责运行与协作，不参与算子定义</td></tr></tbody></table> <p class="cap" data-t="p13.039">表 10 · 全模态分区的方向划分。计数为 41 个实现单元，规模口径以云端检出为准。</p>
+<table class="tbl"><thead><tr><th data-t="p13.021">方向</th><th data-t="p13.022">主要职责</th><th data-t="p13.023">与主干的关系</th></tr></thead><tbody><tr><td data-l="方向" data-t="p13.024">波场与连续表示</td><td data-l="主要职责" data-t="p13.025">用波场类表示承载连续信号</td><td data-l="与主干的关系" data-t="p13.026">数学气质同源，用途不同，不进序列混合</td></tr><tr><td data-l="方向" data-t="p13.027">统一基础模型</td><td data-l="主要职责" data-t="p13.028">多模态输入映射到共享表示再交任务头</td><td data-l="与主干的关系" data-t="p13.029">接口与训练侧规模配置分开管理</td></tr><tr><td data-l="方向" data-t="p13.030">生成与语音</td><td data-l="主要职责" data-t="p13.031">扩散式生成与语音合成各有采样与推理流程</td><td data-l="与主干的关系" data-t="p13.032">属生成侧，有独立归一化与采样需求</td></tr><tr><td data-l="方向" data-t="p13.033">专家与身份</td><td data-l="主要职责" data-t="p13.034">专家黏合与身份微调</td><td data-l="与主干的关系" data-t="p13.035">全部基于主干实现，不另立架构</td></tr><tr><td data-l="方向" data-t="p13.036">外围协作</td><td data-l="主要职责" data-t="p13.037">身份、集群、流水线、安全、实验台、运维</td><td data-l="与主干的关系" data-t="p13.038">负责运行与协作，不参与算子定义</td></tr></tbody></table> <p class="cap" data-t="p13.039">表 10 · 全模态分区的方向划分。计数为 41 个实现单元，规模按云端检出。</p>
 </div>
 </article>
 <article class="page" data-num="14" data-page="transfer" data-title="五阶段权重迁移与对齐说明" id="pg-transfer">
@@ -2105,7 +2105,7 @@ html:not(.js) .topbar-menu{display:none}
 <h3 class="blk-h" data-t="p28.038">生成质量硬判据仍然成立</h3>
 <p class="blk-p" data-t="p28.039">在学习率 1e−3、三臂同条件下：本项目留出每字符比特数 3.6224 小于单字熵 4.7627、distinct-3 为 0.9070、语料三元组命中 0.2286（mamba 0.2261 / transformer 0.1332）、贪心 top-1 0.3193 大于单字命中率 0.1492；三臂 distinct-3 均大于 0.9，生成不塌成循环。即「语言模型真正会学」在学习层面实测成立，但不等于反超 mamba，也不等于规模化通用语言能力已证实。</p>
 <p class="blk-p" data-t="p28.040">公平账：名义非嵌入参数 32,800 三臂逐位相同；活跃账本项目 32,800、mamba 与 transformer 各 32,768（32 个专属标量差如实登记，不宣称已消除）；探测壁钟 71.14 / 22.44 / 8.10 秒；逐位同源、AST 纯度与梯度检查全过。主架构与默认旋钮一律不改。</p>
-<p class="blk-note" data-t="p28.041">还有一个偏袒口径的收敛搜索轴已收口为拒绝（最优 +0.0860、5/144 赢，预算轴 +0.0974、6/144 赢），结果不用于任何反超宣称，以公平仲裁为准。tiny 规模，边界不撤销，各台不得冲抵。</p>
+<p class="blk-note" data-t="p28.041">还有一个偏袒口径的收敛搜索轴已收口为拒绝（最优 +0.0860、5/144 赢，预算轴 +0.0974、6/144 赢），结果不用于任何反超宣称，按公平仲裁口径登记。tiny 规模，边界不撤销，各台不得冲抵。</p>
 </div>
 </article>
 <article class="page" data-num="29" data-page="ideas" data-title="公开理念、索引核心与设备可移植性" id="pg-ideas">
@@ -2155,7 +2155,7 @@ html:not(.js) .topbar-menu{display:none}
 <div class="hero-copy">
 <p class="page-kicker" data-t="p31.001">三十 · 上手流程</p>
 <h1 data-t="p31.002" tabindex="-1">从安装到第一次解码</h1>
-<p class="page-intro" data-t="p31.003">安装、自检、语料、训练、流式解码与服务启动按顺序列出，附每一步的作用与常见误读。具体命令、路径与配置名以唯一权威仓库为准，站内不落命令原文。</p>
+<p class="page-intro" data-t="p31.003">安装、自检、语料、训练、流式解码与服务启动按顺序列出，附每一步的作用与常见误读。具体命令、路径与配置名在唯一权威仓库，站内不落命令原文。</p>
 <span class="page-stamp" data-t="p31.004">31 / 33</span>
 </div>
 </header>
