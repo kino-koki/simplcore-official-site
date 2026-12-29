@@ -1583,7 +1583,7 @@ html:not(.js) .topbar-menu{display:none}
 <h3 class="blk-h" data-t="p06.035">七种可旋转的连接形状</h3>
 <p class="blk-p" data-t="p06.036">3D 实验室把连接形状归成七种拓扑：阻尼振荡谱核场、下三角稠密打分、选择性状态链、特征累加、交替堆叠、局部图邻域、哈希定容表。每种都用细线画出状态、打分与邻域连接，几何按阻尼振荡基的极点参数化构造，节点与丝带数量按视窗抽样。</p>
 <h3 class="blk-h" data-t="p06.037">对照的两条纪律</h3>
-<div class="lines"> <div class="line-item"><h4 data-t="p06.038">只报同预算口径</h4><p data-t="p06.039">参数量、token 预算、验证窗、种子数都对齐后再比；不同口径的结论分开读，不互相冲抵，也不挑一张表报。</p></div> <div class="line-item"><h4 data-t="p06.040">反例与失败配置留在台账</h4><p data-t="p06.041">128k / 96k 反例、独立语料档统计不可分、三条已证伪的旋钮配置都登记在案。</p></div></div>
+<div class="lines"> <div class="line-item"><h4 data-t="p06.038">只报同预算口径</h4><p data-t="p06.039">参数量、token 预算、验证窗、种子数都对齐后再比；不同口径的结论分开读，不互相冲抵，两张表都报。</p></div> <div class="line-item"><h4 data-t="p06.040">反例与失败配置留在台账</h4><p data-t="p06.041">128k / 96k 反例、独立语料档统计不可分、三条已证伪的旋钮配置都登记在案。</p></div></div>
 <div class="viz-wrap">
 <div class="viz-plate" data-kinds="sgc,attn,ssm,linear,hybrid,graph,lsh" data-viz="archViz" id="stage_archViz">
 <canvas aria-label="可旋转的序列拓扑示意" id="cv_archViz" tabindex="0"></canvas>
@@ -1917,7 +1917,7 @@ html:not(.js) .topbar-menu{display:none}
 <div class="lines"> <div class="line-item"><h4 data-t="p19.008">前置归一化</h4><p data-t="p19.009">无参的逐层归一化放在混合器之前，稳住输入尺度。</p></div> <div class="line-item"><h4 data-t="p19.010">残差与逐位置门控前馈</h4><p data-t="p19.011">混合器输出改走残差，再接逐位置门控前馈；前馈复用已有的三个投影权重，参数账逐位不变。</p></div> <div class="line-item"><h4 data-t="p19.012">收尾归一化</h4><p data-t="p19.013">输出前再做一次归一化。三臂同等地套用这份结构，关闭开关时逐位回到原行为。</p></div></div>
 <div class="strip"> <div class="strip-cell"><div class="strip-v" data-t="p19.014">4.0000 → 3.3938</div><span class="strip-l" data-t="p19.015">验证集每字符比特数</span></div> <div class="strip-cell"><div class="strip-v" data-t="p19.016">0.2539 → 0.3394</div><span class="strip-l" data-t="p19.017">教师强制 top-1</span></div> <div class="strip-cell"><div class="strip-v" data-t="p19.018">0.1281 → 0.2739</div><span class="strip-l" data-t="p19.019">采样三元组命中率</span></div> <div class="strip-cell"><div class="strip-v" data-t="p19.020">0.279</div><span class="strip-l" data-t="p19.021">修复后 logits 标准差</span></div></div>
 <p class="blk-p" data-t="p19.022">判据变为「学到内容」：采样样本已出现戏剧人名前缀、换行、标点、词边界与空格分布；单字分布总变差 0.1319。说明结构可学，不是质量反超，也不改变规模化边界。</p>
-<p class="blk-note" data-t="p19.023">贪心解码在修复后仍锁死在高频模式（400 个 token 里最长重复 385），这是解码策略问题而非模型能力；生产服务默认温度 1.0 采样，本来不用贪心。两边读数都登记，不挑一边报。</p>
+<p class="blk-note" data-t="p19.023">贪心解码在修复后仍锁死在高频模式（400 个 token 里最长重复 385），这是解码策略问题而非模型能力；生产服务默认温度 1.0 采样，本来不用贪心。两边读数都登记，两边都报。</p>
 </div>
 </article>
 <article class="page" data-num="20" data-page="gate" data-title="首张过全部闸门的等预算表" id="pg-gate">
@@ -2048,7 +2048,7 @@ html:not(.js) .topbar-menu{display:none}
 <div class="hero-copy">
 <p class="page-kicker" data-t="p26.001">二十五 · tiny 三臂真训</p>
 <h1 data-t="p26.002" tabindex="-1">tiny 规模的端到端梯度真训</h1>
-<p class="page-intro" data-t="p26.003">三臂串联、同参数 32800 非嵌入权重（偏差 0%）、同语料同优化器，200 步 × 3 种子、144 配对窗；参数量 36,768。按版本顺序登记读数，不挑版本报。</p>
+<p class="page-intro" data-t="p26.003">三臂串联、同参数 32800 非嵌入权重（偏差 0%）、同语料同优化器，200 步 × 3 种子、144 配对窗；参数量 36,768。按版本顺序登记读数，各版都报。</p>
 <span class="page-stamp" data-t="p26.004">26 / 33</span>
 </div>
 </header>
@@ -2099,7 +2099,7 @@ html:not(.js) .topbar-menu{display:none}
 <h3 class="blk-h" data-t="p28.005">五条不对称，逐条登记</h3>
 <div class="lines"> <div class="line-item"><h4 data-t="p28.006">B1 搜索预算不对等</h4><p data-t="p28.007">只给本项目 6~8 档调优机会，对手臂固定并复用旧存档，带来赢家诅咒与多重比较偏袒。</p></div> <div class="line-item"><h4 data-t="p28.008">B2 活跃参数不对等</h4><p data-t="p28.009">极点的模与相角是本项目专属 32 个可训练标量，名义非嵌入参数三臂逐位相同但对手臂不使用。</p></div> <div class="line-item"><h4 data-t="p28.010">B3 算力预算不对等</h4><p data-t="p28.011">同 200 步下本项目每步约 71 秒、mamba 22 秒、transformer 8 秒，等于给本项目数倍壁钟时间。</p></div> <div class="line-item"><h4 data-t="p28.012">B4 数据依赖挑赢家</h4><p data-t="p28.013">先看数据选出赢家再判定。</p></div> <div class="line-item"><h4 data-t="p28.014">B5 命名泄漏</h4><p data-t="p28.015">某个本项目旋钮曾被对手臂读取，已限定到对应臂。</p></div></div>
 <h3 class="blk-h" data-t="p28.016">对称化契约</h3>
-<p class="blk-p" data-t="p28.017">三臂各得完全对称的 8 档零参数旋钮网格（幅度 4 档 × 状态／残差开关 2 档），都是架构常数、不改各自架构类别；各自最优按同一规则选出（自身留出每字符比特数最小、不参照对手）；最终在独立种子 3/4/5 上全部真训、不复用任何存档读数。同算力步数由产物前探测固定：谱卷积 200、mamba 634、transformer 1757（同壁钟），且同步数与同算力两张表全列出、不挑表。</p>
+<p class="blk-p" data-t="p28.017">三臂各得完全对称的 8 档零参数旋钮网格（幅度 4 档 × 状态／残差开关 2 档），都是架构常数、不改各自架构类别；各自最优按同一规则选出（自身留出每字符比特数最小、不参照对手）；最终在独立种子 3/4/5 上全部真训、不复用任何存档读数。同算力步数由产物前探测固定：谱卷积 200、mamba 634、transformer 1757（同壁钟），同步数与同算力两张表并列给出。</p>
 <table class="tbl"><thead><tr><th data-t="p28.018">预算口径</th><th data-t="p28.019">谱卷积</th><th data-t="p28.020">mamba</th><th data-t="p28.021">transformer</th><th data-t="p28.022">本项目减 mamba</th><th data-t="p28.023">本项目减 transformer</th></tr></thead><tbody><tr><td data-l="预算口径" data-t="p28.024">同步数 200 / 200 / 200</td><td data-l="谱卷积" data-t="p28.025">3.5926</td><td data-l="mamba" data-t="p28.026">3.5333</td><td data-l="transformer" data-t="p28.027">3.9381</td><td data-l="本项目减 mamba" data-t="p28.028">+0.0593（15/144）</td><td data-l="本项目减 transformer" data-t="p28.029">−0.3454（144/144）</td></tr><tr><td data-l="预算口径" data-t="p28.030">同算力 200 / 634 / 1757</td><td data-l="谱卷积" data-t="p28.031">3.5926</td><td data-l="mamba" data-t="p28.032">3.0387</td><td data-l="transformer" data-t="p28.033">3.0069</td><td data-l="本项目减 mamba" data-t="p28.034">+0.5539（0/144）</td><td data-l="本项目减 transformer" data-t="p28.035">+0.5857（0/144）</td></tr></tbody></table> <p class="cap" data-t="p28.036">表 22 · 三臂各自最优档：本项目 3.6049、mamba 3.5185、transformer 3.9043。判定拒绝（两条失败、三条通过）。</p>
 <p class="blk-p" data-t="p28.037">按同算力补齐后的结论是判负：此前各轴「本项目赢」的读数主要来自算力不对等——同 200 步等于给本项目约 3.2 倍（对 mamba）／8.8 倍（对 transformer）的壁钟。按同算力把对手臂步数补齐后，两条对照路线都反超，本项目在 tiny 口径下落后。不引用同步数表冲抵同算力表。</p>
 <h3 class="blk-h" data-t="p28.038">生成质量硬判据仍然成立</h3>
@@ -2144,7 +2144,7 @@ html:not(.js) .topbar-menu{display:none}
 <h3 class="blk-h" data-t="p30.021">核对项与出处</h3>
 <div class="lines"> <div class="line-item"><h4 data-t="p30.022">核对公式与实现</h4><p data-t="p30.023">核的阻尼振荡基参数化、核构造、二阶递推与纯度守卫，权威仓库里有公式与代码逐条对应的机制说明。</p></div> <div class="line-item"><h4 data-t="p30.024">核对读数与判据</h4><p data-t="p30.025">两条实证线、首张过全部闸门表、稳健性扫描、公平仲裁、生成质量判据与全部失败配置，各自有独立的报告与预注册台账。</p></div> <div class="line-item"><h4 data-t="p30.026">核对复现步骤</h4><p data-t="p30.027">安装与自检、语料打包、训练、等预算对照、生产门禁与设备后端的命令与验收清单，都在权威仓库的说明里。</p></div> <div class="line-item"><h4 data-t="p30.028">核对主张状态</h4><p data-t="p30.029">哪些结论能讲、哪些还不能讲，以权威仓库的主张状态与边界为准；页面上的数字均带口径与失效条件。</p></div></div>
 <h3 class="blk-h" data-t="p30.030">口径上的三条提醒</h3>
-<p class="blk-p" data-t="p30.031">数字带口径：bpc、每字节比特数、状态字节比、困惑度比、胜窗数与置信区间分别属于不同对照台，不互相换算，也不挑一张报。</p>
+<p class="blk-p" data-t="p30.031">数字带口径：bpc、每字节比特数、状态字节比、困惑度比、胜窗数与置信区间分别属于不同对照台，不互相换算，各台分别报。</p>
 <p class="blk-p" data-t="p30.032">结论带失效条件：机制对照不是端到端梯度真训，tiny 规模不是规模化质量，联想召回不是语言建模质量，工程门禁不是整体生产可用度。</p>
 <p class="blk-p" data-t="p30.033">视觉令牌取自 Tuan-CLI 的官方 Web Workbench 设计语言（橄榄主色、和纸、3px 圆角、4px 间距刻度、液态玻璃与按钮语言），排版按衬线与大留白节奏组织。图标沿用线性图标语言。</p>
 <p class="blk-note" data-t="p30.034">参与、复现与核对都在权威仓库。</p>
@@ -2187,7 +2187,7 @@ html:not(.js) .topbar-menu{display:none}
 <p class="blk-p" data-t="p32.035">同一份 16 算子契约由 CPU 参考、CUDA、HIP（海光 DTK，含 BW1000 DCU）三类实现共享；设备源码由对应编译器编译，归约按运行时 warp 宽度自适应，32 宽 warp 与 64 宽 wavefront 都正确。后端在部署期探测，构建入口按 CPU / CUDA / HIP 选择；单卡专项脚本已删除。</p>
 <p class="blk-p" data-t="p32.036">本环境无 torch 与 GPU，导入自检、全量单元测试与全流程自检未运行；torch 侧改动只经语法编译、纯度标识符与注册表一致性静态核对。效率计划与真训预算里的设备算力、利用率都是假设值，真机需先空转实测吞吐回填，结论只在回填后成立。</p>
 <h3 class="blk-h" data-t="p32.037">四类常见误读</h3>
-<div class="cards"> <div class="card"><h3 data-t="p32.038">把 SKIP 当失败</h3><p data-t="p32.039">缺料记 SKIP，不记 FAIL；SKIP 说明本机没备料，FAIL 才说明代码回归。</p></div> <div class="card"><h3 data-t="p32.040">拿合成报告当质量结论</h3><p data-t="p32.041">合成报告带「不能用于质量结论」标记，只能当集成测试；真实语料才进质量结论。</p></div> <div class="card"><h3 data-t="p32.042">拿未训练权重报质量</h3><p data-t="p32.043">发布包内权重清单标注「未训练」，只用于服务链路验证；76 项门禁不代表整体生产可用度 100%。</p></div> <div class="card"><h3 data-t="p32.044">把两个口径互相冲抵</h3><p data-t="p32.045">机制对照、tiny 真训、公平仲裁、真训预算各是一条线；两张表口径不同就全列出，不挑一张报。</p></div></div>
+<div class="cards"> <div class="card"><h3 data-t="p32.038">把 SKIP 当失败</h3><p data-t="p32.039">缺料记 SKIP，不记 FAIL；SKIP 说明本机没备料，FAIL 才说明代码回归。</p></div> <div class="card"><h3 data-t="p32.040">拿合成报告当质量结论</h3><p data-t="p32.041">合成报告带「不能用于质量结论」标记，只能当集成测试；真实语料才进质量结论。</p></div> <div class="card"><h3 data-t="p32.042">拿未训练权重报质量</h3><p data-t="p32.043">发布包内权重清单标注「未训练」，只用于服务链路验证；76 项门禁不代表整体生产可用度 100%。</p></div> <div class="card"><h3 data-t="p32.044">把两个口径互相冲抵</h3><p data-t="p32.045">机制对照、tiny 真训、公平仲裁、真训预算各是一条线；两张表口径不同就全列出，两张都报。</p></div></div>
 <p class="blk-note" data-t="p32.046">数值稳定性、流式状态、混合器递推与设备后端的完整说明都在唯一权威仓库，验收清单也在那里。</p>
 </div>
 </article>
