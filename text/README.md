@@ -22,6 +22,7 @@ text/
     ├── extract_text.py  首次建包 / 页面结构变动时，从 index.html 反抽文本
     ├── sync_text.py     把文本包同步回 index.html
     ├── check_text.py    校验页面与文本包逐条一致（防脱节）
+    ├── numeric_guard.py 守住数字、单位与技术术语不被改走
     └── deai_check.py    扫描导览腔与营销词（去 AI 味守护）
 ```
 
@@ -47,9 +48,10 @@ key <TAB> tag.class <TAB> 文本
 python3 text/tools/sync_text.py     # 文本包 → index.html
 python3 text/tools/check_text.py    # 逐条比对，不一致就报错
 python3 text/tools/deai_check.py    # 导览腔 / 营销词守护
+python3 text/tools/numeric_guard.py # 数字与术语基线守护
 ```
 
-三条都过了再提交 `index.html`。`sync_text.py` 只改 `[data-t]` 元素的直接文本、`article[data-title]`、`<meta>` 描述、脚本里的中文字符串字面量与表格列名派生，不动样式、脚本逻辑、结构与路由。
+四条都过了再提交 `index.html`。`sync_text.py` 只改 `[data-t]` 元素的直接文本、`article[data-title]`、`<meta>` 描述、脚本里的中文字符串字面量与表格列名派生，不动样式、脚本逻辑、结构与路由。
 
 标题同步：改 `pages/*.md` 里的 `h1` 行后，还要改 `manifest.json` 对应页的 `title`，`sync_text.py` 会把它写回 `article[data-title]`；`ui.md` 里的面板短名是独立简写，不必跟着改。
 
