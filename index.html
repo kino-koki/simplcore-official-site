@@ -1606,11 +1606,11 @@ html:not(.js) .topbar-menu{display:none}
 </div>
 </div>
 </article>
-<article class="page" data-num="07" data-page="evidence" data-title="两台对照的旋钮取值" id="pg-evidence">
+<article class="page" data-num="07" data-page="evidence" data-title="两台对照，旋钮分开读" id="pg-evidence">
 <header class="page-head">
 <div class="hero-copy">
 <p class="page-kicker" data-t="p07.001">六 · 实证与证据链</p>
-<h1 data-t="p07.002" tabindex="-1">两台对照的旋钮取值</h1>
+<h1 data-t="p07.002" tabindex="-1">两台对照，旋钮分开读</h1>
 <p class="page-intro" data-t="p07.003">两条可复现实证线都跑在纯 numpy、无 torch 依赖的环境里，同预算、三个种子、配对 bootstrap 置信区间：一条做真实语料建模与长度外推，一条做合成 O(1) 状态联想召回。两台的任务相关旋钮取值不同，各自成立，不得互相冲抵或挑一张报。</p>
 <span class="page-stamp" data-t="p07.004">07 / 33</span>
 </div>
@@ -1711,7 +1711,7 @@ html:not(.js) .topbar-menu{display:none}
 <div class="cards"> <div class="card"><h3 data-t="p10.014">能力上界</h3><p data-t="p10.015">固定维状态能承载的信息量随维度线性增长，超过这个量级会饱和；不是「状态不随长度增长」就等于「能记住任意长的精确内容」。</p></div> <div class="card"><h3 data-t="p10.016">检索边界</h3><p data-t="p10.017">百万 token 单层精确检索的信噪比小于 1，属定理级边界。要突破得改结构（加层、加通路或加外部存储），不能靠调参绕过。</p></div></div>
 <h3 class="blk-h" data-t="p10.018">四条定理级边界</h3>
 <table class="tbl"><thead><tr><th data-t="p10.019">命题</th><th data-t="p10.020">结论</th><th data-t="p10.021">成立条件</th></tr></thead><tbody><tr><td data-l="命题" data-t="p10.022">固定状态负载</td><td data-l="结论" data-t="p10.023">超过 O(d) 量级必然饱和</td><td data-l="成立条件" data-t="p10.024">任何固定维状态，无论是矩阵形式还是定容表形式</td></tr><tr><td data-l="命题" data-t="p10.025">单层精确检索</td><td data-l="结论" data-t="p10.026">百万 token 单层精确检索信噪比小于 1</td><td data-l="成立条件" data-t="p10.027">容量够、读出结构是瓶颈，属结构性限制</td></tr><tr><td data-l="命题" data-t="p10.028">召回可局部证</td><td data-l="结论" data-t="p10.029">低秩聚合任务上矩阵状态结构上优于时不变卷积</td><td data-l="成立条件" data-t="p10.030">只在特定任务族内成立，不代表通用能力</td></tr><tr><td data-l="命题" data-t="p10.031">召回全局不可证</td><td data-l="结论" data-t="p10.032">「通用能力超过 Transformer 及其变体」不是可证明命题</td><td data-l="成立条件" data-t="p10.033">取决于数据、规模、优化器与预算，只能靠预注册实验证伪或证实</td></tr></tbody></table> <p class="cap" data-t="p10.034">表 8 · 定理级边界与可证范围。前两条不随实现下线作废；后两条划出论证能走多远。</p>
-<p class="blk-p" data-t="p10.035">四条合起来：便宜的是推理侧常驻状态，不是「记得住任意长的任意内容」。要突破检索边界得改结构——加层、加通路或加外部存储，调参绕不过去。同一份诚实口径也写在召回通路与差距清单两页里。</p>
+<p class="blk-p" data-t="p10.035">四条合起来：便宜的是推理侧常驻状态，不是「记得住任意长的任意内容」。要突破检索边界得改结构——加层、加通路或加外部存储，调参绕不过去。同一份口径也写在召回通路与差距清单两页里。</p>
 <div class="lines"> <div class="line-item"><h4 data-t="p10.036">能力上界类</h4><p data-t="p10.037">固定维状态的信息量随维度线性增长，超过量级会饱和；这条对谱态与哈希定容表同样适用。</p></div> <div class="line-item"><h4 data-t="p10.038">检索边界类</h4><p data-t="p10.039">单层精确检索的信噪比在百万 token 档小于 1，是读出结构而非容量的限制。</p></div> <div class="line-item"><h4 data-t="p10.040">收敛与约束类</h4><p data-t="p10.041">约束与收敛性条目逐条标明成立条件与失效条件，与解析脚本、结果台账按编号对齐。</p></div></div>
 <h3 class="blk-h" data-t="p10.042">台账登记项</h3>
 <p class="blk-p" data-t="p10.043">理论工作区把定理、条件、解析脚本与结果按编号对齐，另按编号收进约束与收敛性条目。每一条都标明成立条件与失效条件。对照台里的失败配置、逐种子读数、闸门报告与主张状态也都按同样的纪律登记，不删不藏。</p>
@@ -1953,7 +1953,7 @@ html:not(.js) .topbar-menu{display:none}
 <div class="pg-body">
 <table class="tbl"><thead><tr><th data-t="p21.005">层</th><th data-t="p21.006">差距</th><th data-t="p21.007">性质</th></tr></thead><tbody><tr><td data-l="层" data-t="p21.008">质量证据</td><td data-l="差距" data-t="p21.009">训练证据最大到几万 token 级；三份配方未真训</td><td data-l="性质" data-t="p21.010">可补，靠算力与数据配比</td></tr><tr><td data-l="层" data-t="p21.011">召回证据</td><td data-l="差距" data-t="p21.012">联想召回 0.980 对参考臂 0.246，带「不能用于质量结论」标记</td><td data-l="性质" data-t="p21.013">只证联想召回，不证语言建模质量</td></tr><tr><td data-l="层" data-t="p21.014">结构性</td><td data-l="差距" data-t="p21.015">无成对打分；固定状态负载超过 O(d) 必然饱和；百万 token 单层精确检索信噪比小于 1</td><td data-l="性质" data-t="p21.016">定理级，哈希定容表同样受约束</td></tr><tr><td data-l="层" data-t="p21.017">性能</td><td data-l="差距" data-t="p21.018">L=512 解码 0.56×、L=2048 才 1.19×；整段训练前向随 L 物化激活；双形式对偶只在 fp32 下 L≤512 验到误差小于 4e−5</td><td data-l="性质" data-t="p21.019">短序列训练已让出，赢面只在长上下文解码</td></tr><tr><td data-l="层" data-t="p21.020">容量利用</td><td data-l="差距" data-t="p21.021">路由熵 1.31≈ln4、λ=0.982、退役轴增益为零</td><td data-l="性质" data-t="p21.022">自由度不被使用，不是缺组件</td></tr><tr><td data-l="层" data-t="p21.023">命题本身</td><td data-l="差距" data-t="p21.024">「通用模型能力超过 transformer 及其变体」取决于数据、规模、优化器与预算</td><td data-l="性质" data-t="p21.025">不可证，只能靠预注册实验证伪或证实</td></tr></tbody></table> <p class="cap" data-t="p21.026">表 15 · 六层差距。结构性一栏是定理级结论，不随实现下线作废。</p>
 <h3 class="blk-h" data-t="p21.027">解码吞吐的交叉点</h3>
-<p class="blk-p" data-t="p21.028">在 CPU、dim 256 / 8 层的历史读数里，L=512 时本项目是基线的 0.56 倍，L=2048 时是 1.19 倍；每 token 时间随长度恒定，Transformer 随缓存增长。长上下文解码是这套架构的适用段。</p>
+<p class="blk-p" data-t="p21.028">在 CPU、dim 256 / 8 层的历史读数里，L=512 时本项目是基线的 0.56 倍，L=2048 时是 1.19 倍；每 token 时间随长度恒定，Transformer 随缓存增长。长上下文解码是这套架构的适用段，短序列训练不在其内。</p>
 <p class="blk-p" data-t="p21.029">O(1) 流式是真的（状态字节数与长度无关），但整段训练前向仍会随长度物化激活；需要梯度窗口就得用分块训练、块间断开梯度。统一档训练壁钟实测约为基线 1.27 倍，公式算出的每 token 浮点运算只少约 4.3%：便宜的是推理侧常驻状态，不是训练。</p>
 <h3 class="blk-h" data-t="p21.030">召回可以局部证，全局不可证</h3>
 <p class="blk-p" data-t="p21.031">在低秩聚合任务上，归档通路的 delta 记忆矩阵状态结构上优于「读不出成对打分」的时不变卷积；在需要按任意负载精确索引的任务上，任何固定状态都必然在负载超过 O(d) 后饱和。这两条是定理级的，且哈希定容表同样受固定状态容量上界约束。</p>
